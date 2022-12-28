@@ -1,1 +1,1 @@
-[🐄](cow) [🐌](snail)
+[cow 🐄](cow) [snail 🐌](snail)
