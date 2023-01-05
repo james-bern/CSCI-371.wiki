@@ -73,7 +73,7 @@ int main() {
 }
 ```
 
-here is how we can do multiple apps
+here is how we do multiple sequential apps
 
 ```c++
 void app_A() {
@@ -97,7 +97,7 @@ int main() {
 }
 ```
 
-and here it is again using some macro magic (bonus: gives the ability to go back to previous apps, main menu, etc.)
+and here is how we do multiple apps using a little macro magic (bonus: gives you the ability to go back to previous apps, main menu, etc.)
 
 ```c++
 void app_A() {
