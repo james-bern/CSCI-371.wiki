@@ -1,11 +1,34 @@
 <details>
-<summary>functions</summary>
+<summary>functions and structs</summary>
+
+
+**soup_draw** draws "soup," i.e. triangle-soup, point-soup (point cloud), line-soup (lines)
+
+```c
+void soup_draw(
+        mat4 PVM,
+        int primitive,
+        int num_vertices,
+        vecX *vertex_positions,
+        vecY *vertex_colors,
+        vecY color_if_vertex_colors_is_NULL,
+        real size_in_pixels = 0,
+        bool force_draw_on_top = false);
+```
+* `mat4 PVM` is the transform matrix
+* `int primitive` can be `SOUP_POINTS`, `SOUP_LINES`, `SOUP_LINE_STRIP`, `SOUP_LINE_LOOP`, `SOUP_TRIANGLES`, `SOUP_TRIANGLE_FAN`, `SOUP_TRIANGLE_STRIP`, `SOUP_TRIANGLE_MESH` `SOUP_QUADS`, `SOUP_QUAD_MESH`
+* `int num_vertices` is the number of vertices supplied
+* `vecX *vertex_positions` are the positions of those vertices
+* `vecY *vertex_colors` are the colors of those vertices; pass NULL to draw all vertices the same color
+* `vecY color_if_vertex_colors_is_NULL` is the color used for drawing if `vertex_colors` is NULL
+* `real size_in_pixels` is the size of the primitive in pixels; pass 0 to use default size
+* `bool force_draw_on_top` is whether you want to force the primitives to be drawn on top of everything else; unless you're making a gui, typically pass false
 
 </details>
 <details open>
 <summary>README</summary>
 
-```c++
+```c
 // < cow.h >                                                                    
 //         \   ^__^                                                             
 //          \  (..)\_______           a                                         
@@ -25,7 +48,7 @@ big ideas
 
 here is a cow app without comments
 
-```c++
+```c
 // ...
 while (cow_begin_frame()) {
     // ...
@@ -34,7 +57,7 @@ while (cow_begin_frame()) {
 
 and here is a cow app with comments
 
-```c++
+```c
 // hi!--i'm an "app"
 // code *here* (before the loop) runs only once, before we enter the loop; good place to...
 // - allocate memory
@@ -49,7 +72,7 @@ while (cow_begin_frame()) {
 
 here is a minimal running example of a cow app without comments
 
-```c++
+```c
 int main() {
     cow_init();
     cow_reset();
@@ -61,7 +84,7 @@ int main() {
 
 and here is a minimal running example of a cow app with comments
 
-```c++
+```c
 int main() {
     cow_init(); // call me once per main
     cow_reset(); // call me before each app
@@ -79,7 +102,7 @@ int main() {
 
 here is how we do multiple sequential apps
 
-```c++
+```c
 void app_A() {
     while (cow_begin_frame()) {
         printf("A\n");
@@ -103,7 +126,7 @@ int main() {
 
 and here is how we do multiple apps using a little macro magic (bonus: gives you the ability to go back to previous apps, main menu, etc.)
 
-```c++
+```c
 void app_A() {
     while (cow_begin_frame()) {
         printf("A\n");
