@@ -1,3 +1,6 @@
+<details open>
+<summary>README</summary>
+<br>
 ```
 // { snail.h }                           .----.   @   @                         
 //                                      / .-"-.`.  \v/                          
@@ -96,3 +99,4 @@
 // -        outer(a, b) --> $a b^T$ (outer product)                             
 // - cwiseProduct(a, b) -->         (cwise product)                             
 ```
+</details>
