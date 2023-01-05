@@ -1,6 +1,6 @@
 <details open>
 <summary>README</summary>
-<br>
+
 ```
 // { snail.h }                           .----.   @   @                         
 //                                      / .-"-.`.  \v/                          
