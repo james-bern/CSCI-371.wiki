@@ -114,7 +114,7 @@ void app_B() {
 
 int main() {
     APPS {
-        APP(app_A);
+        APP(app_A); // careful with the macro syntax!; don't mix and match
         APP(app_B);
     }
 }
