@@ -1,3 +1,7 @@
+<details>
+<summary>functions</summary>
+
+</details>
 <details open>
 <summary>README</summary>
 
