@@ -1,8 +1,9 @@
 <details>
 <summary>functions and structs</summary>
 
+<hr>### 
 
-**soup_draw** draws "soup," i.e. triangle-soup, point-soup (point cloud), line-soup (lines)
+🍲 **soup_draw** draws "soup," i.e. triangle-soup, point-soup (point cloud), line-soup...? the possibilities are endless
 
 ```c
 void soup_draw(
@@ -21,8 +22,22 @@ void soup_draw(
 * `vecX *vertex_positions` are the positions of those vertices
 * `vecY *vertex_colors` are the colors of those vertices; pass NULL to draw all vertices the same color
 * `vecY color_if_vertex_colors_is_NULL` is the color used for drawing if `vertex_colors` is NULL
-* `real size_in_pixels` is the size of the primitive in pixels; pass 0 to use default size
+* `real size_in_pixels` is the size of the primitive in pixels; ignored when drawing triangles and quads; pass 0 to use default size
 * `bool force_draw_on_top` is whether you want to force the primitives to be drawn on top of everything else; unless you're making a gui, typically pass false
+
+```c
+vec2 foo[] = { { -1.5, -1.5 }, { -1.5, 1.5 }, { 1.5, 1.5 }, { 1.5, -1.5 } };
+soup_draw(PV, SOUP_QUADS, 4, foo, NULL, monokai.red);
+```
+<hr>
+
+🥫 **eso** is "easy soup." it's just a wrapper around soup_draw that makes it so you don't have to worry about memory allocation 
+```c
+void eso_begin(mat4 PVM, int primitive, real size_in_pixels = 0, bool force_draw_on_top = false);
+void eso_color(...);
+void eso_vertex(...);
+void eso_end();
+```
 
 </details>
 <details open>
