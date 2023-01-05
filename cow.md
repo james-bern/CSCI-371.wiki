@@ -64,7 +64,7 @@ eso_vertex( 1.0, -1.0);
 eso_end();
 ```
 
-note: `eso_color(...)` and `eso_vertex(...)` have a bunch of different (equivalent) signatures; call whichever version is most convenient.
+note: `eso_color(...)` and `eso_vertex(...)` have a multiple (equivalent) signatures; call whichever version is most convenient for your data
 ```c
 void eso_color(real r, real g, real b, real a = 1.0);
 void eso_color(vec3 rgb, real a = 1.0);
