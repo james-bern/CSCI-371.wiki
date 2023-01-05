@@ -57,6 +57,8 @@ void eso_end();
 * call `eso_vertex(...)` to draw a vertex
 * call `eso_end(...)` to finish the drawing
 
+_note: `eso_color(...)` and `eso_vertex(...)` have a multiple (equivalent) signatures; call whichever version is most convenient for your data_
+
 ```c
 eso_begin(PV, SOUP_QUADS);
 eso_color(monokai.red);
@@ -65,11 +67,6 @@ eso_vertex(-1.0,  1.0);
 eso_vertex( 1.0,  1.0);
 eso_vertex( 1.0, -1.0);
 eso_end();
-```
-
-note: `eso_color(...)` and `eso_vertex(...)` have a multiple (equivalent) signatures; call whichever version is most convenient for your data
-```c
-
 ```
 <hr>
 </details>
