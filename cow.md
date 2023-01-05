@@ -54,7 +54,7 @@ void eso_end();
 ```
 * call `eso_begin(...)` to start a drawing
 * call `eso_color(...)` to set the color used by subsequent calls to `eso_vertex(...)`
-* call `eso_vertex(...)` to draw a vertex in the current draw color
+* call `eso_vertex(...)` to draw a vertex
 * call `eso_end(...)` to finish the drawing
 
 ```c
