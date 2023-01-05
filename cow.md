@@ -44,10 +44,13 @@ soup_draw(PV, SOUP_QUADS, 4, foo, NULL, monokai.red);
 
 🥫 **eso** is "easy soup." it's just a wrapper around soup_draw that makes it so you don't have to worry about memory allocation 
 ```c
-void eso_begin(mat4 PVM, int primitive, real size_in_pixels = 0, bool force_draw_on_top = false); // start drawing
-void eso_color(...); // set draw color for _following_ vertices
-void eso_vertex(...); // draw vertices
-void eso_end(); // finish drawing
+void eso_begin(mat4 PVM, int primitive, real size_in_pixels = 0, bool force_draw_on_top = false);
+void eso_color(real r, real g, real b, real a = 1.0);
+void eso_color(vec3 rgb, real a = 1.0);
+void eso_vertex(real x, real y, real z = 0.0);
+void eso_vertex(vec2 xy);
+void eso_vertex(vec3 xyz);
+void eso_end();
 ```
 * call `eso_begin(...)` to start drawing
 * call `eso_color(...)` to set the (internally-managed) current draw color; this will be used for FUTURE calls to `eso_vertex(...)`
@@ -66,11 +69,7 @@ eso_end();
 
 note: `eso_color(...)` and `eso_vertex(...)` have a multiple (equivalent) signatures; call whichever version is most convenient for your data
 ```c
-void eso_color(real r, real g, real b, real a = 1.0);
-void eso_color(vec3 rgb, real a = 1.0);
-void eso_vertex(real x, real y, real z = 0.0);
-void eso_vertex(vec2 xy);
-void eso_vertex(vec3 xyz);
+
 ```
 <hr>
 </details>
