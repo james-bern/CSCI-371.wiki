@@ -1,3 +1,15 @@
+<details>
+<summary>functions</summary>
+
+```c
+Vec cwiseAbs(Vec a);
+Vec cwiseMin(Vec a);
+Vec cwiseMax(Vec a);
+Vec cwiseProduct(Vec a, Vec b);
+
+```
+</details>
+
 <details open>
 <summary>README</summary>
 
