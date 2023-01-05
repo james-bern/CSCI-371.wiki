@@ -15,7 +15,7 @@ big ideas
  - when using cow as intended, the code flow is LINEAR
    (you never have to think about events/callbacks, whether state is out of date, etc.)
  - all objects are plain old data structs (and zero is typically initialization)
- - an "app" is basically just a while loop
+ - an "app" is a while loop
 
 <hr>
 
