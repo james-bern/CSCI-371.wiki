@@ -9,30 +9,30 @@
 // _______________ || __  || ___ app library __________________ james-bern 2023 
 ```
 
-[ℹ](#meta)
-[👋](#hello)
-[🐮](#cow)
-[✨](#app)
-[📏](#defines)
-[🎥](#camera)
-[🍲](#soup)
-[🥫](#eso)
-[🔡](#text)
-[🎞](#recorder)
-[🔊](#sound)
-[💡](#itri)
-[🟧](#window)
-[🕶](#shader)
-[🎨](#color)
-[💪](#sbuff)
-[🔧](#util)
-[🐇](#mesh)
+[ℹ](#ℹ-meta)
+[👋](#-hello)
+[📐](#-defines)
+[🎥](#-camera)
+[🐭](#-input)
+[🍲](#-soup)
+[🥫](#-eso)
+[🔠](#-text)
+[🎬](#-recorder)
+[🔊](#-sound)
+[💡](#-itri)
+[🟧](#-window)
+[🕶](#-shader)
+[🎨](#-color)
+[💪](#-sbuff)
+[🔧](#-util)
+[🐇](#-mesh)
+[🐮](#-cow)
 |
 [🐌](snail.md)
 
-## meta 
+## ℹ meta 
 
-ℹ docs about the docs
+docs about the docs
 
 * i assume you are familiar with [snail.cpp](snail.md)
 * `real` is a typedef for `double`
@@ -46,8 +46,8 @@
 * good luck; have fun; make moovies -jim
 
 [^ back to top](#cowcpp)
-## hello
-👋 hello world
+## 👋 hello
+hello world; hello cow
 
 * here is an (empty) cow app
 
@@ -149,8 +149,8 @@ int main() {
 _**note:** the syntax must be followed carefully; don't mix and match with `_cow_init();`, `_cow_reset();`; don't write `app_A()` instead of `APP(app_A);`_
 
 [^ back to top](#cowcpp)
-## defines
-📏 **defines** are some useful macros (written here as if they were functions)
+## 📐 defines
+some useful macros (written here as if they were functions)
 
 ```c
 void ASSERT(bool condition);
@@ -209,8 +209,8 @@ theta = CLAMP(theta, -RAD(90), RAD(90)); // enforce "theta must be between -90 d
 ```
 
 [^ back to top](#cowcpp)
-## camera
-🎥 simple 2D camera and a 3D orbit camera
+## 🎥 camera
+simple 2D camera and 3D orbit camera
 
 ```c
 struct Camera2D {
@@ -281,8 +281,8 @@ while (cow_begin_frame()) {
 ```
 
 [^ back to top](#cowcpp)
-## soup
-🍲 draws "soup," i.e. triangle-soup, "point-soup" (point cloud), line...soup? the possibilities are truly endless
+## 🍲 soup
+triangle-soup, "point-soup" (point cloud), line...soup? the possibilities are truly endless
 
 ```c
 void soup_draw(
@@ -312,8 +312,8 @@ soup_draw(PV, SOUP_QUADS, 4, foo, NULL, monokai.red);
 ```
 
 [^ back to top](#cowcpp)
-## eso
-🥫 **eso** is "easy soup"; it's a wrapper around `soup_draw(...)` that handles memory for you
+## 🥫 eso
+"easy soup"; it's a wrapper around `soup_draw(...)` that handles memory for you
 
 * "eso" rhymes with "miso" :)
 ```c
@@ -361,20 +361,20 @@ eso_vertex(o + z);
 eso_end();
 ```
 [^ back to top](#cowcpp)
-## text
-🔤 draws text (thank Sean Barrett for stb_easy_font.h!)
+## 🔠 text
+basic billboarded text; thank Sean Barrett for stb_easy_font.h!
 
 [^ back to top](#cowcpp)
-## recorder
-🎞 does screen capture (thanks Jon Olick for jo_mpeg.h!--and Wladislav Artsimovich for the C port :3)
+## 🎬 recorder
+screen capture; thanks Jon Olick for jo_mpeg.h!--and Wladislav Artsimovich for the C port :3
 
 [^ back to top](#cowcpp)
-## sound
-🔊 **sound** does sound and music (thank Randy Gaul for cute_sound.h!)
+## 🔊 sound
+sound and music; thank Randy Gaul for cute_sound.h!
 
 [^ back to top](#cowcpp)
-## cow 
-🐮 **cow** is a big global struct with contents `cow.*` and some top level functions
+## 🐮 cow 
+a big global struct with contents `cow.*` and some top level functions
 
 ```c
 struct Cow {
