@@ -197,7 +197,7 @@ real INVERSE_LERP(real p, real a, real b);
 real LINEAR_REMAP(real p, real a, real b, real c, real d);
 real CLAMP(real p, real a, real b);
 ```
-* `LERP(t, a, b)` returns $p = (1-t)*\mathbf{a} + t*\mathbf{b}$; i.e. "linearly interpolates" aka "lerps" between `a` and `b`
+* `LERP(t, a, b)` returns $\mathbf{p} = (1-t)\*\mathbf{a} + t\*\mathbf{b}$ i.e. "linearly interpolates" aka "lerps" between `a` and `b`
 * `INVERSE_LERP(p, a, b)` returns $t = \frac{p - a}{b - a}$
 * `LINEAR_REMAP(p, a, b, c, d)` returns `LERP(INVERSE_LERP(p, a, b), c, d)`
 * `CLAMP(p, a, b)` returns $\min\left(\max(p,a),b\right),$ i.e. "clamps" $p$ to the interval $[a, b]$
@@ -256,7 +256,10 @@ _**note:** `CameraXD` means the function can be called on a `Camera2D` or a `Cam
 * `camera_move(camera)` lets you move the camera using mouse controls; rotate by holding left mouse button, pan by holding right mouse button, zoom with the mouse wheel
 * `camera_attach_to_gui(camera)` reads out the camera to the gui with sliders
 
-* `camera_get_C(camera)` returns the camera matrix $\mathbf{C}=\begin{bmatrix}\mathbf{x}&\mathbf{y}&\mathbf{z}&\mathbf{o}\\0&0&0&1\end{bmatrix}$
+* `camera_get_C(camera)` returns the camera matrix
+```math
+\mathbf{C}=\begin{bmatrix}\mathbf{x}&\mathbf{y}&\mathbf{z}&\mathbf{o}\\0&0&0&1\end{bmatrix}
+```
 * `camera_get_V(camera)` returns the view matrix $\mathbf{V}=\mathbf{C}^{-1}$
 * `camera_get_P(camera)` returns the projection matrix $\mathbf{P}$
 * `camera_get_PV(camera)` returns $\mathbf{P}\mathbf{V}$
