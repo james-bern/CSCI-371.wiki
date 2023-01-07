@@ -1,79 +1,4 @@
-<details open>
-<summary>functions and structs</summary>
-
-<hr>
-
-_note: `vecX` means the function can be called on, e.g., a `vec2` or a `vec3`. the useful sizes will be specified in a comment_
-
-_note: `foo(...)` is what i write when i for some reason don't want to write the arguments to a function. i will explain why in a comment_
-
-
-<hr>
-
-🎥 **camera** is just a simple 2D camera and a 3D orbit camera
-
-<hr>
-
-🍲 **soup_draw** draws "soup," i.e. triangle-soup, point-soup (point cloud), line-soup...? the possibilities are endless
-
-```c
-void soup_draw(
-        mat4 PVM,
-        int primitive,
-        int num_vertices,
-        vecX *vertex_positions, // X is 2 (XY) or 3 (XYZ); 1 (X) or 4 (XYZW) should also work but are less useful
-        vecY *vertex_colors,    // Y is 3 (RGB) or 4 (RGBA)
-        vecY color_if_vertex_colors_is_NULL,
-        real size_in_pixels = 0,
-        bool force_draw_on_top = false);
-```
-* `mat4 PVM` is the transform matrix
-* `int primitive` can be `SOUP_POINTS`, `SOUP_LINES`, `SOUP_LINE_STRIP`, `SOUP_LINE_LOOP`, `SOUP_TRIANGLES`, `SOUP_TRIANGLE_FAN`, `SOUP_TRIANGLE_STRIP`, `SOUP_TRIANGLE_MESH` `SOUP_QUADS`, `SOUP_QUAD_MESH`
-* `int num_vertices` is the number of vertices supplied
-* `vecX *vertex_positions` are the positions of those vertices
-* `vecY *vertex_colors` are the colors of those vertices; pass NULL to draw all vertices the same color
-* `vecY color_if_vertex_colors_is_NULL` is the color used for drawing if `vertex_colors` is NULL
-* `real size_in_pixels` is the size of the primitive in pixels; ignored when drawing triangles and quads; pass 0 to use default size
-* `bool force_draw_on_top` is whether you want to force the primitives to be drawn on top of everything else; unless you're making a gui, typically pass false
-
-```c
-vec2 foo[] = { { -1.0, -1.0 }, { -1.0, 1.0 }, { 1.0, 1.0 }, { 1.0, -1.0 } };
-soup_draw(PV, SOUP_QUADS, 4, foo, NULL, monokai.red);
-```
-<hr>
-
-🥫 **eso** is "easy soup." it's just a wrapper around soup_draw that makes it so you don't have to worry about memory allocation 
-```c
-void eso_begin(mat4 PVM, int primitive, real size_in_pixels = 0, bool force_draw_on_top = false);
-void eso_color(real r, real g, real b, real a = 1.0);
-void eso_color(vec3 rgb, real a = 1.0);
-void eso_vertex(real x, real y, real z = 0.0);
-void eso_vertex(vec2 xy);
-void eso_vertex(vec3 xyz);
-void eso_end();
-```
-* call `eso_begin(...)` to start a drawing
-* call `eso_color(...)` to set the color used by subsequent calls to `eso_vertex(...)`
-* call `eso_vertex(...)` to draw a vertex
-* call `eso_end(...)` to finish the drawing
-
-_note: `eso_color(...)` and `eso_vertex(...)` have a multiple (equivalent) signatures; call whichever version is most convenient for your data_
-
-```c
-eso_begin(PV, SOUP_QUADS);
-eso_color(monokai.red);
-eso_vertex(-1.0, -1.0);
-eso_vertex(-1.0,  1.0);
-eso_vertex( 1.0,  1.0);
-eso_vertex( 1.0, -1.0);
-eso_end();
-```
-<hr>
-</details>
-<details open>
-<summary>README</summary>
-
-<hr>
+# cow.cpp
 
 ```c
 // < cow.h >                                                                    
@@ -84,94 +9,121 @@ eso_end();
 // _______________ || __  || ___ app library __________________ james-bern 2023 
 ```
 
-big ideas
- - you can draw anywhere anytime
- - when using cow as intended, the code flow is LINEAR
-   (you never have to think about events/callbacks, whether state is out of date, etc.)
- - all objects are plain old data structs (and zero is typically initialization)
- - an "app" is a while loop
+[ℹ](#meta)
+[👋](#hello)
+[🐮](#cow)
+[✨](#app)
+[📏](#defines)
+[🎥](#camera)
+[🍲](#soup)
+[🥫](#eso)
+[🔡](#text)
+[🎞](#recorder)
+[🔊](#sound)
+[💡](#itri)
+[🟧](#window)
+[🕶](#shader)
+[🎨](#color)
+[💪](#sbuff)
+[🔧](#util)
+[🐇](#mesh)
+|
+[🐌](snail.md)
 
-<hr>
+## meta 
 
-here is a cow app without comments
+ℹ docs about the docs
+
+* i assume you are familiar with [snail.cpp](snail.md)
+* `real` is a typedef for `double`
+* `vecX` typically means "this can be either a `vec2` or a `vec3`"
+* `void eso_vertex(real x, real y, real z = 0.0);` means "you can call this function without specifying `z` and the default argument of `0.0` will be filled in for you"; i.e., `eso_vertex(2.0, 1.0)` is equivalent to `eso_vertex(2.0, 1.0, 0.0);`
+* unless otherwise specified, angles are in radians
+* coordinate systems are always right-handed
+* the world y-axis points up
+* for help while cow is running, just press ? on the keyboard (don't forget to hold shift)
+* typical users should almost never have to call functions prefixed with an underscore
+* good luck; have fun; make moovies -jim
+
+[^ back to top](#cowcpp)
+## hello
+👋 hello world
+
+* here is an (empty) cow app
 
 ```c
-// ...
-while (cow_begin_frame()) {
+void app() {
     // ...
-}
-```
-
-and here is a cow app with comments
-
-```c
-// hi!--i'm an "app"
-// code *here* (before the loop) runs only once, before we enter the loop; good place to...
-// - allocate memory
-// - precompute stuff that won't change during the app
-while (cow_begin_frame()) {
-    // hello!--now we're inside the loop
-    // code *here* is run once per frame; good place to...
-    // - update whatever you stored in memory
-    // - draw and interact (including gui_*(...) and friends)
-}
-```
-
-here is a minimal running example of a cow app without comments
-
-```c
-int main() {
-    cow_init();
-    cow_reset();
     while (cow_begin_frame()) {
         // ...
     }
 }
 ```
 
-and here is a minimal running example of a cow app with comments
+* and here is the same app with some comments
 
 ```c
-int main() {
-    cow_init(); // call me once per main
-    cow_reset(); // call me before each app
-    while (cow_begin_frame()) { // cow_begin_frame()...
-        ////////////////////////// - returns false iff the user wants to quit!
-        ////////////////////////// - handles any input events that happened since last time it was called
-        ////////////////////////// - displays whatever was drawn since last time it was called
-        ////////////////////////// - populates cow with useful facts about the current frame, e.g.,
-        ////////////////////////// -- was a particular key pressed since last frame?
-        ////////////////////////// -- what transformation matrix maps us from Screen (pixel) -> NDC?
-        // your code here! do stuff!--draw stuff!
+void app() {
+    // hi!--i'm an "app"
+    // code *here* (before the loop) runs only once; good place to...
+    // - set up a camera
+    // - allocate memory
+    // - precompute anything that won't change during the app
+    while (cow_begin_frame()) {
+        // hello!--this is the app's "loop", which runs over and over until the user quits
+        // code *here* (inside the loop) is run once per frame; good place to...
+        // - update whatever stuff you stored in memory before
+        // - draw stuff!
+        // - interact with stuff!
+        // - immediate mode graphical user interface!
     }
 }
 ```
 
-here is how we do multiple sequential apps
+* a small app might look something like this (don't panic; experiment!)
 
 ```c
-void app_A() {
+void app() {
+    Camera2D camera = { 5.0 };
+    vec2 foo[] = { { -1.0, -1.0 }, { -1.0, 1.0 }, { 1.0, 1.0 }, { 1.0, -1.0 } };
+    bool bar = false;
     while (cow_begin_frame()) {
-        printf("A\n");
+        camera_move(&camera);
+        mat4 PV = camera_get_PV(&camera);
+        gui_checkbox("bar", &bar);
+        widget_drag(PV, 4, foo);
+        soup_draw(PV, SOUP_QUADS, 4, foo, NULL, (!bar) ? monokai.red : monokai.blue);
     }
-}
-
-void app_B() {
-    while (cow_begin_frame()) {
-        printf("B\n");
-    }
-}
-
-int main() {
-    cow_init();
-    cow_reset();
-    app_A();
-    cow_reset();
-    app_B();
 }
 ```
 
-and here is how we do multiple apps using a little macro magic (bonus: gives you the ability to go back to previous apps, main menu, etc.)
+* to run a couple apps sequentially, we can do this...
+
+```c
+// void app_A() {
+//     while (cow_begin_frame()) {
+//         printf("A\n");
+//     }
+// }
+// 
+// void app_B() {
+//     while (cow_begin_frame()) {
+//         printf("B\n");
+//     }
+// }
+// 
+// int main() {
+//     _cow_init();
+//     _cow_reset();
+//     app_A();
+//     _cow_reset();
+//     app_B();
+// }
+```
+
+* ...though you will probably prefer the ✨APP api✨, which uses macro magic to give us menu controls (press ? while running to explore)
+  * `APPS { ... }` is a main menu block
+  * `APP(name);` is an app, which should be a function `void name() { ... }` with a `while (cow_begin_frame()) { ... }` loop inside it
 
 ```c
 void app_A() {
@@ -188,20 +140,309 @@ void app_B() {
 
 int main() {
     APPS {
-        APP(app_A); // careful with the macro syntax!; don't mix and match
+        APP(app_A);
         APP(app_B);
     }
 }
 ```
 
-for help while cow is running, just press ? on the keyboard (don't forget to hold shift)
+_**note:** the syntax must be followed carefully; don't mix and match with `_cow_init();`, `_cow_reset();`; don't write `app_A()` instead of `APP(app_A);`_
 
-good luck; have fun; make moovies -jim
+[^ back to top](#cowcpp)
+## defines
+📏 **defines** are some useful macros (written here as if they were functions)
 
-<hr>
+```c
+void ASSERT(bool condition);
+```
+* `ASSERT(condition);` crashes the program is `condition` is false
+```c
+PI
+HUGE_VAL
+TINY_VAL
+```
+* `PI` is $\pi$
+* `HUGE_VAL` is big real number
+* `TINY_VAL` is a tiny real number
+```c
+real RAD(real degrees);
+real DEG(real radians);
+```
+* `RAD(theta)` converts from degrees -> radians; returns $\frac{\pi}{180.0}*\theta$
+* `DEG(theta)` converts from radians -> degrees; returns $\frac{180.0}{\pi}*\theta$
+```c
+real ABS(real a);
+real SGN(real a);
+real MIN(real a, real b);
+real MAX(real a, real b);
+real AVG(real a, real b);
+```
+* `ABS(a)` return $|a|$
+* `SGN(a)` returns $\text{sgn}(a)$
+* `MIN(a, b)` returns $\min(a,b)$
+* `MAX(a, b)` returns $\max(a,b)$
+* `AVG(a, b)` return $(a + b)/2$
+```c
+bool IS_ZERO(real a);
+bool ARE_EQUAL(real a, real b);
+bool IS_BETWEEN(real p, real a, real b);
+```
+* `IS_ZERO(a)` returns whether `a` is approximately zero
+* `ARE_EQUAL(a, b)` returns whether `a` and `b` are approximately equal
+* `IS_BETWEEN(p, a, b)` returns whether `p` is approximately in the interval $[a, b]$
+```c
+real LERP(real t, real a, real b);
+vecX LERP(real t, vecX a, vecX b);
+real INVERSE_LERP(real p, real a, real b);
+real LINEAR_REMAP(real p, real a, real b, real c, real d);
+real CLAMP(real p, real a, real b);
+```
+* `LERP(t, a, b)` returns $p = (1-t)*\mathbf{a} + t*\mathbf{b}$; i.e. "linearly interpolates" aka "lerps" between `a` and `b`
+* `INVERSE_LERP(p, a, b)` returns $t = \frac{p - a}{b - a}$
+* `LINEAR_REMAP(p, a, b, c, d)` returns `LERP(INVERSE_LERP(p, a, b), c, d)`
+* `CLAMP(p, a, b)` returns $\min\left(\max(p,a),b\right),$ i.e. "clamps" $p$ to the interval $[a, b]$
+```c
+real celsius = LINEAR_REMAP(fahrenheit, 32.0, 212.0, 0.0, 100.0); // convert from Fahrenheit -> Celsius
+```
+```c
+theta = CLAMP(theta, -RAD(90), RAD(90)); // enforce "theta must be between -90 deg and +90 deg"
+```
 
-technical details
- - cameras use a right-handed coordinate system (point along their negative z)
- - face culling is disabled                                                   
+[^ back to top](#cowcpp)
+## camera
+🎥 simple 2D camera and a 3D orbit camera
 
-</details>
+```c
+struct Camera2D {
+    real screen_height_World;
+    real o_x;
+    real o_y;
+};
+```
+* `real screen_height_World` is the height of the screen in world coordinates
+* `o_x` is the x-coordinate of the camera's position
+* `o_y` is the y-coordinate of the camera's position
+
+```c
+struct Camera3D {
+    union {
+        real persp_distance_to_origin;
+        real ortho_screen_height_World;
+    };
+    real angle_of_view;
+    real theta;
+    real phi;
+    real o_x;
+    real o_y;
+```
+_**note:** to use an ortho camera, set `angle_of_view` to 0_
+* `real persp_distance_to_origin` is the distance from camera to origin for a perspective camera
+* `real ortho_screen_height_World` is the height of the screen in world coordinates for an ortho camera
+* `real angle_of_view` is the angle of view for a perspective camera; set to 0 to use an ortho camera
+* `theta` is the camera's yaw
+* `phi` is the camera's pitch
+* `o_x` is analogous to the same field in a `Camera2D` (though hard to summarize in words)
+* `o_y` is analogous to the same field in a `Camera2D` (though hard to summarize in words)
+
+```c
+void camera_move(CameraXD *camera);
+void camera_attach_to_gui(CameraXD *camera);
+mat4 camera_get_C(CameraXD *camera);
+mat4 camera_get_V(CameraXD *camera);
+mat4 camera_get_P(CameraXD *camera);
+mat4 camera_get_PV(CameraXD *camera);
+```
+_**note:** `CameraXD` means the function can be called on a `Camera2D` or a `Camera3D`_
+* `camera_move(camera)` lets you move the camera using mouse controls; rotate by holding left mouse button, pan by holding right mouse button, zoom with the mouse wheel
+* `camera_attach_to_gui(camera)` reads out the camera to the gui with sliders
+
+* `camera_get_C(camera)` returns the camera matrix $\mathbf{C}=\begin{bmatrix}\mathbf{x}&\mathbf{y}&\mathbf{z}&\mathbf{o}\\0&0&0&1\end{bmatrix}$
+* `camera_get_V(camera)` returns the view matrix $\mathbf{V}=\mathbf{C}^{-1}$
+* `camera_get_P(camera)` returns the projection matrix $\mathbf{P}$
+* `camera_get_PV(camera)` returns $\mathbf{P}\mathbf{V}$
+
+
+```c
+Camera2D camera = { 10.0 };
+while (cow_begin_frame()) {
+    camera_move(&camera);
+    mat4 PV = camera_get_PV(&camera);
+    // ...
+}
+```
+
+```c
+Camera3D camera = { 10.0, RAD(45) };
+while (cow_begin_frame()) {
+    camera_move(&camera);
+    mat4 PV = camera_get_PV(&camera);
+    // ...
+}
+```
+
+[^ back to top](#cowcpp)
+## soup
+🍲 draws "soup," i.e. triangle-soup, "point-soup" (point cloud), line...soup? the possibilities are truly endless
+
+```c
+void soup_draw(
+    mat4 PVM,
+    int primitive,
+    int num_vertices,
+    vecX *vertex_positions, // X is 2 (XY) or 3 (XYZ)
+    vecY *vertex_colors,    // Y is 3 (RGB) or 4 (RGBA)
+    vecY color_if_vertex_colors_is_NULL,
+    real size_in_pixels = 0,
+    bool use_world_units_instead_of_pixels = false, 
+    bool force_draw_on_top = false);
+```
+* `mat4 PVM` is the transform matrix
+* `int primitive` can be `SOUP_POINTS`, `SOUP_LINES`, `SOUP_LINE_STRIP`, `SOUP_LINE_LOOP`, `SOUP_TRIANGLES`, `SOUP_TRIANGLE_FAN`, `SOUP_TRIANGLE_STRIP`, `SOUP_TRIANGLE_MESH` `SOUP_QUADS`, `SOUP_QUAD_MESH`
+* `int num_vertices` is the number of vertices supplied
+* `vecX *vertex_positions` are the positions of those vertices
+* `vecY *vertex_colors` are the colors of those vertices; pass NULL to draw all vertices the same color
+* `vecY color_if_vertex_colors_is_NULL` is the color used for drawing if `vertex_colors` is NULL
+* `real size_in_pixels` is the size of the primitive in pixels; ignored when drawing triangles and quads; pass 0 to use default size
+* `bool use_world_units_instead_of_pixels` changes the interpretation of `size_in_pixels` to be world units
+* `bool force_draw_on_top` is whether you want to force the primitives to be drawn on top of everything else
+
+```c
+vec2 foo[] = { { -1.0, -1.0 }, { -1.0, 1.0 }, { 1.0, 1.0 }, { 1.0, -1.0 } };
+soup_draw(PV, SOUP_QUADS, 4, foo, NULL, monokai.red);
+```
+
+[^ back to top](#cowcpp)
+## eso
+🥫 **eso** is "easy soup"; it's a wrapper around `soup_draw(...)` that handles memory for you
+
+* "eso" rhymes with "miso" :)
+```c
+void eso_begin(mat4 PVM, int primitive, real size_in_pixels = 0, bool use_world_units_instead_of_pixels = false, bool force_draw_on_top = false);
+void eso_color(real r, real g, real b, real a = 1.0);
+void eso_color(vec3 rgb, real a = 1.0);
+void eso_vertex(real x, real y, real z = 0.0);
+void eso_vertex(vec2 xy);
+void eso_vertex(vec3 xyz);
+void eso_end();
+```
+_**note:** `eso_color(...)` and `eso_vertex(...)` have a multiple (equivalent) signatures; call whichever version is most convenient for your data_
+* call `eso_begin(...)` to start a drawing
+* call `eso_color(...)` to set the color used by subsequent calls to `eso_vertex(...)`
+* call `eso_vertex(...)` to draw a vertex
+* call `eso_end(...)` to finish the drawing
+
+```c
+eso_begin(PV, SOUP_QUADS);
+eso_color(1.0, 0.0, 0.0);
+eso_vertex(-1.0, -1.0);
+eso_vertex(-1.0,  1.0);
+eso_vertex( 1.0,  1.0);
+eso_vertex( 1.0, -1.0);
+eso_end();
+```
+```c
+vec3 o, x, y, z;
+
+o = { 0.0, 0.0, 0.0 };
+x = { 0.1, 0.0, 0.0 };
+y = { 0.0, 0.1, 0.0 };
+z = { 0.0, 0.0, 0.1 };
+
+eso_begin(PV, SOUP_LINES);
+eso_color(monokai.red);
+eso_vertex(o);
+eso_vertex(o + x);
+eso_color(monokai.green);
+eso_vertex(o);
+eso_vertex(o + y);
+eso_color(monokai.blue);
+eso_vertex(o);
+eso_vertex(o + z);
+eso_end();
+```
+[^ back to top](#cowcpp)
+## text
+🔤 draws text (thank Sean Barrett for stb_easy_font.h!)
+
+[^ back to top](#cowcpp)
+## recorder
+🎞 does screen capture (thanks Jon Olick for jo_mpeg.h!--and Wladislav Artsimovich for the C port :3)
+
+[^ back to top](#cowcpp)
+## sound
+🔊 **sound** does sound and music (thank Randy Gaul for cute_sound.h!)
+
+[^ back to top](#cowcpp)
+## cow 
+🐮 **cow** is a big global struct with contents `cow.*` and some top level functions
+
+```c
+struct Cow {
+    mat4 I;
+    mat4 NDC_from_Screen;
+```
+* `cow.I` is an identity matrix 🤷‍♂️
+* `cow.NDC_from_Screen` is the transform which takes us from screen coordinates (i.e. pixel coordinates; good for writing GUI) to NDC (what OpenGL needs to draw something
+```c
+    bool key_pressed[];
+    bool key_held[];
+    bool key_released[];
+    bool shift_held;
+```
+* `cow.key_pressed[key]` is whether that key was just pressed; key can be `'a'`, `'b'`, ..., `'0'`, `'1'`, ..., `COW_KEY_SPACE`, `COW_KEY_TAB`, `COW_KEY_ARROW_LEFT`, `COW_KEY_ARROW_RIGHT`, `COW_KEY_ESCAPE`
+* `cow.key_held[key]` is whether that key is currently being held
+* `cow.key_released[key]` is whether that key was just released
+* `cow.shift_held` is whether shift is currently held
+```c
+    bool mouse_left_pressed;
+    bool mouse_left_held;
+    bool mouse_left_released;
+    bool mouse_right_pressed;
+    bool mouse_right_held;
+    bool mouse_right_released;
+    real mouse_wheel_offset;
+    vec2 mouse_position_Screen;
+    vec2 mouse_position_NDC;
+    vec2 mouse_change_in_position_Screen;
+    vec2 mouse_change_in_position_NDC;
+    int _mouse_owner;
+};
+```
+* `cow.mouse_left_pressed` is whether the left mouse button was just pressed
+* `cow.mouse_wheel_offset` is how far (in some random units) the mouse wheel was scrolled since last frame; this is a signed quantity
+* `cow.mouse_position_Screen` is the position of the mouse in screen coordinates
+* `cow.mouse_position_NDC` is the position of the mouse in normalized device coordinates
+* `cow.mouse_change_in_position_Screen` is the change in the mouse's position since last frame in screen coordinates
+* `cow.mouse_change_in_position_NDC` is the change in the mouse's position since last frame in normalized device coordinates
+* `cow._mouse_owner` is used internally, and that says which part of cow.cpp currently "owns" the mouse input; it can be `COW_MOUSE_OWNER_NONE`, `COW_MOUSE_OWNER_GUI`, `COW_MOUSE_OWNER_WIDGET`
+```c
+void _cow_init();
+void _cow_reset();
+bool cow_begin_frame();
+```
+* `_cow_init();` initializes cow.cpp; call once before using cow.cpp
+* `_cow_reset();` resets cow.cpp in between apps; call before each new app
+* `cow_begin_frame()` starts a new frame and returns whether the user has asked to quit the current app
+```c
+void app_A() {
+    while (cow_begin_frame()) {
+        printf("A\n");
+    }
+}
+
+void app_B() {
+    while (cow_begin_frame()) {
+        printf("B\n");
+    }
+}
+
+int main() {
+    _cow_init();
+    _cow_reset();
+    app_A();
+    _cow_reset();
+    app_B();
+}
+```
+
+[^ back to top](#cowcpp)

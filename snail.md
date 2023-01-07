@@ -1,3 +1,5 @@
+plays nicely with [cow.cpp](cow.md)
+
 <details>
 <summary>functions</summary>
 
