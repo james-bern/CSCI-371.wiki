@@ -1,26 +1,12 @@
-# links
+# todo
 
-[🐄](#-cowcpp) |
-[ℹ](#ℹ-faqs)
-[👋](#-hello)
-[📐](#-defines)
-[💪](#-sbuff)
-[🌎](#-globals)
-[🎥](#-camera)
 [🐭](#-input)
-[🍲](#-soup)
-[🥫](#-eso)
-[🔠](#-text)
-[🎬](#-recorder)
-[🔊](#-sound)
 [💡](#-itri)
 [🟧](#-window)
 [🕶](#-shader)
 [🎨](#-color)
 [🔧](#-util)
 [🐇](#-mesh)
-[🐮](#-cow)
-
 
 [🐌](#-snailcpp)
 
