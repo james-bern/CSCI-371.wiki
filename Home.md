@@ -203,6 +203,32 @@ real celsius = LINEAR_REMAP(fahrenheit, 32.0, 212.0, 0.0, 100.0); // convert fro
 theta = CLAMP(theta, -RAD(90), RAD(90)); // enforce "theta must be between -90 deg and +90 deg"
 ```
 
+## 💪 sbuff
+simple `std::vector` alternative
+
+```c
+template <typename T> struct StretchyBuffer {
+    int length;
+    int capacity;
+    T *data;
+    T &operator [](int index) { return data[index]; }
+};
+template <typename T> void sbuff_push_back(StretchyBuffer<T> *buffer, T element);
+template <typename T> void sbuff_free(StretchyBuffer<T> *buffer);
+```
+* `int length` is the number of elements currently stored in the stretchy buffer
+* `sbuff_push_back(&buffer, element)` appends (a copy of) `element` to `buffer`'s internal `data` array
+* `sbuff_free(&buffer)` frees `buffer`'s internal `data array` and zeroes out the struct
+```c
+// print "42" in an incredibly roundabout fashion
+StretchyBuffer<int> numbers = {};
+sbuff_push_back(&numbers, 4);
+sbuff_push_back(&numbers, 2);
+ASSERT(numbers.length == 2);
+printf("%d%d\n", numbers[0], numbers[1]);
+sbuff_free(&numbers);
+```
+
 [^ back to top](#links)
 ## 🎥 camera
 simple 2D camera and 3D orbit camera
