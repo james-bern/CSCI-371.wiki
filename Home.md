@@ -186,6 +186,13 @@ real celsius = LINEAR_REMAP(fahrenheit, 32.0, 212.0, 0.0, 100.0); // convert fro
 theta = CLAMP(theta, -RAD(90), RAD(90)); // enforce "theta must be between -90 deg and +90 deg"
 ```
 
+<hr>
+
+```c
+int _COUNT_OF(T fixed_size_array[]);
+````
+* `_COUNT_OF(foo)` returns the number of elements in fixed size array `foo`; use at your own risk
+
 ## 💪 sbuff
 **simple `std::vector` alternative**
 
@@ -361,9 +368,21 @@ void soup_draw(
 * `bool use_world_units_instead_of_pixels` changes the interpretation of `size_in_pixels` to be world units
 * `bool force_draw_on_top` is whether you want to force the primitives to be drawn on top of everything else
 
+
+```c
+int num_vertices = 4;
+vec2 *foo = (vec2 *) calloc(num_vertices, sizeof(vec2));
+int k = 0;
+foo[k++] = { -1.0, -1.0 };
+foo[k++] = { -1.0,  1.0 };
+foo[k++] = {  1.0,  1.0 };
+foo[k++] = {  1.0, -1.0 };
+soup_draw(PV, SOUP_QUADS, num_vertices, foo, NULL, monokai.red);
+```
+
 ```c
 vec2 foo[] = { { -1.0, -1.0 }, { -1.0, 1.0 }, { 1.0, 1.0 }, { 1.0, -1.0 } };
-soup_draw(PV, SOUP_QUADS, 4, foo, NULL, monokai.red);
+soup_draw(PV, SOUP_QUADS, _COUNT_OF(foo), foo, NULL, monokai.red);
 ```
 
 ```c
