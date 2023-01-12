@@ -37,12 +37,12 @@ docs about the docs
 * i assume you are familiar with [snail.cpp](snail.md)
 * `real` is a typedef for `double`
 * `vecX` typically means "this can be either a `vec2` or a `vec3`"
-* `void eso_vertex(real x, real y, real z = 0.0);` means "you can call this function without specifying `z` and the default argument of `0.0` will be filled in for you"; i.e., `eso_vertex(2.0, 1.0)` is equivalent to `eso_vertex(2.0, 1.0, 0.0);`
+* `void eso_vertex(real x, real y, real z = 0.0);` means "you can call this function without specifying `z` and the default argument (in this case `real z = 0.0`) will be filled in for you"; i.e., for this particular function, `eso_vertex(2.0, 1.0)` is equivalent to `eso_vertex(2.0, 1.0, 0.0);`
 * unless otherwise specified, angles are in radians
 * coordinate systems are always right-handed
 * the world y-axis points up
-* for help while cow is running, just press ? on the keyboard (don't forget to hold shift)
 * typical users should almost never have to call functions prefixed with an underscore
+* for help while cow is running, just press `?` on the keyboard (i.e., `SHIFT + /`)
 * good luck; have fun; make moovies -jim
 
 [^ back to top](#cowcpp)
@@ -97,7 +97,7 @@ void app() {
 }
 ```
 
-* to run a couple apps sequentially, we can do this...
+* to run a couple apps sequentially, we could do this...
 
 ```c
 // void app_A() {
@@ -168,8 +168,8 @@ TINY_VAL
 real RAD(real degrees);
 real DEG(real radians);
 ```
-* `RAD(theta)` converts from degrees -> radians; returns $\frac{\pi}{180.0}*\theta$
-* `DEG(theta)` converts from radians -> degrees; returns $\frac{180.0}{\pi}*\theta$
+* `RAD(theta)` converts from degrees -> radians; returns $\frac{\pi}{180.0}*\theta_{\text{deg}}$
+* `DEG(theta)` converts from radians -> degrees; returns $\frac{180.0}{\pi}*\theta_{\text{rad}}$
 ```c
 real ABS(real a);
 real SGN(real a);
@@ -220,8 +220,8 @@ struct Camera2D {
 };
 ```
 * `real screen_height_World` is the height of the screen in world coordinates
-* `o_x` is the x-coordinate of the camera's position
-* `o_y` is the y-coordinate of the camera's position
+* `real o_x` is the x-coordinate of the camera's position
+* `real o_y` is the y-coordinate of the camera's position
 
 ```c
 struct Camera3D {
@@ -235,14 +235,13 @@ struct Camera3D {
     real o_x;
     real o_y;
 ```
-_**note:** to use an ortho camera, set `angle_of_view` to 0_
 * `real persp_distance_to_origin` is the distance from camera to origin for a perspective camera
 * `real ortho_screen_height_World` is the height of the screen in world coordinates for an ortho camera
-* `real angle_of_view` is the angle of view for a perspective camera; set to 0 to use an ortho camera
-* `theta` is the camera's yaw
-* `phi` is the camera's pitch
-* `o_x` is analogous to the same field in a `Camera2D` (though hard to summarize in words)
-* `o_y` is analogous to the same field in a `Camera2D` (though hard to summarize in words)
+* `real angle_of_view` is the angle of view for a perspective camera; **set this to 0 to use an ortho camera**
+* `real theta` is the camera's yaw
+* `real phi` is the camera's pitch
+* `real o_x` is analogous to the same field in a `Camera2D` (though hard to summarize in words)
+* `real o_y` is analogous to the same field in a `Camera2D` (though hard to summarize in words)
 
 ```c
 void camera_move(CameraXD *camera);
@@ -366,6 +365,24 @@ eso_end();
 [^ back to top](#cowcpp)
 ## 🔠 text
 basic billboarded text; thank Sean Barrett for stb_easy_font.h!
+
+```c
+void text_draw(
+        mat4 PV,
+        char *text,
+        vecX position_World,
+        vecY color = { 1.0, 1.0, 1.0 },
+        real font_size_in_pixels = 0,
+        vec2 nudge_in_pixels = { 0.0, 0.0 },
+        bool force_draw_on_top = false);
+```
+* `mat4 PV` is the transform matrix
+* `char *text` is a null-terminated string
+* `vecX *position_World is the (top left) position in world coordinates
+* `vecY color` is the color of the text
+* `real font_size_in_pixels` is the font size
+* `vec2 nudge_in_pixels` is how much the text will be nudged in screen coordinates
+* `bool force_draw_on_top` is whether you want to force the text to be drawn on top of everything else
 
 [^ back to top](#cowcpp)
 ## 🎬 recorder
