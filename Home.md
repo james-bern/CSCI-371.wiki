@@ -5,6 +5,7 @@
 [👋](#-hello)
 [📐](#-defines)
 [💪](#-sbuff)
+[🌎](#-globals)
 [🎥](#-camera)
 [🐭](#-input)
 [🍲](#-soup)
@@ -227,6 +228,54 @@ sbuff_free(&numbers);
 ```
 
 [^ back to top](#links)
+
+## 🌎 globals
+all of cow.cpp's "state" that you might need to access directly is bundled up in a single struct
+
+_**note:** this data is understood to be read-only_
+```c
+struct Globals {
+    mat4 NDC_from_Screen;
+    mat4 I;
+```
+* `global.NDC_from_Screen` is the transform that maps from screen coordinates (i.e. pixel coordinates; good for writing GUI) to NDC (what OpenGL needs to draw something
+* `globals.I` is the 4x4 identity matrix 🤷‍♂️
+```c
+    bool key_pressed[];
+    bool key_held[];
+    bool key_released[];
+    bool shift_held;
+```
+* `globals.key_pressed[key]` is whether that key was just pressed; key can be `'a'`, `'b'`, ..., `'0'`, `'1'`, ..., `COW_KEY_SPACE`, `COW_KEY_TAB`, `COW_KEY_ARROW_LEFT`, `COW_KEY_ARROW_RIGHT`, `COW_KEY_ESCAPE`
+* `globals.key_held[key]` is whether that key is currently being held
+* `globals.key_released[key]` is whether that key was just released
+* `globals.shift_held` is whether shift is currently held
+```c
+    bool mouse_left_pressed;
+    bool mouse_left_held;
+    bool mouse_left_released;
+    bool mouse_right_pressed;
+    bool mouse_right_held;
+    bool mouse_right_released;
+    real mouse_wheel_offset;
+    vec2 mouse_position_Screen;
+    vec2 mouse_position_NDC;
+    vec2 mouse_change_in_position_Screen;
+    vec2 mouse_change_in_position_NDC;
+    int _mouse_owner;
+};
+Globals globals;
+```
+* `globals.mouse_left_pressed` is whether the left mouse button was just pressed
+* `globals.mouse_wheel_offset` is how far (in some random units) the mouse wheel was scrolled since last frame; this is a signed quantity
+* `globals.mouse_position_Screen` is the position of the mouse in screen coordinates
+* `globals.mouse_position_NDC` is the position of the mouse in normalized device coordinates
+* `globals.mouse_change_in_position_Screen` is the change in the mouse's position since last frame in screen coordinates
+* `globals.mouse_change_in_position_NDC` is the change in the mouse's position since last frame in normalized device coordinates
+* `globals._mouse_owner` is used internally, and that says which part of cow.cpp currently "owns" the mouse input; it can be `COW_MOUSE_OWNER_NONE`, `COW_MOUSE_OWNER_GUI`, `COW_MOUSE_OWNER_WIDGET`
+
+[^ back to top](#links)
+
 ## 🎥 camera
 simple 2D camera and 3D perspective/orthographic orbit camera
 
@@ -407,6 +456,9 @@ void text_draw(
 * `real font_size_in_pixels;` is the font size
 * `vec2 nudge_in_pixels;` is how much the text will be nudged in screen coordinates
 * `bool force_draw_on_top;` is whether you want to force the text to be drawn on top of everything else
+```
+text_draw(globals.NDC_from_Screen, "<- mouse", globals.mouse_position_Screen); 
+```
 
 [^ back to top](#links)
 ## 🎬 recorder
@@ -430,81 +482,6 @@ void sound_stop_all();
 * `sound_play_sound(filename);` plays a sound once
 * `sound_loop_music(filename);` loops a music track forever
 * `sound_stop_all();` stops playing all sounds and music
-
-[^ back to top](#links)
-## 🐮 cow 
-a big global struct with contents `cow.*` and some top level functions
-
-```c
-struct Cow {
-    mat4 I;
-    mat4 NDC_from_Screen;
-```
-* `cow.I` is an identity matrix 🤷‍♂️
-* `cow.NDC_from_Screen` is the transform which takes us from screen coordinates (i.e. pixel coordinates; good for writing GUI) to NDC (what OpenGL needs to draw something
-```c
-    bool key_pressed[];
-    bool key_held[];
-    bool key_released[];
-    bool shift_held;
-```
-* `cow.key_pressed[key]` is whether that key was just pressed; key can be `'a'`, `'b'`, ..., `'0'`, `'1'`, ..., `COW_KEY_SPACE`, `COW_KEY_TAB`, `COW_KEY_ARROW_LEFT`, `COW_KEY_ARROW_RIGHT`, `COW_KEY_ESCAPE`
-* `cow.key_held[key]` is whether that key is currently being held
-* `cow.key_released[key]` is whether that key was just released
-* `cow.shift_held` is whether shift is currently held
-```c
-    bool mouse_left_pressed;
-    bool mouse_left_held;
-    bool mouse_left_released;
-    bool mouse_right_pressed;
-    bool mouse_right_held;
-    bool mouse_right_released;
-    real mouse_wheel_offset;
-    vec2 mouse_position_Screen;
-    vec2 mouse_position_NDC;
-    vec2 mouse_change_in_position_Screen;
-    vec2 mouse_change_in_position_NDC;
-    int _mouse_owner;
-};
-```
-* `cow.mouse_left_pressed` is whether the left mouse button was just pressed
-* `cow.mouse_wheel_offset` is how far (in some random units) the mouse wheel was scrolled since last frame; this is a signed quantity
-* `cow.mouse_position_Screen` is the position of the mouse in screen coordinates
-* `cow.mouse_position_NDC` is the position of the mouse in normalized device coordinates
-* `cow.mouse_change_in_position_Screen` is the change in the mouse's position since last frame in screen coordinates
-* `cow.mouse_change_in_position_NDC` is the change in the mouse's position since last frame in normalized device coordinates
-* `cow._mouse_owner` is used internally, and that says which part of cow.cpp currently "owns" the mouse input; it can be `COW_MOUSE_OWNER_NONE`, `COW_MOUSE_OWNER_GUI`, `COW_MOUSE_OWNER_WIDGET`
-```c
-void _cow_init();
-void _cow_reset();
-bool cow_begin_frame();
-```
-* `_cow_init();` initializes cow.cpp; call once before using cow.cpp
-* `_cow_reset();` resets cow.cpp in between apps; call before each new app
-* `cow_begin_frame()` starts a new frame and returns whether the user has asked to quit the current app
-```c
-void app_A() {
-    while (cow_begin_frame()) {
-        printf("A\n");
-    }
-}
-
-void app_B() {
-    while (cow_begin_frame()) {
-        printf("B\n");
-    }
-}
-
-int main() {
-    _cow_init();
-    _cow_reset();
-    app_A();
-    _cow_reset();
-    app_B();
-}
-```
-
-[^ back to top](#cowcpp)
 
 # 🐌 snail.cpp
 
