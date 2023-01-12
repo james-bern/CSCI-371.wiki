@@ -213,7 +213,7 @@ template <typename T> struct StretchyBuffer {
 template <typename T> void sbuff_push_back(StretchyBuffer<T> *buffer, T element);
 template <typename T> void sbuff_free(StretchyBuffer<T> *buffer);
 ```
-* `int length;` is the number of elements currently stored in the stretchy buffer
+* `int length` is the number of elements currently stored in the stretchy buffer
 * `sbuff_push_back(&buffer, element);` appends (a copy of) `element` to `buffer`'s internal `data` array
 * `sbuff_free(&buffer);` frees `buffer`'s internal `data array` and zeroes out the struct
 ```c
@@ -237,9 +237,9 @@ struct Camera2D {
     real o_y;
 };
 ```
-* `real screen_height_World;` is the height of the screen in world coordinates
-* `real o_x;` is the x-coordinate of the camera's position
-* `real o_y;` is the y-coordinate of the camera's position
+* `real screen_height_World` is the height of the screen in world coordinates
+* `real o_x` is the x-coordinate of the camera's position
+* `real o_y` is the y-coordinate of the camera's position
 
 ```c
 struct Camera3D {
@@ -317,15 +317,15 @@ void soup_draw(
     bool use_world_units_instead_of_pixels = false, 
     bool force_draw_on_top = false);
 ```
-* `mat4 PVM;` is the transform matrix
-* `int primitive;` can be `SOUP_POINTS`, `SOUP_LINES`, `SOUP_LINE_STRIP`, `SOUP_LINE_LOOP`, `SOUP_TRIANGLES`, `SOUP_TRIANGLE_FAN`, `SOUP_TRIANGLE_STRIP`, `SOUP_TRIANGLE_MESH` `SOUP_QUADS`, `SOUP_QUAD_MESH`
-* `int num_vertices;` is the number of vertices supplied
-* `vecX *vertex_positions;` are the positions of those vertices
-* `vecY *vertex_colors;` are the colors of those vertices; pass NULL to draw all vertices the same color
-* `vecY color_if_vertex_colors_is_NULL;` is the color used for drawing if `vertex_colors` is NULL
-* `real size_in_pixels;` is the size of the primitive in pixels; ignored when drawing triangles and quads; pass 0 to use default size
-* `bool use_world_units_instead_of_pixels;` changes the interpretation of `size_in_pixels` to be world units
-* `bool force_draw_on_top;` is whether you want to force the primitives to be drawn on top of everything else
+* `mat4 PVM` is the transform matrix
+* `int primitive` can be `SOUP_POINTS`, `SOUP_LINES`, `SOUP_LINE_STRIP`, `SOUP_LINE_LOOP`, `SOUP_TRIANGLES`, `SOUP_TRIANGLE_FAN`, `SOUP_TRIANGLE_STRIP`, `SOUP_TRIANGLE_MESH` `SOUP_QUADS`, `SOUP_QUAD_MESH`
+* `int num_vertices` is the number of vertices supplied
+* `vecX *vertex_positions` are the positions of those vertices
+* `vecY *vertex_colors` are the colors of those vertices; pass NULL to draw all vertices the same color
+* `vecY color_if_vertex_colors_is_NULL` is the color used for drawing if `vertex_colors` is NULL
+* `real size_in_pixels` is the size of the primitive in pixels; ignored when drawing triangles and quads; pass 0 to use default size
+* `bool use_world_units_instead_of_pixels` changes the interpretation of `size_in_pixels` to be world units
+* `bool force_draw_on_top` is whether you want to force the primitives to be drawn on top of everything else
 
 ```c
 vec2 foo[] = { { -1.0, -1.0 }, { -1.0, 1.0 }, { 1.0, 1.0 }, { 1.0, -1.0 } };
