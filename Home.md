@@ -209,7 +209,7 @@ simple `std::vector` alternative
 ```c
 template <typename T> struct StretchyBuffer {
     int length;
-    int capacity;
+    int _capacity;
     T *data;
     T &operator [](int index) { return data[index]; }
 };
