@@ -1,11 +1,4 @@
-```c
-// ^__^                               ,--.,----. ,-----. ,--.     .----.   @   @
-// (..)\_______     ,---. ,---.  ,---.`--''.-.  |'--,  //   |    / .-"-.`.  \v/ 
-// (oo)\       )\/ | .--'(  .-' | .--',--.  .' <  .'  / `|  |    | | '\ \ \_/ ) 
-//     ||----w |   \ `--..-'  `)\ `--.|  |/'-'  |/   /   |  |  ,-\ `-.' /.'  /  
-//     ||     ||    `---'`----'  `---'`--'`----' `--'    `--' '---`----'----'
-
-```
+# links
 
 [ℹ](#ℹ-meta)
 [👋](#-hello)
@@ -45,7 +38,7 @@ docs about the docs
 * typical users should almost never have to call functions prefixed with an underscore
 * good luck; have fun; make moovies -jim
 
-[^ back to top](#cowcpp)
+[^ back to top](#links)
 ## 👋 hello
 hello world; hello cow
 
@@ -148,7 +141,7 @@ int main() {
 
 _**note:** the syntax must be followed carefully; don't mix and match with `_cow_init();`, `_cow_reset();`; don't write `app_A()` instead of `APP(app_A);`_
 
-[^ back to top](#cowcpp)
+[^ back to top](#links)
 ## 📐 defines
 some useful macros (written here as if they were functions)
 
@@ -208,7 +201,7 @@ real celsius = LINEAR_REMAP(fahrenheit, 32.0, 212.0, 0.0, 100.0); // convert fro
 theta = CLAMP(theta, -RAD(90), RAD(90)); // enforce "theta must be between -90 deg and +90 deg"
 ```
 
-[^ back to top](#cowcpp)
+[^ back to top](#links)
 ## 🎥 camera
 simple 2D camera and 3D orbit camera
 
@@ -283,7 +276,7 @@ while (cow_begin_frame()) {
 }
 ```
 
-[^ back to top](#cowcpp)
+[^ back to top](#links)
 ## 🍲 soup
 triangle-soup, "point-soup" (point cloud), line...soup? the possibilities are truly endless
 
@@ -314,7 +307,7 @@ vec2 foo[] = { { -1.0, -1.0 }, { -1.0, 1.0 }, { 1.0, 1.0 }, { 1.0, -1.0 } };
 soup_draw(PV, SOUP_QUADS, 4, foo, NULL, monokai.red);
 ```
 
-[^ back to top](#cowcpp)
+[^ back to top](#links)
 ## 🥫 eso
 "easy soup"; it's a wrapper around `soup_draw(...)` that handles memory for you
 
@@ -363,19 +356,19 @@ eso_vertex(o);
 eso_vertex(o + z);
 eso_end();
 ```
-[^ back to top](#cowcpp)
+[^ back to top](#links)
 ## 🔠 text
 basic billboarded text; thank Sean Barrett for stb_easy_font.h!
 
-[^ back to top](#cowcpp)
+[^ back to top](#links)
 ## 🎬 recorder
 screen capture; thanks Jon Olick for jo_mpeg.h!--and Wladislav Artsimovich for the C port :3
 
-[^ back to top](#cowcpp)
+[^ back to top](#links)
 ## 🔊 sound
 sound and music; thank Randy Gaul for cute_sound.h!
 
-[^ back to top](#cowcpp)
+[^ back to top](#links)
 ## 🐮 cow 
 a big global struct with contents `cow.*` and some top level functions
 
