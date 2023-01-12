@@ -359,6 +359,23 @@ eso_end();
 [^ back to top](#links)
 ## 🔠 text
 basic billboarded text; thank Sean Barrett for stb_easy_font.h!
+```c
+void text_draw(
+        mat4 PV,
+        char *text,
+        vecX position_World,
+        vecY color = { 1.0, 1.0, 1.0 },
+        real font_size_in_pixels = 0,
+        vec2 nudge_in_pixels = { 0.0, 0.0 },
+        bool force_draw_on_top = false);
+```
+* `mat4 PV` is the transform matrix
+* `char *text` is a null-terminated string
+* `vecX *position_World is the (top left) position in world coordinates
+* `vecY color` is the color of the text
+* `real font_size_in_pixels` is the font size
+* `vec2 nudge_in_pixels` is how much the text will be nudged in screen coordinates
+* `bool force_draw_on_top` is whether you want to force the text to be drawn on top of everything else
 
 [^ back to top](#links)
 ## 🎬 recorder
