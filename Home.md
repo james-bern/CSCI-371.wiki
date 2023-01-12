@@ -12,7 +12,7 @@
 
 # 🐄 cow.cpp
 
-## ℹ FAQ's
+## 🙋‍♀️ FAQ's
 
 * when in doubt, ignore anything prefixed with an underscore (i.e., call `soup_draw(...)`, not `_soup_draw(...)`)
 * `real` is a typedef for `double`
