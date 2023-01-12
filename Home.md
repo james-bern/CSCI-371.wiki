@@ -128,7 +128,7 @@ _**note:** the syntax must be followed carefully; don't mix and match with `_cow
 
 [^ back to top](#links)
 ## 📐 defines
-some useful macros (written here as if they were functions)
+**some useful macros** (written here as if they were functions)
 
 ```c
 void ASSERT(bool condition);
@@ -187,7 +187,7 @@ theta = CLAMP(theta, -RAD(90), RAD(90)); // enforce "theta must be between -90 d
 ```
 
 ## 💪 sbuff
-simple `std::vector` alternative
+**simple `std::vector` alternative**
 
 ```c
 template <typename T> struct StretchyBuffer {
@@ -215,7 +215,7 @@ sbuff_free(&numbers);
 [^ back to top](#links)
 
 ## 🌎 globals
-### all of cow.cpp's "state" that you might need to access directly is bundled up in a single struct
+**all of cow.cpp's "state" that you might need to access directly is bundled up in this single struct**
 
 _**note:** this data is understood to be read-only_
 ```c
@@ -262,7 +262,7 @@ Globals globals;
 [^ back to top](#links)
 
 ## 🎥 camera
-simple 2D camera and 3D perspective/orthographic orbit camera
+**a simple 2D camera and 3D perspective/orthographic orbit camera**
 
 ```c
 struct Camera2D {
@@ -337,7 +337,7 @@ while (cow_begin_frame()) {
 
 [^ back to top](#links)
 ## 🍲 soup
-triangle-soup, "point-soup" (point cloud), line...soup? the possibilities are truly endless
+**triangle-soup, "point-soup" (point cloud), line...soup?** the possibilities are truly endless
 
 ```c
 void soup_draw(
@@ -374,7 +374,7 @@ soup_draw(PV, SOUP_POINTS, vertex_positions.length, vertex_positions.data, NULL,
 
 [^ back to top](#links)
 ## 🥫 eso
-"easy soup"; it's a wrapper around `soup_draw(...)` that handles memory for you
+**"easy soup"**; it's a wrapper around `soup_draw(...)` that handles memory for you
 
 * "eso" rhymes with "miso" :)
 ```c
@@ -423,7 +423,7 @@ eso_end();
 ```
 [^ back to top](#links)
 ## 🔠 text
-basic billboarded text; thank Sean Barrett for stb_easy_font.h!
+**basic billboarded text**; thank Sean Barrett for stb_easy_font.h!
 ```c
 void text_draw(
         mat4 PV,
@@ -447,14 +447,14 @@ text_draw(globals.NDC_from_Screen, "<- mouse", globals.mouse_position_Screen);
 
 [^ back to top](#links)
 ## 🎬 recorder
-screen capture; thanks Jon Olick for jo_mpeg.h!--and Wladislav Artsimovich for the C port :3
+**screen capture**; thanks Jon Olick for jo_mpeg.h!--and Wladislav Artsimovich for the C port :3
 
 * press `?` for hotkey and tweaks
 * captures are automatically saved to the recordings directory inside the codebase
 
 [^ back to top](#links)
 ## 🔊 sound
-sound and music; thank Randy Gaul for cute_sound.h!
+**sound and music**; thank Randy Gaul for cute_sound.h!
 * does not work on Ubuntu (yet)
 * only supports 16-bit wav files
 ```c
@@ -469,7 +469,7 @@ void sound_stop_all();
 * `sound_stop_all();` stops playing all sounds and music
 
 # 🐌 snail.cpp
-
+**smol and slow linalg library**
 ```c
 Vec cwiseAbs(Vec a);
 Vec cwiseMin(Vec a);
