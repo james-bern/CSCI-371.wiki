@@ -367,8 +367,11 @@ soup_draw(PV, SOUP_QUADS, 4, foo, NULL, monokai.red);
 ```
 
 ```c
-StretchyBuffer<vec3> vertex_positions = {};
-// ... (sbuff_push_back to vertex_positions) ...
+StretchyBuffer<vec2> vertex_positions = {};
+sbuff_push_back(&vertex_positions, { -1.0, -1.0 });
+sbuff_push_back(&vertex_positions, { -1.0,  1.0 });
+sbuff_push_back(&vertex_positions, {  1.0,  1.0 });
+sbuff_push_back(&vertex_positions, {  1.0, -1.0 });
 soup_draw(PV, SOUP_POINTS, vertex_positions.length, vertex_positions.data, NULL, monokai.red);
 ```
 
