@@ -14,7 +14,7 @@
 
 ## 🙋‍♀️ FAQ's
 
-* when in doubt, ignore anything prefixed with an underscore (i.e., call `soup_draw(...)`, not `_soup_draw(...)`)
+* ignore anything prefixed with an underscore (i.e., call `soup_draw(...)`, not `_soup_draw(...)`)
 * `real` is a typedef for `double`
 * `vecX` typically means "this can be either a `vec2` or a `vec3`"
 * `void eso_vertex(real x, real y, real z = 0.0);` means "you can call this function without specifying `z` and the default argument of `0.0` will be filled in for you"; i.e., `eso_vertex(2.0, 1.0)` is equivalent to `eso_vertex(2.0, 1.0, 0.0);`
