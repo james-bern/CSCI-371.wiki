@@ -21,7 +21,7 @@
 |
 [🐌](#snailcpp)
 
-# cow.cpp
+# 🐄 cow.cpp
 
 ## ℹ meta 
 
@@ -460,7 +460,7 @@ int main() {
 
 [^ back to top](#cowcpp)
 
-# snail.cpp
+# 🐌 snail.cpp
 
 ```c
 Vec cwiseAbs(Vec a);
