@@ -1,5 +1,6 @@
 # links
 
+[🐄](#-cowcpp) |
 [ℹ](#ℹ-meta)
 [👋](#-hello)
 [📐](#-defines)
@@ -18,7 +19,8 @@
 [🔧](#-util)
 [🐇](#-mesh)
 [🐮](#-cow)
-|
+
+
 [🐌](#-snailcpp)
 
 # 🐄 cow.cpp
@@ -381,9 +383,24 @@ void text_draw(
 ## 🎬 recorder
 screen capture; thanks Jon Olick for jo_mpeg.h!--and Wladislav Artsimovich for the C port :3
 
+* press `?` for more info
+* captures are automatically saved to the recordings directory inside the codebase
+
 [^ back to top](#links)
 ## 🔊 sound
 sound and music; thank Randy Gaul for cute_sound.h!
+* does not work on Ubuntu (yet)
+* only supports 16 bit wav files
+```c
+void sound_attach_to_gui();
+void sound_play_sound(char *filename);
+void sound_loop_music(char *filename);
+void sound_stop_all();
+```
+* `sound_attach_to_gui()` adds sound controls to the GUI
+* `sound_play_sound(filename)` plays a sound once
+* `sound_loop_music(filename)` loops a music track forever
+* `sound_stop_all()` stops playing all sounds and music
 
 [^ back to top](#links)
 ## 🐮 cow 
