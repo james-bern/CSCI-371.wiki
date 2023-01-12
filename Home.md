@@ -26,7 +26,6 @@
 
 [^ back to top](#links)
 ## 👋 hello
-hello world; hello cow
 
 * here is an (empty) cow app
 
@@ -216,7 +215,7 @@ sbuff_free(&numbers);
 [^ back to top](#links)
 
 ## 🌎 globals
-all of cow.cpp's "state" that you might need to access directly is bundled up in a single struct
+###all of cow.cpp's "state" that you might need to access directly is bundled up in a single struct
 
 _**note:** this data is understood to be read-only_
 ```c
