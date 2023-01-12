@@ -1,7 +1,7 @@
 # links
 
 [🐄](#-cowcpp) |
-[ℹ](#ℹ-meta)
+[ℹ](#ℹ-faqs)
 [👋](#-hello)
 [📐](#-defines)
 [💪](#-sbuff)
@@ -25,11 +25,9 @@
 
 # 🐄 cow.cpp
 
-## ℹ meta 
+## ℹ FAQ's
 
-docs about the docs
-
-* i assume you are familiar with [snail.cpp](snail.md)
+* when in doubt, ignore anything prefixed with an underscore (i.e., call `soup_draw(...)`, not `_soup_draw(...)`)
 * `real` is a typedef for `double`
 * `vecX` typically means "this can be either a `vec2` or a `vec3`"
 * `void eso_vertex(real x, real y, real z = 0.0);` means "you can call this function without specifying `z` and the default argument of `0.0` will be filled in for you"; i.e., `eso_vertex(2.0, 1.0)` is equivalent to `eso_vertex(2.0, 1.0, 0.0);`
@@ -37,7 +35,6 @@ docs about the docs
 * coordinate systems are always right-handed
 * the world y-axis points up
 * for help while cow is running, just press ? on the keyboard (don't forget to hold shift)
-* typical users should almost never have to call functions prefixed with an underscore
 * good luck; have fun; make moovies -jim
 
 [^ back to top](#links)
@@ -216,9 +213,9 @@ template <typename T> struct StretchyBuffer {
 template <typename T> void sbuff_push_back(StretchyBuffer<T> *buffer, T element);
 template <typename T> void sbuff_free(StretchyBuffer<T> *buffer);
 ```
-* `int length` is the number of elements currently stored in the stretchy buffer
-* `sbuff_push_back(&buffer, element)` appends (a copy of) `element` to `buffer`'s internal `data` array
-* `sbuff_free(&buffer)` frees `buffer`'s internal `data array` and zeroes out the struct
+* `int length;` is the number of elements currently stored in the stretchy buffer
+* `sbuff_push_back(&buffer, element);` appends (a copy of) `element` to `buffer`'s internal `data` array
+* `sbuff_free(&buffer);` frees `buffer`'s internal `data array` and zeroes out the struct
 ```c
 // print "42" in an incredibly roundabout fashion
 StretchyBuffer<int> numbers = {};
@@ -231,7 +228,7 @@ sbuff_free(&numbers);
 
 [^ back to top](#links)
 ## 🎥 camera
-simple 2D camera and 3D orbit camera
+simple 2D camera and 3D perspective/orthographic orbit camera
 
 ```c
 struct Camera2D {
@@ -240,9 +237,9 @@ struct Camera2D {
     real o_y;
 };
 ```
-* `real screen_height_World` is the height of the screen in world coordinates
-* `o_x` is the x-coordinate of the camera's position
-* `o_y` is the y-coordinate of the camera's position
+* `real screen_height_World;` is the height of the screen in world coordinates
+* `real o_x;` is the x-coordinate of the camera's position
+* `real o_y;` is the y-coordinate of the camera's position
 
 ```c
 struct Camera3D {
@@ -260,10 +257,10 @@ _**note:** to use an ortho camera, set `angle_of_view` to 0_
 * `real persp_distance_to_origin` is the distance from camera to origin for a perspective camera
 * `real ortho_screen_height_World` is the height of the screen in world coordinates for an ortho camera
 * `real angle_of_view` is the angle of view for a perspective camera; set to 0 to use an ortho camera
-* `theta` is the camera's yaw
-* `phi` is the camera's pitch
-* `o_x` is analogous to the same field in a `Camera2D` (though hard to summarize in words)
-* `o_y` is analogous to the same field in a `Camera2D` (though hard to summarize in words)
+* `real theta` is the camera's yaw
+* `real phi` is the camera's pitch
+* `real o_x` is analogous to the same field in a `Camera2D` (though hard to summarize in words)
+* `real o_y` is analogous to the same field in a `Camera2D` (though hard to summarize in words)
 
 ```c
 void camera_move(CameraXD *camera);
@@ -274,8 +271,8 @@ mat4 camera_get_P(CameraXD *camera);
 mat4 camera_get_PV(CameraXD *camera);
 ```
 _**note:** `CameraXD` means the function can be called on a `Camera2D` or a `Camera3D`_
-* `camera_move(camera)` lets you move the camera using mouse controls; rotate by holding left mouse button, pan by holding right mouse button, zoom with the mouse wheel
-* `camera_attach_to_gui(camera)` reads out the camera to the gui with sliders
+* `camera_move(camera);` lets you move the camera using mouse controls; rotate by holding left mouse button, pan by holding right mouse button, zoom with the mouse wheel
+* `camera_attach_to_gui(camera);` reads out the camera to the gui with sliders
 
 * `camera_get_C(camera)` returns the camera matrix
 ```math
@@ -320,15 +317,15 @@ void soup_draw(
     bool use_world_units_instead_of_pixels = false, 
     bool force_draw_on_top = false);
 ```
-* `mat4 PVM` is the transform matrix
-* `int primitive` can be `SOUP_POINTS`, `SOUP_LINES`, `SOUP_LINE_STRIP`, `SOUP_LINE_LOOP`, `SOUP_TRIANGLES`, `SOUP_TRIANGLE_FAN`, `SOUP_TRIANGLE_STRIP`, `SOUP_TRIANGLE_MESH` `SOUP_QUADS`, `SOUP_QUAD_MESH`
-* `int num_vertices` is the number of vertices supplied
-* `vecX *vertex_positions` are the positions of those vertices
-* `vecY *vertex_colors` are the colors of those vertices; pass NULL to draw all vertices the same color
-* `vecY color_if_vertex_colors_is_NULL` is the color used for drawing if `vertex_colors` is NULL
-* `real size_in_pixels` is the size of the primitive in pixels; ignored when drawing triangles and quads; pass 0 to use default size
-* `bool use_world_units_instead_of_pixels` changes the interpretation of `size_in_pixels` to be world units
-* `bool force_draw_on_top` is whether you want to force the primitives to be drawn on top of everything else
+* `mat4 PVM;` is the transform matrix
+* `int primitive;` can be `SOUP_POINTS`, `SOUP_LINES`, `SOUP_LINE_STRIP`, `SOUP_LINE_LOOP`, `SOUP_TRIANGLES`, `SOUP_TRIANGLE_FAN`, `SOUP_TRIANGLE_STRIP`, `SOUP_TRIANGLE_MESH` `SOUP_QUADS`, `SOUP_QUAD_MESH`
+* `int num_vertices;` is the number of vertices supplied
+* `vecX *vertex_positions;` are the positions of those vertices
+* `vecY *vertex_colors;` are the colors of those vertices; pass NULL to draw all vertices the same color
+* `vecY color_if_vertex_colors_is_NULL;` is the color used for drawing if `vertex_colors` is NULL
+* `real size_in_pixels;` is the size of the primitive in pixels; ignored when drawing triangles and quads; pass 0 to use default size
+* `bool use_world_units_instead_of_pixels;` changes the interpretation of `size_in_pixels` to be world units
+* `bool force_draw_on_top;` is whether you want to force the primitives to be drawn on top of everything else
 
 ```c
 vec2 foo[] = { { -1.0, -1.0 }, { -1.0, 1.0 }, { 1.0, 1.0 }, { 1.0, -1.0 } };
@@ -356,10 +353,10 @@ void eso_vertex(vec3 xyz);
 void eso_end();
 ```
 _**note:** `eso_color(...)` and `eso_vertex(...)` have a multiple (equivalent) signatures; call whichever version is most convenient for your data_
-* call `eso_begin(...)` to start a drawing
-* call `eso_color(...)` to set the color used by subsequent calls to `eso_vertex(...)`
-* call `eso_vertex(...)` to draw a vertex
-* call `eso_end(...)` to finish the drawing
+* call `eso_begin(...);` to start a drawing
+* call `eso_color(...);` to set the color used by subsequent calls to `eso_vertex(...)`
+* call `eso_vertex(...);` to draw a vertex
+* call `eso_end(...);` to finish the drawing
 
 ```c
 eso_begin(PV, SOUP_QUADS);
@@ -403,36 +400,36 @@ void text_draw(
         vec2 nudge_in_pixels = { 0.0, 0.0 },
         bool force_draw_on_top = false);
 ```
-* `mat4 PV` is the transform matrix
-* `char *text` is a null-terminated string
-* `vecX *position_World is the (top left) position in world coordinates
-* `vecY color` is the color of the text
-* `real font_size_in_pixels` is the font size
-* `vec2 nudge_in_pixels` is how much the text will be nudged in screen coordinates
-* `bool force_draw_on_top` is whether you want to force the text to be drawn on top of everything else
+* `mat4 PV;` is the transform matrix
+* `char *text;` is a null-terminated string
+* `vecX *position_World;` is the (top left) position in world coordinates
+* `vecY color;` is the color of the text
+* `real font_size_in_pixels;` is the font size
+* `vec2 nudge_in_pixels;` is how much the text will be nudged in screen coordinates
+* `bool force_draw_on_top;` is whether you want to force the text to be drawn on top of everything else
 
 [^ back to top](#links)
 ## 🎬 recorder
 screen capture; thanks Jon Olick for jo_mpeg.h!--and Wladislav Artsimovich for the C port :3
 
-* press `?` for more info
+* press `?` for hotkey and tweaks
 * captures are automatically saved to the recordings directory inside the codebase
 
 [^ back to top](#links)
 ## 🔊 sound
 sound and music; thank Randy Gaul for cute_sound.h!
 * does not work on Ubuntu (yet)
-* only supports 16 bit wav files
+* only supports 16-bit wav files
 ```c
 void sound_attach_to_gui();
 void sound_play_sound(char *filename);
 void sound_loop_music(char *filename);
 void sound_stop_all();
 ```
-* `sound_attach_to_gui()` adds sound controls to the GUI
-* `sound_play_sound(filename)` plays a sound once
-* `sound_loop_music(filename)` loops a music track forever
-* `sound_stop_all()` stops playing all sounds and music
+* `sound_attach_to_gui();` adds sound controls to the GUI
+* `sound_play_sound(filename);` plays a sound once
+* `sound_loop_music(filename);` loops a music track forever
+* `sound_stop_all();` stops playing all sounds and music
 
 [^ back to top](#links)
 ## 🐮 cow 
