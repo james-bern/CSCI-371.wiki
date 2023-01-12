@@ -257,7 +257,7 @@ Globals globals;
 * `globals.mouse_position_NDC` is the position of the mouse in normalized device coordinates
 * `globals.mouse_change_in_position_Screen` is the change in the mouse's position since last frame in screen coordinates
 * `globals.mouse_change_in_position_NDC` is the change in the mouse's position since last frame in normalized device coordinates
-* `globals._mouse_owner` is used internally, and that says which part of cow.cpp currently "owns" the mouse input; it can be `COW_MOUSE_OWNER_NONE`, `COW_MOUSE_OWNER_GUI`, `COW_MOUSE_OWNER_WIDGET`
+* `globals._mouse_owner` is used internally, and says which part of cow.cpp currently "owns" the mouse input; it can be `COW_MOUSE_OWNER_NONE`, `COW_MOUSE_OWNER_GUI`, `COW_MOUSE_OWNER_WIDGET`
 
 [^ back to top](#links)
 
