@@ -19,7 +19,7 @@
 [🐇](#-mesh)
 [🐮](#-cow)
 |
-[🐌](#snailcpp)
+[🐌](#-snailcpp)
 
 # 🐄 cow.cpp
 
