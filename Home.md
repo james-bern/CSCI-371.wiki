@@ -1,6 +1,6 @@
 # todo
 
-[???] (#-gui)
+[???] (#-gui) -- paused; playing; tabbed
 [🐭](#-input)
 [💡](#-itri)
 [🟧](#-window)
