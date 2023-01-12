@@ -309,6 +309,12 @@ vec2 foo[] = { { -1.0, -1.0 }, { -1.0, 1.0 }, { 1.0, 1.0 }, { 1.0, -1.0 } };
 soup_draw(PV, SOUP_QUADS, 4, foo, NULL, monokai.red);
 ```
 
+```c
+StretchyBuffer<vec3> vertex_positions = {};
+// ... (sbuff_push_back to vertex_positions) ...
+soup_draw(PV, SOUP_POINTS, vertex_positions.length, vertex_positions.data, NULL, monokai.red);
+```
+
 [^ back to top](#links)
 ## 🥫 eso
 "easy soup"; it's a wrapper around `soup_draw(...)` that handles memory for you
