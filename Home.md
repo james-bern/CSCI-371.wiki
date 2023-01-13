@@ -762,8 +762,8 @@ mat4 M4_RotationAxisAngle(vec3 axis, real angle);
 ```c
 vec3 a = ...;
 vec3 b = ...;
-real c = ...;
-vec3 c = c * (a + b);
+real r = ...;
+vec3 c = r * (a + b);
 ```
 ## matrix-vector multiplication
 $\mathbf{b} \leftarrow \mathbf{A} \mathbf{x}$
