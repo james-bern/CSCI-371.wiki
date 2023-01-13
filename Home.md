@@ -555,6 +555,24 @@ text_draw(globals.NDC_from_Screen, "<- mouse", globals.mouse_position_Screen);
 * press `?` for hotkey and tweaks
 * captures are automatically saved to the recordings directory inside the codebase
 
+## 🟧 window
+**some little wrappers around GLFW**
+```c
+vec2 window_get_size();
+void window_set_size(vec2 size);
+void window_set_position(vec2 position);
+void window_set_clear_color(real r, real g, real b, real a = 1.0);
+void window_set_clear_color(vec3 rgb, real a = 1.0);
+void window_set_floating(bool floating);
+void window_set_decorated(bool decorated);
+```
+* the `size` of the window is in pixels
+* the `position` of the window is in pixels
+* the window is cleared with the (internally stored) clear color as part of `cow_begin_frame()`
+* a "floating" window is always above any other windows
+* a "decorated" window has a menu bar, quit button, etc.
+
+
 ## 🔊 sound
 **sound and music**; thank Randy Gaul for cute_sound.h!
 * does not work on Ubuntu (yet)
