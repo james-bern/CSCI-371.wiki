@@ -571,7 +571,7 @@ void window_set_decorated(bool decorated);
 * a "decorated" window has a menu bar, quit button, etc.
 
 ## 🕶 shader
-**stuff to make working with basic shaders easier** (if you want to do something avant garde, a better starting point is learnopengl.com)
+**stuff to make working with basic shaders easier** (if you want to do something avant garde, a better starting point is [learnopengl.com](learnopengl.com))
 
 ```c
 int shader_compile_and_build_program(char *vertex_shader_source, char *fragment_shader_source, char *geometry_shader_source = NULL);
