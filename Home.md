@@ -571,23 +571,79 @@ void window_set_decorated(bool decorated);
 * a "decorated" window has a menu bar, quit button, etc.
 
 ## 🕶 shader
-**easy-to-use shader wrappers** (if you want to do something avant garde, a better starting point is [learnopengl.com](learnopengl.com))
+**easy to use shader wrappers (relatively speaking)**; if you want to do something avant garde, a better starting point is [learnopengl.com](learnopengl.com)
 
 ```c
-int shader_compile_and_build_program(char *vertex_shader_source, char *fragment_shader_source, char *geometry_shader_source = NULL);
+Shader shader_create(
+        char *vertex_shader_source,
+        int number_of_vertex_attributes,
+        char *fragment_shader_source,
+        char *geometry_shader_source = NULL);
 ```
-* compiles the supplied sources into a shader program; each source should be a NULL-terminated string; supplying a geometry shader is optional
+* returns a mysterious struct you need to hold onto (but never touch yourself)
+* each source should be a NULL-terminated string; supplying a geometry shader is optional
+* `number_of_vertex_attributes` should be the number of `layout (location = i) in vecX foo;`-lines in `vertex_shader_source`
+
 
 ```c
-void shader_set_uniform(int shader_program_ID, char *name, T value);
+template <typename T> void shader_set_uniform(Shader *shader, char *name, T value);
 ```
 * specifies the `value` of uniform variable named `name` for the shader program corresponding to `shader_program_ID`
 * `value` can be `bool`, `int`, `real`, `vec2`, `vec3`, or `mat4`
-* if in doubt, you are free to fall back to, e.g., `void _shader_set_uniform_real(int shader_program_ID, char *name, real value);`
 * the type must match (i.e. a `vec2` in your C++ code should correspond to a `vec2` in your GLSL code); the exceptition is a `real` in your C++ code should correspond to a `float` in your GLSL code
 
 ```c
+template <int D> void shader_pass_vertex_attribute(Shader *shader, int num_vertices, Vec<D> *vertex_attribute);
+```
+* pass a vertex attribute to the shader
+* you need to pass attributes in the same order that they are laid out in your vertex shader (see sample code)
+* the total number of times you call this function per-draw must match the `number_of_vertex_attributes` you supplied when you created the shader
 
+```c
+void shader_draw(Shader *shader, int num_triangles, int3 *triangle_indices) ;
+```
+* draw (hopefully something shows up) :)
+
+```c
+void eg_shader() {
+    char *vertex_shader_source = R""(
+        #version 330 core
+        uniform mat4 PVM;
+        layout (location = 0) in vec2 p_model;
+        layout (location = 1) in vec3 _color;
+        out vec3 color;
+        void main() {
+            color = _color;
+            gl_Position = PVM * vec4(p_model, 1.0, 1.0);
+        }
+    )"";
+
+    char *fragment_shader_source = R""(
+        #version 330 core
+        in vec3 color;
+        out vec4 fragColor;
+        void main() {
+            fragColor = vec4(color, 1.0);
+        }
+    )"";
+
+    Shader shader = shader_create(vertex_shader_source, 2, fragment_shader_source);
+
+    int num_vertices = 4;
+    vec2 vertex_positions[] = { { -1.0, -1.0 }, { 1.0, -1.0 }, { 1.0, 1.0 }, { -1.0, 1.0 } };
+    vec3 vertex_colors[] = { monokai.red, monokai.yellow, monokai.blue, monokai.black };
+    int num_triangles = 2;
+    int3 triangle_indices[] = { { 0, 1, 2 }, { 0, 2, 3 } };
+
+    Camera2D camera = { 10.0 };
+    while (cow_begin_frame()) {
+        camera_move(&camera);
+        shader_set_uniform(&shader, "PVM", camera_get_PV(&camera));
+        shader_pass_vertex_attribute(&shader, num_vertices, vertex_positions);
+        shader_pass_vertex_attribute(&shader, num_vertices, vertex_colors);
+        shader_draw(&shader, num_triangles, triangle_indices);
+    }
+}
 ```
 
  
