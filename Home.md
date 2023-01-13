@@ -611,12 +611,12 @@ void eg_shader() {
     char *vertex_shader_source = R""(
         #version 330 core
         uniform mat4 transform;
-        layout (location = 0) in vec2 vertex_position;
-        layout (location = 1) in vec3 vertex_color;
+        layout (location = 0) in vec3 vertex_position;
+        layout (location = 1) in vec3 vertex_normal;
         out vec3 color;
         void main() {
-            color = vertex_color;
-            gl_Position = transform * vec4(vertex_position, 0.0, 1.0);
+            color = vertex_normal;
+            gl_Position = transform * vec4(vertex_position, 1.0);
         }
     )"";
 
@@ -631,18 +631,19 @@ void eg_shader() {
 
     Shader shader = shader_create(vertex_shader_source, 2, fragment_shader_source);
 
-    int num_vertices = 4;
-    vec2 vertex_positions[] = { { -1.0, -1.0 }, { 1.0, -1.0 }, { 1.0, 1.0 }, { -1.0, 1.0 } };
-    vec3 vertex_colors[] = { monokai.red, monokai.yellow, monokai.blue, monokai.black };
-    int num_triangles = 2;
-    int3 triangle_indices[] = { { 0, 1, 2 }, { 0, 2, 3 } };
+    IndexedTriangleMesh3D mesh = meshlib.itri_bunny;
+    int num_vertices       = mesh.num_vertices;
+    vec3 *vertex_positions = mesh.vertex_positions;
+    vec3 *vertex_normals   = mesh.vertex_normals;
+    int num_triangles      = mesh.num_triangles;
+    int3 *triangle_indices = mesh.triangle_indices;
 
-    Camera2D camera = { 10.0 };
+    Camera3D camera = { 5.0 };
     while (cow_begin_frame()) {
         camera_move(&camera);
-        shader_set_uniform(&shader, "PVM", camera_get_PV(&camera));
+        shader_set_uniform(&shader, "transform", camera_get_PV(&camera));
         shader_pass_vertex_attribute(&shader, num_vertices, vertex_positions);
-        shader_pass_vertex_attribute(&shader, num_vertices, vertex_colors);
+        shader_pass_vertex_attribute(&shader, num_vertices, vertex_normals);
         shader_draw(&shader, num_triangles, triangle_indices);
     }
 }
