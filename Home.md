@@ -690,7 +690,7 @@ therefore, code like this
 vec2 a = { 1.0, 2.0 };
 vec2 b = a + { 5.0, 3.0 }; // does NOT compile
 ```
-will trigger compile error like this
+will trigger compile errors like this
 ```
 error C2059: syntax error: '{'
 error C2143: syntax error: missing ';' before...
