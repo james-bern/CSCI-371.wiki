@@ -570,6 +570,14 @@ void window_set_decorated(bool decorated);
 * a "floating" window is always above any other windows
 * a "decorated" window has a menu bar, quit button, etc.
 
+## 💡 itri
+**general-purpose shader for very basic drawing of indexed triangle meshes** (Phong shading or a single texture; can also do matcap)
+* TODO
+
+## 🐇 mesh
+**just a couple convenient structs and some builtin meshes**
+* TODO
+
 ## 🕶 shader
 **easy to use shader wrappers (relatively speaking)**; if you want to do something avant garde, please read [learnopengl.com](learnopengl.com)
 
