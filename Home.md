@@ -571,7 +571,7 @@ void window_set_decorated(bool decorated);
 * a "decorated" window has a menu bar, quit button, etc.
 
 ## 🕶 shader
-**easy to use shader wrappers (relatively speaking)**; if you want to do something avant garde, a better starting point is [learnopengl.com](learnopengl.com)
+**easy to use shader wrappers (relatively speaking)**; if you want to do something avant garde, please read [learnopengl.com](learnopengl.com)
 
 ```c
 Shader shader_create(
