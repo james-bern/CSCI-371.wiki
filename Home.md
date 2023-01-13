@@ -1,7 +1,6 @@
 # todo
 
 [💡](#-itri)
-[🔧](#-util)
 [🐇](#-mesh)
 
 [🐌](#-snailcpp)
