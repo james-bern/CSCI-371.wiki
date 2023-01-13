@@ -23,11 +23,8 @@
 * the world y-axis points up
 * good luck; have fun; make moovies -jim
 
-[^ back to top](#links)
 ## 👋 hello
-
 * here is an (empty) cow app
-
 ```c
 void app() {
     // ...
@@ -36,9 +33,7 @@ void app() {
     }
 }
 ```
-
 * and here is the same app with some comments
-
 ```c
 void app() {
     // hi!--i'm an "app"
@@ -56,9 +51,7 @@ void app() {
     }
 }
 ```
-
 * a small app might look something like this (don't panic; experiment!)
-
 ```c
 void app() {
     Camera2D camera = { 5.0 };
@@ -73,9 +66,7 @@ void app() {
     }
 }
 ```
-
 * to run a couple apps sequentially, we can do this...
-
 ```c
 // void app_A() {
 //     while (cow_begin_frame()) {
@@ -97,11 +88,9 @@ void app() {
 //     app_B();
 // }
 ```
-
 * ...though you will probably prefer the ✨APP api✨, which uses macro magic to give us menu controls (press ? while running to explore)
   * `APPS { ... }` is a main menu block
   * `APP(name);` is an app, which should be a function `void name() { ... }` with a `while (cow_begin_frame()) { ... }` loop inside it
-
 ```c
 void app_A() {
     while (cow_begin_frame()) {
@@ -125,10 +114,8 @@ int main() {
 
 _**note:** the syntax must be followed carefully; don't mix and match with `_cow_init();`, `_cow_reset();`; don't write `app_A()` instead of `APP(app_A);`_
 
-[^ back to top](#links)
 ## 📐 defines
 **some useful macros** (written here as if they were functions)
-
 ```c
 void ASSERT(bool condition);
 ```
@@ -219,8 +206,6 @@ ASSERT(numbers.length == 2);
 printf("%d%d\n", numbers[0], numbers[1]);
 sbuff_free(&numbers);
 ```
-
-[^ back to top](#links)
 
 ## 🌎 globals
 **all of cow.cpp's "state" that you might need to access directly is bundled up in this single struct**
@@ -377,7 +362,6 @@ while (cow_begin_frame()) {
 }
 ```
 
-[^ back to top](#links)
 ## 🍲 soup
 **triangle-soup, "point-soup" (point cloud), line...soup?** the possibilities are truly endless
 
@@ -429,7 +413,6 @@ sbuff_push_back(&vertex_positions, {  1.0, -1.0 });
 soup_draw(PV, SOUP_POINTS, vertex_positions.length, vertex_positions.data, NULL, monokai.red);
 ```
 
-[^ back to top](#links)
 ## 🥫 eso
 **"easy soup"**; it's a wrapper around `soup_draw(...)` that handles memory for you
 
@@ -481,7 +464,7 @@ eso_vertex(o);
 eso_vertex(o + z);
 eso_end();
 ```
-[^ back to top](#links)
+
 ## 🧐 gui
 **immediate mode gui**; thanks Casey Muratori!
 
@@ -547,7 +530,6 @@ while (cow_begin_frame()) {
 
 ```
 
-[^ back to top](#links)
 ## 🔠 text
 **basic billboarded text**; thank Sean Barrett for stb_easy_font.h!
 ```c
@@ -571,14 +553,12 @@ void text_draw(
 text_draw(globals.NDC_from_Screen, "<- mouse", globals.mouse_position_Screen); 
 ```
 
-[^ back to top](#links)
 ## 🎬 recorder
 **screen capture**; thanks Jon Olick for jo_mpeg.h!--and Wladislav Artsimovich for the C port :3
 
 * press `?` for hotkey and tweaks
 * captures are automatically saved to the recordings directory inside the codebase
 
-[^ back to top](#links)
 ## 🔊 sound
 **sound and music**; thank Randy Gaul for cute_sound.h!
 * does not work on Ubuntu (yet)
