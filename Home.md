@@ -222,7 +222,7 @@ struct Globals {
     mat4 Identity; // NDC_from_NDC
 ```
 * `globals.NDC_from_Screen` is the transform that maps from screen coordinates (i.e. pixel coordinates; good for writing GUI) to normalized device coordinates aka NDC (what OpenGL needs to draw something)
-* `globals.I` is the 4x4 identity matrix 🤷‍♂️; it is also the matrix that takes us from NDC to NDC
+* `globals.Identity` is the 4x4 identity matrix 🤷‍♂️; it is also the matrix that takes us from NDC to NDC
 ```c
     bool key_pressed[];
     bool key_held[];
@@ -520,7 +520,7 @@ while (cow_begin_frame()) {
 
     vec3 color = (map == 0) ? color_plasma(t) : color_rainbow_swirl(t);
 
-    eso_begin(globals.I, SOUP_QUADS);
+    eso_begin(globals.Identity, SOUP_QUADS);
     eso_color(color);
     eso_vertex(-1, -1);
     eso_vertex(-1,  1);
@@ -682,11 +682,57 @@ void sound_stop_all();
 
 # 🐌 snail.cpp
 **smol and slow linalg library**
+## matrix-vector multiplication
+$\mathbf{b} \leftarrow \mathbf{A} \mathbf{x}$
 ```c
-Vec cwiseAbs(Vec a);
-Vec cwiseMin(Vec a);
-Vec cwiseMax(Vec a);
-Vec cwiseProduct(Vec a, Vec b);
+mat3 A = ...;
+vec3 x = ...;
+vec3 b = A * x; // NOT the same as x * A
+```
+## solving a matrix-vector equation
+solve $\mathbf{A} \mathbf{x} = \mathbf{b}$ for $\mathbf{x}$
+* $\mathbf{x} \leftarrow \mathbf{A}^{-1} \mathbf{b}$
+```c
+mat3 A = ...;
+vec3 b = ...;
+vec3 x = inverse(A) * b;
+```
+## vector products
+```c
+real dot(vecX a, vecX b);
+matX outer(vecX a, vecX b);
+real cross(vec2 a, vec2 b); // "cross product"
+vec3 cross(vec3 a, vec3 b); // actual cross product
+```
+* `dot(a, b)` returns $\mathbf{a} \cdot \mathbf{b}=\mathbf{a}^T \mathbf{b}$
+* `outer(a, b)` returns $\mathbf{a} \mathbf{b}^T$
+* `cross(a, b)` returns $\mathbf{a} \times \mathbf{b}^T$; for `vec2`'s assumes a $0$ $z$-component and returns the $z$-component of the result
+## vector norm
+```c
+real squaredNorm(vecX a);
+real norm(vecX a);
+vecX normalized(vecX a);
+```
+* `norm(a)` returns $|\mathbf{a}|$, i.e. the length of $\mathbf{a}$
+* `squaredNorm(a)` returns  $|\mathbf{a}|^2$
+* `normalized(a)` returns $\hat{\mathbf{a}} = \mathbf{a} / |\mathbf{a}|$
+## component-wise operations
+```c
+vecX cwiseAbs(vecX a);
+vecX cwiseMin(vecX a, vecX b);
+vecX cwiseMax(vecX a, vecX b);
+vecX cwiseProduct(vecX a, vecX b);
+```
+## matrix functions
+```c
+matX inverse(matX M);
+matX transpose(matX M);
+real determinant(matX M);
+```
+## pretty printing
+```c
+pprint(vecX a);
+pprint(matX M);
 ```
 
 <details open>
@@ -698,6 +744,8 @@ Vec cwiseProduct(Vec a, Vec b);
 // WARNING_____________________________________________________________________ 
 //                                                                              
 // i expect strict-aliasing optimizations will break this                       
+
+pprint(matX M);
 //                                                                              
 // OVERVIEW____________________________________________________________________ 
 //                                                                              
