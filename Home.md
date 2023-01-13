@@ -179,6 +179,14 @@ int _COUNT_OF(T fixed_size_array[]);
 ````
 * `_COUNT_OF(foo)` returns the number of elements in fixed size array `foo`; use at your own risk
 
+## 🎲 random
+```c
+real random_real(real lower_bound, real upper_bound);
+real random_sign();
+```
+* `random_real(lower_bound, upper_bound)` returns a random real in the range from `lower_bound` to `upper_bound`
+* `random_sign()` returns either `1.0` and `-1.0` with equal probability
+
 ## 💪 sbuff
 **simple `std::vector` alternative**
 
