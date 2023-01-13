@@ -320,7 +320,7 @@ struct Camera3D {
     real o_y;
 ```
 _**note:** to use an ortho camera, set `angle_of_view` to 0_
-* `real persp_distance_to_origin` is the distance from camera to origin for a perspective camera
+* `real persp_distance_to_origin` is the distance from a perspective camera's (world) position to the world origin
 * `real ortho_screen_height_World` is the height of the screen in world coordinates for an ortho camera
 * `real angle_of_view` is the angle of view for a perspective camera; set to 0 to use an ortho camera
 * `real theta` is the camera's yaw
