@@ -758,17 +758,12 @@ mat4 M4_RotationAboutZAxis(real angle);
 mat4 M4_RotationAxisAngle(vec3 axis, real angle);
 ```
 ## vector addition, subtraction, and scalar multiplication
-$\mathbf{a} + \mathbf{b}$
+
 ```c
-a + b
-```
-$\mathbf{a} - \mathbf{b}$
-```c
-a - b
-```
-$c\mathbf{a}$
-```c
-c * a // c is a real
+vec3 a = ...;
+vec3 b = ...;
+real c = ...;
+vec3 c = c * (a + b);
 ```
 ## matrix-vector multiplication
 $\mathbf{b} \leftarrow \mathbf{A} \mathbf{x}$
