@@ -231,7 +231,7 @@ struct Globals {
     mat4 NDC_from_Screen;
     mat4 I; // NDC_from_NDC
 ```
-* `global.NDC_from_Screen` is the transform that maps from screen coordinates (i.e. pixel coordinates; good for writing GUI) to normalized device coordinates aka NDC (what OpenGL needs to draw something)
+* `globals.NDC_from_Screen` is the transform that maps from screen coordinates (i.e. pixel coordinates; good for writing GUI) to normalized device coordinates aka NDC (what OpenGL needs to draw something)
 * `globals.I` is the 4x4 identity matrix 🤷‍♂️; it is also the matrix that takes us from NDC to NDC
 ```c
     bool key_pressed[];
