@@ -179,10 +179,12 @@ real CLAMP(real p, real a, real b);
 * `LINEAR_REMAP(p, a, b, c, d)` returns `LERP(INVERSE_LERP(p, a, b), c, d)`
 * `CLAMP(p, a, b)` returns $\min\left(\max(p,a),b\right),$ i.e. "clamps" $p$ to the interval $[a, b]$
 ```c
-real celsius = LINEAR_REMAP(fahrenheit, 32.0, 212.0, 0.0, 100.0); // convert from Fahrenheit -> Celsius
+// convert from Fahrenheit -> Celsius
+real celsius = LINEAR_REMAP(fahrenheit, 32.0, 212.0, 0.0, 100.0);
 ```
 ```c
-theta = CLAMP(theta, -RAD(90), RAD(90)); // enforce "theta must be between -90 deg and +90 deg"
+// enforce "theta must be between -90 deg and +90 deg"
+theta = CLAMP(theta, -RAD(90), RAD(90));
 ```
 
 <hr>
