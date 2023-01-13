@@ -799,6 +799,26 @@ vecX normalized(vecX a);
 * `norm(a)` returns $|\mathbf{a}|$, i.e. the length of $\mathbf{a}$
 * `squaredNorm(a)` returns  $|\mathbf{a}|^2$
 * `normalized(a)` returns $\hat{\mathbf{a}} = \mathbf{a} / |\mathbf{a}|$
+## homogenous transforms
+```c
+vecX transformPoint(mat4 M, vecX p);
+vecX transformVector(mat4 M, vecX v);
+vecX transformNormal(mat4 M, vecX n);
+```
+* `p` can be a `vec3` or a `vec2`; in the `vec2` case we temporarily augment `{ p.x, p.y }` into `{ p.x, p.y, 0.0 }`
+* `transformPoint(M, p)` performs
+```math
+\mathbf{M} \begin{bmatrix}p_x\\p_y\\p_z\\1.0\end{bmatrix}
+```
+and divides by the $w$-coordinate of the result
+* * `transformVector(M, v)` performs
+```math
+\mathbf{M} \begin{bmatrix}p_x\\v_y\\v_z\\0.0\end{bmatrix}
+```
+* * `transformNormal(M, n)` performs
+```math
+\mathbf{M}^{-T} \begin{bmatrix}p_x\\v_y\\v_z\\0.0\end{bmatrix}
+```
 ## component-wise operations
 ```c
 vecX cwiseAbs(vecX a);
