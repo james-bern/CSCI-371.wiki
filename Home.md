@@ -416,6 +416,7 @@ _**note:** `eso_color(...)` and `eso_vertex(...)` have a multiple (equivalent) s
 * call `eso_end(...);` to finish the drawing
 
 ```c
+// draw a box (2D)
 eso_begin(PV, SOUP_QUADS);
 eso_color(1.0, 0.0, 0.0);
 eso_vertex(-1.0, -1.0);
@@ -425,6 +426,8 @@ eso_vertex( 1.0, -1.0);
 eso_end();
 ```
 ```c
+// draw some axes :)
+
 vec3 o, x, y, z;
 
 o = { 0.0, 0.0, 0.0 };
