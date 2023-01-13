@@ -570,7 +570,7 @@ void window_set_decorated(bool decorated);
 * a "floating" window is always above any other windows
 * a "decorated" window has a menu bar, quit button, etc.
 
-[🕶](#-shader)
+## 🕶 shader
 **stuff to make shaders a _little_ easier** (you will still have to make a lot of OpenGL calls yourself)
 
 ```c
