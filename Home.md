@@ -444,14 +444,10 @@ eso_end();
 ```
 ```c
 // draw some axes :)
-
-vec3 o, x, y, z;
-
-o = { 0.0, 0.0, 0.0 };
-x = { 0.1, 0.0, 0.0 };
-y = { 0.0, 0.1, 0.0 };
-z = { 0.0, 0.0, 0.1 };
-
+vec3 o = { 0.0, 0.0, 0.0 };
+vec3 x = { 0.1, 0.0, 0.0 };
+vec3 y = { 0.0, 0.1, 0.0 };
+vec3 z = { 0.0, 0.0, 0.1 };
 eso_begin(PV, SOUP_LINES);
 eso_color(monokai.red);
 eso_vertex(o);
