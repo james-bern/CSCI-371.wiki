@@ -763,7 +763,8 @@ mat4 M4_RotationAxisAngle(vec3 axis, real angle);
 vec3 a = ...;
 vec3 b = ...;
 real r = ...;
-vec3 c = r * (a + b);
+vec3 c = r * a;
+c += b;
 ```
 ## matrix-vector multiplication
 $\mathbf{b} \leftarrow \mathbf{A} \mathbf{x}$
@@ -780,7 +781,7 @@ mat3 A = ...;
 vec3 b = ...;
 vec3 x = inverse(A) * b;
 ```
-## vector products
+## vector operations
 ```c
 real dot(vecX a, vecX b);
 matX outer(vecX a, vecX b);
@@ -790,7 +791,6 @@ vec3 cross(vec3 a, vec3 b); // actual cross product
 * `dot(a, b)` returns $\mathbf{a} \cdot \mathbf{b}=\mathbf{a}^T \mathbf{b}$
 * `outer(a, b)` returns $\mathbf{a} \mathbf{b}^T$
 * `cross(a, b)` returns $\mathbf{a} \times \mathbf{b}^T$; for `vec2`'s assumes a $0$ $z$-component and returns the $z$-component of the result
-## vector norm
 ```c
 real squaredNorm(vecX a);
 real norm(vecX a);
