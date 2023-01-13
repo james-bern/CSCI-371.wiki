@@ -469,7 +469,10 @@ bool paused = false;
 real time = 0.0;
 while (cow_begin_frame()) {
     gui_checkbox("paused", &paused, 'p');
-    imgui_readout("time", &time);
+    gui_readout("time", &time);
+    if (gui_button("reset")) {
+        time = 0.0;
+    }
 
     if (!paused) {
         time += .0167;
@@ -478,16 +481,22 @@ while (cow_begin_frame()) {
 ```
 ```c
 real t = 0.0;
+int map = 0;
 while (cow_begin_frame()) {
-   gui_slider("t", &t, 0.0, 1.0);
-   eso_begin(globals.Screen_to_NDC, SOUP_QUADS)
-   eso_color(color_plasma(phi));
-   eso_vertex(-1, -1);
-   eso_vertex(-1,  1);
-   eso_vertex( 1,  1);
-   eso_vertex( 1, -1);
-   eso_end();
+    gui_slider("t", &t, 0.0, 1.0);
+    gui_slider("map", &map, 0, 1, 'j', 'k', true);
+
+    vec3 color = (map == 0) ? color_plasma(t) : color_rainbow_swirl(t);
+
+    eso_begin(globals.I, SOUP_QUADS);
+    eso_color(color);
+    eso_vertex(-1, -1);
+    eso_vertex(-1,  1);
+    eso_vertex( 1,  1);
+    eso_vertex( 1, -1);
+    eso_end();
 }
+
 ```
 
 [^ back to top](#links)
