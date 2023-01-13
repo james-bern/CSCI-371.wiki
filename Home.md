@@ -682,6 +682,27 @@ void sound_stop_all();
 
 # 🐌 snail.cpp
 **smol and slow linalg library**
+## accessors
+the entries of a `vecX v` can be accessed in multiple ways (but it is still the same plain old data)                                    
+```c
+v.x,  v.y,  v.y,  v.w                                                    
+v[0], v[1], v[2], v[3]  
+```                                                  
+the entries of a `matX M` can be accessed like this
+```c
+M(row, column)
+```
+if you `#define SNAIL_I_SOLEMNLY_SWEAR_I_AM_UP_TO_NO_GOOD` you can also access like this                                        
+```c
+v.r,  v.g,  v.b,  v.a                                                    
+v.xy                                                                      
+v.xyz                                                                      
+v.data[0], v.data[1], ...
+
+M.data[0], M.data[1], ...
+```
+
+
 ## "constructors"
 typical
 ```c
