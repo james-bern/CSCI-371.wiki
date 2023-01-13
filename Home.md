@@ -682,8 +682,30 @@ void sound_stop_all();
 
 # 🐌 snail.cpp
 **smol and slow linalg library**
+## FAQ
+the snail types `vec2`, `vec3`, `vec4`, `mat2`, `mat3`, `mat4` are all plain old data structs (with some fancy pants operator overloading and things)
+
+therefore, code like this
+```c
+vec2 a = { 1.0, 2.0 };
+vec2 b = { 5.0, 3.0 } - a; // does NOT compile
+```
+will trigger compile error like this
+```
+error C2059: syntax error: '{'
+error C2143: syntax error: missing ';' before...
+```
+
+the solution is to use a "constructor" if you are both creating and using a snail type on one line
+
+i.e.
+```c
+vec2 a = { 1.0, 2.0 };
+vec2 b = V2(5.0, 3.0) - a; // does compile :)
+```
+
 ## accessors
-the entries of a `vecX v` can be accessed in multiple ways (but it is still the same plain old data)                                    
+the entries of a `vecX v` can be accessed in multiple ways                       
 ```c
 v.x,  v.y,  v.y,  v.w                                                    
 v[0], v[1], v[2], v[3]  
