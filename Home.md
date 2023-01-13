@@ -586,14 +586,14 @@ Shader shader_create(
 
 
 ```c
-template <typename T> void shader_set_uniform(Shader *shader, char *name, T value);
+void shader_set_uniform(Shader *shader, char *name, T value);
 ```
 * specifies the `value` of uniform variable named `name` for the shader program corresponding to `shader_program_ID`
-* `value` can be `bool`, `int`, `real`, `vec2`, `vec3`, or `mat4`
+* the type `T` of `value` can be `bool`, `int`, `real`, `vec2`, `vec3`, or `mat4`
 * the type must match (i.e. a `vec2` in your C++ code should correspond to a `vec2` in your GLSL code); the exceptition is a `real` in your C++ code should correspond to a `float` in your GLSL code
 
 ```c
-template <int D> void shader_pass_vertex_attribute(Shader *shader, int num_vertices, Vec<D> *vertex_attribute);
+void shader_pass_vertex_attribute(Shader *shader, int num_vertices, vecX *vertex_attribute);
 ```
 * pass a vertex attribute to the shader
 * you need to pass attributes in the same order that they are laid out in your vertex shader (see sample code)
