@@ -576,13 +576,13 @@ void window_set_decorated(bool decorated);
 ```c
 Shader shader_create(
         char *vertex_shader_source,
-        int number_of_vertex_attributes,
+        int num_vertex_attributes,
         char *fragment_shader_source,
         char *geometry_shader_source = NULL);
 ```
 * returns a mysterious struct you need to hold onto (but never touch yourself)
 * each source should be a NULL-terminated string; supplying a geometry shader is optional
-* `number_of_vertex_attributes` should be the number of `layout (location = i) in vecX foo;`-lines in `vertex_shader_source`
+* `num_vertex_attributes` should be the number of `layout (location = i) in vecX foo;`-lines in `vertex_shader_source`
 
 
 ```c
@@ -595,9 +595,9 @@ void shader_set_uniform(Shader *shader, char *name, T value);
 ```c
 void shader_pass_vertex_attribute(Shader *shader, int num_vertices, vecX *vertex_attribute);
 ```
-* pass a vertex attribute to the shader
+* pass a `vertex_attribute` for all `num_vertices` vertices to the shader
 * you need to pass attributes in the same order that they are laid out in your vertex shader (see sample code)
-* the total number of times you call this function per-draw must match the `number_of_vertex_attributes` you supplied when you created the shader
+* the total number of times you call this function per-draw must match the `num_attributes` you supplied when you created the shader
 
 ```c
 void shader_draw(Shader *shader, int num_triangles, int3 *triangle_indices) ;
