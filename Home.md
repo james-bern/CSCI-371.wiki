@@ -813,11 +813,11 @@ vecX transformNormal(mat4 M, vecX n);
 and divides by the $w$-coordinate of the result
 * * `transformVector(M, v)` performs
 ```math
-\mathbf{M} \begin{bmatrix}p_x\\v_y\\v_z\\0.0\end{bmatrix}
+\mathbf{M} \begin{bmatrix}v_x\\v_y\\v_z\\0.0\end{bmatrix}
 ```
 * * `transformNormal(M, n)` performs
 ```math
-\mathbf{M}^{-T} \begin{bmatrix}p_x\\v_y\\v_z\\0.0\end{bmatrix}
+\mathbf{M}^{-T} \begin{bmatrix}n_x\\n_y\\n_z\\0.0\end{bmatrix}
 ```
 ## component-wise operations
 ```c
