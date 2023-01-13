@@ -682,6 +682,42 @@ void sound_stop_all();
 
 # 🐌 snail.cpp
 **smol and slow linalg library**
+## "constructors"
+typical
+```c
+vec2 V2(real x, real y);
+vec3 V3(real x, real y, real z);
+vec4 V4(real x, real y, real z, real w);
+mat2 M2(real xx, real xy, real yx, real yy);
+mat3 M3(...);
+mat4 M4(...);
+```
+go up a dimension
+```c
+vec3 V3(Vec<2> xy, real z);
+vec4 V4(Vec<3> xyz, real w);
+```
+all entries are the same
+```c
+vec2 V2(real s);
+vec3 V3(real s);
+vec4 V4(real s);
+```
+homogeneous transform 
+```c
+mat4 M4_Translation(real x, real y, real z = 0.0);
+mat4 M4_Translation(vec2 xy);
+mat4 M4_Translation(vec3 xyz);
+mat4 M4_Scaling(real x, real y, real z = 1.0);
+mat4 M4_Scaling(real s);
+mat4 M4_Scaling(vec2 xy);
+mat4 M4_Scaling(vec3 xyz);
+mat4 M4_RotationAboutXAxis(real angle);
+mat4 M4_RotationAboutYAxis(real angle);
+mat4 M4_RotationAboutZAxis(real angle);
+mat4 M4_RotationAxisAngle(vec3 axis, real angle);
+```
+
 ## matrix-vector multiplication
 $\mathbf{b} \leftarrow \mathbf{A} \mathbf{x}$
 ```c
