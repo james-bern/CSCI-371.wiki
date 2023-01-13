@@ -267,7 +267,19 @@ Globals globals;
 * `globals.mouse_change_in_position_NDC` is the change in the mouse's position since last frame in normalized device coordinates
 * `globals._mouse_owner` is used internally, and says which part of cow.cpp currently "owns" the mouse input; it can be `COW_MOUSE_OWNER_NONE`, `COW_MOUSE_OWNER_GUI`, `COW_MOUSE_OWNER_WIDGET`
 
-[^ back to top](#links)
+## 🐭 mouse
+**get the mouse position (and change in position) in world coordinates**
+```c
+vec2 mouse_get_position(mat4 PV);
+vec2 mouse_get_change_in_position(mat4 PV);
+```
+* `mouse_get_position(PV)` returns the mouse's position in world coordinates, given matrix $\mathbf{PV}$ (e.g., from a camera)
+* `mouse_get_position(PV)` returns the mouse's change in position since last frame in world coordinates, given matrix $\mathbf{PV}$ (e.g., from a camera)
+```c
+vec2 s_mouse = mouse_get_position(PV);
+soup_draw(PV, SOUP_POINTS, 1, &s_mouse, NULL, monokai.red);
+```
+
 
 ## 🎥 camera
 **a simple 2D camera and 3D perspective/orthographic orbit camera**
