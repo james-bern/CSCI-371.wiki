@@ -1,8 +1,6 @@
 # todo
 
 [💡](#-itri)
-[🟧](#-window)
-[🕶](#-shader)
 [🔧](#-util)
 [🐇](#-mesh)
 
@@ -539,7 +537,7 @@ void text_draw(
         bool force_draw_on_top = false);
 ```
 * `mat4 PV;` is the transform matrix
-* `char *text;` is a null-terminated string
+* `char *text;` is a NULL-terminated string
 * `vecX *position_World;` is the (top left) position in world coordinates
 * `vecY color;` is the color of the text
 * `real font_size_in_pixels;` is the font size
@@ -568,11 +566,27 @@ void window_set_decorated(bool decorated);
 ```
 * the `size` of the window is in pixels
 * the `position` of the window is in pixels
-* the window is cleared with the (internally stored) clear color as part of `cow_begin_frame()`
+* the window is cleared to the (internally stored) clear color as part of `cow_begin_frame()`
 * a "floating" window is always above any other windows
 * a "decorated" window has a menu bar, quit button, etc.
 
+[🕶](#-shader)
+**stuff to make shaders a _little_ easier** (you will still have to make a lot of OpenGL calls yourself)
 
+```c
+int shader_compile_and_build_program(char *vertex_shader_source, char *fragment_shader_source, char *geometry_shader_source = NULL);
+```
+* compiles the supplied sources into a GLSL shader program; each source should be a NULL-terminated string; supplying a geometry shader is optional
+
+```c
+void shader_set_uniform(int shader_program_ID, char *name, T value);
+```
+* specifies the `value` of uniform variable named `name` for the shader program corresponding to `shader_program_ID`
+* `value` can be `bool`, `int`, `real`, `vec2`, `vec3`, or `mat4`
+* if in doubt, you are free to fall back to, e.g., `void _shader_set_uniform_real(int shader_program_ID, char *name, real value);`
+* the type must match (i.e. a `vec2` in your C++ code should correspond to a `vec2` in your GLSL code); the exceptition is a `real` in your C++ code should correspond to a `float` in your GLSL code
+
+ 
 ## 🔊 sound
 **sound and music**; thank Randy Gaul for cute_sound.h!
 * does not work on Ubuntu (yet)
