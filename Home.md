@@ -580,7 +580,7 @@ Shader shader_create(
         char *fragment_shader_source,
         char *geometry_shader_source = NULL);
 ```
-* returns a mysterious struct you need to hold onto (but never touch yourself)
+* returns a mysterious struct you need to hold onto and pass around
 * each source should be a NULL-terminated string; supplying a geometry shader is optional
 * `num_vertex_attributes` should be the number of `layout (location = i) in vecX foo;`-lines in `vertex_shader_source`
 
