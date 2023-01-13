@@ -549,7 +549,7 @@ void text_draw(
 text_draw(globals.NDC_from_Screen, "<- mouse", globals.mouse_position_Screen); 
 ```
 
-## 🎬 recorder
+## 🔴 recorder
 **screen capture**; thanks Jon Olick for jo_mpeg.h!--and Wladislav Artsimovich for the C port :3
 
 * press `?` for hotkey and tweaks
