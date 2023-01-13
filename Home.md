@@ -688,7 +688,7 @@ the snail types `vec2`, `vec3`, `vec4`, `mat2`, `mat3`, `mat4` are all plain old
 therefore, code like this
 ```c
 vec2 a = { 1.0, 2.0 };
-vec2 b = { 5.0, 3.0 } - a; // does NOT compile
+vec2 b = a + { 5.0, 3.0 }; // does NOT compile
 ```
 will trigger compile error like this
 ```
@@ -696,12 +696,12 @@ error C2059: syntax error: '{'
 error C2143: syntax error: missing ';' before...
 ```
 
-the solution is to use a "constructor" if you are both creating and using a snail type on one line
+**you must use a "constructor" if you are both creating and using a snail type on one line**
 
 i.e.
 ```c
 vec2 a = { 1.0, 2.0 };
-vec2 b = V2(5.0, 3.0) - a; // does compile :)
+vec2 b = a + V2(5.0, 3.0); // does compile :)
 ```
 
 ## accessors
