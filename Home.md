@@ -11,6 +11,7 @@
 
 * to return to the top of the docs, press the `Home` key on your keyboard
 * ignore anything prefixed with an underscore (i.e., call `soup_draw(...)`, not `_soup_draw(...)`)
+* things marked with this emoji ☠ tend to be a bit error prone if you don't know exactly what you're doing
 * for help while cow is running, especially if you forget the hotkeys, just press `?` on the keyboard (don't forget to hold shift)
 * `real` is a typedef for `double`
 * `vecX` usually means "this can be either a `vec2` or a `vec3`"
@@ -173,9 +174,7 @@ theta = CLAMP(theta, -RAD(90), RAD(90));
 
 <hr>
 
-```c
-int _COUNT_OF(T fixed_size_array[]);
-````
+☠ `int _COUNT_OF(T fixed_size_array[]);`
 * `_COUNT_OF(foo)` returns the number of elements in fixed size array `foo`; use at your own risk
 
 ## 🎲 random
@@ -713,13 +712,12 @@ the entries of a `matX M` can be accessed like this
 ```c
 M(row, column)
 ```
-if you `#define SNAIL_I_SOLEMNLY_SWEAR_I_AM_UP_TO_NO_GOOD` you can also access like this                                        
-```c
-v.r,  v.g,  v.b,  v.a                                                    
-v.xy                                                                      
-v.xyz                                                                      
-v.data[0], v.data[1], ...
 
+<hr>
+
+☠ if you `#define SNAIL_I_SOLEMNLY_SWEAR_I_AM_UP_TO_NO_GOOD` before including snail.cpp you can also access like this                                        
+```c
+v.r,  v.g,  v.b,  v.a; v.xy; v.xyz; v.data[0], v.data[1], ...
 M.data[0], M.data[1], ...
 ```
 
