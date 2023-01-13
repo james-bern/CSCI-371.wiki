@@ -610,13 +610,13 @@ void shader_draw(Shader *shader, int num_triangles, int3 *triangle_indices) ;
 void eg_shader() {
     char *vertex_shader_source = R""(
         #version 330 core
-        uniform mat4 PVM;
-        layout (location = 0) in vec2 p_model;
-        layout (location = 1) in vec3 _color;
+        uniform mat4 transform;
+        layout (location = 0) in vec2 vertex_position;
+        layout (location = 1) in vec3 vertex_color;
         out vec3 color;
         void main() {
-            color = _color;
-            gl_Position = PVM * vec4(p_model, 1.0, 1.0);
+            color = vertex_color;
+            gl_Position = transform * vec4(vertex_position, 0.0, 1.0);
         }
     )"";
 
