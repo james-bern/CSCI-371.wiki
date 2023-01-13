@@ -602,7 +602,9 @@ void shader_pass_vertex_attribute(Shader *shader, int num_vertices, vecX *vertex
 ```c
 void shader_draw(Shader *shader, int num_triangles, int3 *triangle_indices) ;
 ```
-* draw (hopefully something shows up) :)
+* draw; hopefully something shows up 🙃
+* `num_triangles` is the number of triangles in the indexed triangle mesh you are drawing
+* `triangle_indices` is their indices.
 
 ```c
 void eg_shader() {
