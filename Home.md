@@ -691,14 +691,13 @@ vec2 a = { 1.0, 2.0 };
 vec2 b = a + { 5.0, 3.0 }; // does NOT compile
 ```
 will trigger compile errors like this
-```
-error C2059: syntax error: '{'
-error C2143: syntax error: missing ';' before...
+```diff
+! error C2059: syntax error: '{'
+! error C2143: syntax error: missing ';' before...
 ```
 
 **you must use a "constructor" if you are both creating and using a snail type on one line**
 
-i.e.
 ```c
 vec2 a = { 1.0, 2.0 };
 vec2 b = a + V2(5.0, 3.0); // does compile :)
