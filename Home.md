@@ -15,6 +15,7 @@
 
 ## 🙋‍♀️ FAQ's
 
+* to return to the top of the docs, press the `Home` key on your keyboard
 * ignore anything prefixed with an underscore (i.e., call `soup_draw(...)`, not `_soup_draw(...)`)
 * for help while cow is running, especially if you forget the hotkeys, just press `?` on the keyboard (don't forget to hold shift)
 * `real` is a typedef for `double`
@@ -229,10 +230,10 @@ _**note:** this data is understood to be read-only_
 ```c
 struct Globals {
     mat4 NDC_from_Screen;
-    mat4 I;
+    mat4 I; // NDC_from_NDC
 ```
-* `global.NDC_from_Screen` is the transform that maps from screen coordinates (i.e. pixel coordinates; good for writing GUI) to normalized device coordinates (what OpenGL needs to draw something)
-* `globals.I` is the 4x4 identity matrix 🤷‍♂️
+* `global.NDC_from_Screen` is the transform that maps from screen coordinates (i.e. pixel coordinates; good for writing GUI) to normalized device coordinates aka NDC (what OpenGL needs to draw something)
+* `globals.I` is the 4x4 identity matrix 🤷‍♂️; it is also the matrix that takes us from NDC to NDC
 ```c
     bool key_pressed[];
     bool key_held[];
@@ -444,6 +445,51 @@ eso_vertex(o);
 eso_vertex(o + z);
 eso_end();
 ```
+[^ back to top](#links)
+## 🧐 gui
+**immediate mode gui**; thanks Casey Muratori!
+
+```c
+void gui_printf(const char *format, ...);
+void gui_readout(char *name, int *variable);
+void gui_readout(char *name, real *variable);
+bool gui_button(char *name, int hotkey = '\0');
+void gui_checkbox(char *name, bool *variable, int hotkey = '\0');
+void gui_slider(char *name, int *variable, int lower_bound, int upper_bound, int decrement_hotkey = '\0', int increment_hotkey = '\0', bool loop = false);
+void gui_slider(char *name, real *variable, real lower_bound, real upper_bound, bool readout_in_degrees = false);
+```
+* `gui_printf(...);` follows the syntax of `printf(...)` but prints a line to the gui instead of to the terminal
+* `gui_readout(name, variable);` prints a variable to the gui so you can inspect it
+* `gui_button(name, hotkey)` returns true iff you just pressed the corresponding button or hotkey
+* `gui_checkbox(name, variable, hotkey);` lets you toggle the boolean `variable` true / false
+* `gui_slider(name, variable, lower_bound, upper_bound, decrement_hotkey, increment_hotkey, loop);` lets you scrub the integer `variable` in the inclusive `lower_bound` to `upper_bound` range  either with the mouse or using `decrement_hotkey` and `increment_hotkey`; if `loop` is true, then `variable will wrap around (instead of being clamped) when hotkey'd outside of the range
+* `gui_slider(name, variable, lower_bound, upper_bound, readout_in_degrees);` lets you scrub the real `variable` in the `lower_bound` to `upper_bound` range using the mouse; if `variable` is an angle in radians, you can pass true for `readout_in_degrees` in order to read it out in degrees
+```c
+bool paused = false;
+real time = 0.0;
+while (cow_begin_frame()) {
+    gui_checkbox("paused", &paused, 'p');
+    imgui_readout("time", &time);
+
+    if (!paused) {
+        time += .0167;
+    }
+}
+```
+```c
+real t = 0.0;
+while (cow_begin_frame()) {
+   gui_slider("t", &t, 0.0, 1.0);
+   eso_begin(globals.Screen_to_NDC, SOUP_QUADS)
+   eso_color(color_plasma(phi));
+   eso_vertex(-1, -1);
+   eso_vertex(-1,  1);
+   eso_vertex( 1,  1);
+   eso_vertex( 1, -1);
+   eso_end();
+}
+```
+
 [^ back to top](#links)
 ## 🔠 text
 **basic billboarded text**; thank Sean Barrett for stb_easy_font.h!
