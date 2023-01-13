@@ -667,7 +667,7 @@ void eg_shader() {
  
 ## 🔊 sound
 **sound and music**; thank Randy Gaul for cute_sound.h!
-* does not work on Ubuntu (yet)
+* does not work on Ubuntu 😔
 * only supports 16-bit wav files
 ```c
 void sound_attach_to_gui();
