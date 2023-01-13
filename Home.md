@@ -571,12 +571,12 @@ void window_set_decorated(bool decorated);
 * a "decorated" window has a menu bar, quit button, etc.
 
 ## 🕶 shader
-**stuff to make shaders a _little_ easier** (you will still have to make a lot of OpenGL calls yourself)
+**stuff to make working with basic shaders easier** (if you want to do something avant garde, a better starting point is learnopengl.com)
 
 ```c
 int shader_compile_and_build_program(char *vertex_shader_source, char *fragment_shader_source, char *geometry_shader_source = NULL);
 ```
-* compiles the supplied sources into a GLSL shader program; each source should be a NULL-terminated string; supplying a geometry shader is optional
+* compiles the supplied sources into a shader program; each source should be a NULL-terminated string; supplying a geometry shader is optional
 
 ```c
 void shader_set_uniform(int shader_program_ID, char *name, T value);
@@ -585,6 +585,10 @@ void shader_set_uniform(int shader_program_ID, char *name, T value);
 * `value` can be `bool`, `int`, `real`, `vec2`, `vec3`, or `mat4`
 * if in doubt, you are free to fall back to, e.g., `void _shader_set_uniform_real(int shader_program_ID, char *name, real value);`
 * the type must match (i.e. a `vec2` in your C++ code should correspond to a `vec2` in your GLSL code); the exceptition is a `real` in your C++ code should correspond to a `float` in your GLSL code
+
+```c
+
+```
 
  
 ## 🔊 sound
