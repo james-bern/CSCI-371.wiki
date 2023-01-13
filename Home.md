@@ -1,10 +1,8 @@
 # todo
 
-[🐭](#-input)
 [💡](#-itri)
 [🟧](#-window)
 [🕶](#-shader)
-[🎨](#-color)
 [🔧](#-util)
 [🐇](#-mesh)
 
@@ -279,7 +277,29 @@ vec2 mouse_get_change_in_position(mat4 PV);
 vec2 s_mouse = mouse_get_position(PV);
 soup_draw(PV, SOUP_POINTS, 1, &s_mouse, NULL, monokai.red);
 ```
-
+## 🎨 color
+`monokai` is the codebase's unofficial color palette:
+```c
+monokai.red
+monokai.orange
+monokai.yellow
+monokai.green
+monokai.blue
+monokai.purple
+monokai.brown
+monokai.white
+monokai.gray
+monokai.black
+```
+we also have a few useful functions that return colors:
+```c
+vec3 color_kelly(int i);
+vec3 color_plasma(real t);
+vec3 color_rainbow_swirl(real t);
+```
+* `color_kelly(i)` returns the `i`-th (not counting black or white) kelly color; there are 20 kelly colors: yellow, purple, ...; `i` is wrapped around if outside the range
+* `color_plasma(real t)` returns a color from the plasma colormap; `t` is clamped if outside the range $[0, 1]$
+* `color_rainbow_swirl(real t)` returns a color from a silly cyclic rainbow colormap
 
 ## 🎥 camera
 **a simple 2D camera and 3D perspective/orthographic orbit camera**
