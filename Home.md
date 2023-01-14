@@ -557,63 +557,6 @@ void itri_draw(
 * `vec3 *vertex_texture_coordinates` are the texture coordinates of those vertices; pass NULL to not use texture
 * `char *texture_filename` is the filename of the texture used if `vertex_texture_coordinates` is not NULL; if using a texture you created in code, pass the name of that texture
 
-## 🖼 texture
-**API for creating textures in code** (as opposed to loading them from a file)
-```c
-struct Texture {
-    char *name;
-    int width;
-    int height;
-    int number_of_channels;
-    u8 *data;
-};
-
-Texture texture_create(char *texture_name, int width, int height, int number_of_channels);
-```
-* `texture_create(...)` returns a mysterious `Texture` struct you need to hold onto and pass around
-* `texture_name` is a unique name for your texture; should be a NULL-terminated string
-* `width` is the width of the texture in pixels
-* `height` is the height of the texture in pixels
-* `number_of_channels` is the number of channels per pixel; 4 for RGBA, 3 for RGB, 1 for R (red)
-```c
-void texture_set_pixel(Texture *texture, int i, int j, real r, real g, real b real a = 1.0);
-void texture_set_pixel(Texture *texture, int i, int j, vec3 rgb, real a = 1.0) {
-```
-* `texture_set_pixel(texture, i, j, ...);` sets the color of the $(i, j)$-th pixel
-```c
-void texture_sync_to_GPU(Texture *texture);
-```
-* `texture_sync_to_GPU(texture);` syncs your changes to the texture (typically made with `texture_set_pixel(...);`) so everything is up to date when you call `itri_draw(..., texture.name);`
-```c
-void eg_texture() {
-    Camera2D camera = { 3.0 };
-    Texture texture = texture_create("shader toy tribute act", 16, 16, 3);
-    bool paused = false;
-    real time = 0.0;
-    while (cow_begin_frame()) {
-        camera_move(&camera);
-        mat4 P = camera_get_P(&camera);
-        mat4 V = camera_get_V(&camera);
-
-        gui_checkbox("paused", &paused, 'p');
-
-        if (!paused) {
-            for (int i = 0; i < texture.height; ++i) {
-                real v = real(i) / (texture.height - 1);
-                for (int j = 0; j < texture.width; ++j) {
-                    real u = real(j) / (texture.width - 1);
-                    texture_set_pixel(&texture, i, j, V3(0.5) + 0.5 * V3(cos(time + u), cos(time + v + 2.0), cos(time + u + 4.0)));
-                }
-            }
-            texture_sync_to_GPU(&texture);
-
-            time += 0.0167;
-        }
-        meshlib.itri_square.draw(P, V, globals.Identity, {}, texture.name);
-    }
-}
-```
-
 ## 🐇 mesh
 **a couple convenient structs and some builtin meshes**
 ```c
@@ -675,6 +618,63 @@ meshlib.soup_axes.draw(PV);
 ```
 ```c
 meshlib.itri_bunny.draw(P, V, globals.Identity, monokai.blue);
+```
+
+## 🖼 texture
+**API for creating textures in code** (as opposed to loading them from a file)
+```c
+struct Texture {
+    char *name;
+    int width;
+    int height;
+    int number_of_channels;
+    u8 *data;
+};
+
+Texture texture_create(char *texture_name, int width, int height, int number_of_channels);
+```
+* `texture_create(...)` returns a mysterious `Texture` struct you need to hold onto and pass around
+* `texture_name` is a unique name for your texture; should be a NULL-terminated string
+* `width` is the width of the texture in pixels
+* `height` is the height of the texture in pixels
+* `number_of_channels` is the number of channels per pixel; 4 for RGBA, 3 for RGB, 1 for R (red)
+```c
+void texture_set_pixel(Texture *texture, int i, int j, real r, real g, real b real a = 1.0);
+void texture_set_pixel(Texture *texture, int i, int j, vec3 rgb, real a = 1.0) {
+```
+* `texture_set_pixel(texture, i, j, ...);` sets the color of the $(i, j)$-th pixel
+```c
+void texture_sync_to_GPU(Texture *texture);
+```
+* `texture_sync_to_GPU(texture);` syncs your changes to the texture (typically made with `texture_set_pixel(...);`) so everything is up to date when you call `itri_draw(..., texture.name);`
+```c
+void eg_texture() {
+    Camera2D camera = { 3.0 };
+    Texture texture = texture_create("shader toy tribute act", 16, 16, 3);
+    bool paused = false;
+    real time = 0.0;
+    while (cow_begin_frame()) {
+        camera_move(&camera);
+        mat4 P = camera_get_P(&camera);
+        mat4 V = camera_get_V(&camera);
+
+        gui_checkbox("paused", &paused, 'p');
+
+        if (!paused) {
+            for (int i = 0; i < texture.height; ++i) {
+                real v = real(i) / (texture.height - 1);
+                for (int j = 0; j < texture.width; ++j) {
+                    real u = real(j) / (texture.width - 1);
+                    texture_set_pixel(&texture, i, j, V3(0.5) + 0.5 * V3(cos(time + u), cos(time + v + 2.0), cos(time + u + 4.0)));
+                }
+            }
+            texture_sync_to_GPU(&texture);
+
+            time += 0.0167;
+        }
+        meshlib.itri_square.draw(P, V, globals.Identity, {}, texture.name);
+    }
+}
 ```
 
 ## 🔠 text
