@@ -806,12 +806,6 @@ void eg_shader() {
 }
 ```
 
-## 🔴 recorder
-**screen capture**; thanks Jon Olick for jo_mpeg.h!--and Wladislav Artsimovich for the C port :3
-
-* press `?` for hotkey and tweaks
-* captures are automatically saved to the recordings directory inside the codebase
-
 ## 🟧 window
 **some little wrappers around GLFW**
 ```c
@@ -828,7 +822,13 @@ void window_set_decorated(bool decorated);
 * the window is cleared to the (internally stored) clear color as part of `cow_begin_frame()`
 * a "floating" window is always above any other windows
 * a "decorated" window has a menu bar, quit button, etc.
- 
+
+## 🔴 recorder
+**screen capture**; thanks Jon Olick for jo_mpeg.h!--and Wladislav Artsimovich for the C port :3
+
+* press `?` for hotkey and tweaks
+* captures are automatically saved to the recordings directory inside the codebase 
+
 # 🐌 snail.cpp
 **smol and slow linalg library**
 ## FAQ
