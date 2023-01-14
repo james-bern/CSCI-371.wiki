@@ -652,7 +652,7 @@ void texture_set_pixel(Texture *texture, int i, int j, vec3 rgb, real a = 1.0) {
 ```c
 void texture_sync_to_GPU(Texture *texture);
 ```
-* `texture_sync_to_GPU(texture);` syncs your changes to the texture (typically made with `texture_set_pixel(...);`) so everything is up to date when you call `itri_draw(..., texture.name);`
+* `texture_sync_to_GPU(texture);` syncs your changes to the texture (typically made with `texture_set_pixel(...);`) so everything is up to date when you call `mesh_draw(..., texture.name);`
 ```c
 void eg_texture() {
     Camera2D camera = { 3.0 };
