@@ -738,10 +738,10 @@ void eg_sound() {
 
 ```c
 Shader shader_create(
-        char *vertex_shader_source,
-        int num_vertex_attributes,
-        char *fragment_shader_source,
-        char *geometry_shader_source = NULL);
+    char *vertex_shader_source,
+    int num_vertex_attributes,
+    char *fragment_shader_source,
+    char *geometry_shader_source = NULL);
 ```
 * returns a mysterious struct you need to hold onto and pass around
 * each source should be a NULL-terminated string; supplying a geometry shader is optional
