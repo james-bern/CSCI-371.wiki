@@ -86,7 +86,7 @@ void app() {
 //     app_B();
 // }
 ```
-* ...though you will probably prefer the ✨APP api✨, which uses macro magic to give us menu controls (press ? while running to explore)
+* ...but you will probably prefer the ✨APP api✨, which uses macro magic to give us menu controls (press ? while running to explore)
   * `APPS { ... }` is a main menu block
   * `APP(name);` is an app, which should be a function `void name() { ... }` with a `while (cow_begin_frame()) { ... }` loop inside it
 ```c
@@ -110,7 +110,7 @@ int main() {
 }
 ```
 
-_**note:** the syntax must be followed carefully; don't mix and match with `_cow_init();`, `_cow_reset();`; don't write `app_A()` instead of `APP(app_A);`_
+_**note:** the syntax must be followed carefully; don't mix and match with `_cow_init();`, `_cow_reset();`; don't write `app_A();` instead of `APP(app_A);`_
 
 ## 📐 defines
 **some useful macros** (written here as if they were functions)
