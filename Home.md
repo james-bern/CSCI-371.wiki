@@ -253,11 +253,11 @@ Globals globals;
 ## 🐭 mouse
 **get the mouse position (and change in position) in world coordinates**
 ```c
-vec2 mouse_get_position(mat4 PV_2D);
-vec2 mouse_get_change_in_position(mat4 PV_2D);
+vec2 mouse_get_position(mat4 PV);
+vec2 mouse_get_change_in_position(mat4 PV);
 ```
-* `mouse_get_position(PV_2D)` returns the mouse's position in world coordinates, given matrix $\mathbf{PV}$ (e.g., from a Camera2D)
-* `mouse_get_position(PV_2D)` returns the mouse's change in position since last frame in world coordinates, given matrix $\mathbf{PV}$
+* `mouse_get_position(PV)` returns the mouse's position in world coordinates, given matrix $\mathbf{PV}$ (e.g., from a Camera2D; note: the returned mouse position is not particularly meaningful if the function is supplied with `PV` from a `Camera3D`)
+* `mouse_get_position(PV)` returns the mouse's change in position since last frame in world coordinates, given matrix $\mathbf{PV}$
 ```c
 vec2 s_mouse = mouse_get_position(PV);
 soup_draw(PV, SOUP_POINTS, 1, &s_mouse, NULL, monokai.red);
