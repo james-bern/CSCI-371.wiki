@@ -558,7 +558,7 @@ void itri_draw(
 * `char *texture_filename` is the filename of the texture used if `vertex_texture_coordinates` is not NULL; if using a texture you created in code, pass the name of that texture
 
 ## 🐇 mesh
-**a couple convenient structs and some builtin meshes**
+**a couple convenient structs and some builtin meshes (with easy-to-use draw methods)**
 ```c
 struct Soup3D {
     int primitive;
@@ -577,9 +577,7 @@ struct IndexedTriangleMesh3D {
     vec2 *vertex_texture_coordinates;
     char *texture_filename;
 };
-```
-these structs (are the only structs in cow.cpp that) have methods 
-```c
+
 void Soup3D::draw(
     mat4 PVM,
     vec3 color_if_vertex_colors_is_NULL = { 1.0, 0.0, 1.0 },
@@ -612,7 +610,7 @@ meshlib.itri_sphere   // unit radius; centered at origin
 meshlib.itri_bunny
 meshlib.itri_teapot
 ```
-usage code
+here is some simple usage code
 ```c
 meshlib.soup_axes.draw(PV);
 ```
