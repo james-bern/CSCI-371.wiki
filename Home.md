@@ -559,14 +559,26 @@ void itri_draw(
 
 ## 🐇 mesh
 **a couple convenient structs and some builtin meshes (with easy-to-use draw methods)**
+
+this is 3D soup
 ```c
 struct Soup3D {
     int primitive;
     int num_vertices;
     vec3 *vertex_positions;
     vec3 *vertex_colors;
+
+    void draw(...);
 };
 
+void Soup3D::draw(
+    mat4 PVM,
+    vec3 color_if_vertex_colors_is_NULL = { 1.0, 0.0, 1.0 },
+    real size_in_pixels = 0,
+    bool force_draw_on_top = false);
+```
+this is a 3D indexed triangle mesh
+```c
 struct IndexedTriangleMesh3D {
     int num_vertices;
     int num_triangles;
@@ -576,13 +588,9 @@ struct IndexedTriangleMesh3D {
     int3 *triangle_indices;
     vec2 *vertex_texture_coordinates;
     char *texture_filename;
-};
 
-void Soup3D::draw(
-    mat4 PVM,
-    vec3 color_if_vertex_colors_is_NULL = { 1.0, 0.0, 1.0 },
-    real size_in_pixels = 0,
-    bool force_draw_on_top = false);
+    void draw(...);
+};
 
 void IndexedTriangleMesh3D::draw(
     mat4 P,
@@ -763,6 +771,13 @@ void shader_draw(Shader *shader, int num_triangles, int3 *triangle_indices) ;
 
 ```c
 void eg_shader() {
+    IndexedTriangleMesh3D mesh = meshlib.itri_bunny;
+    int num_vertices       = mesh.num_vertices;
+    vec3 *vertex_positions = mesh.vertex_positions;
+    vec3 *vertex_normals   = mesh.vertex_normals;
+    int num_triangles      = mesh.num_triangles;
+    int3 *triangle_indices = mesh.triangle_indices;
+
     char *vertex_shader_source = R""(
         #version 330 core
         uniform mat4 transform;
@@ -785,13 +800,6 @@ void eg_shader() {
     )"";
 
     Shader shader = shader_create(vertex_shader_source, 2, fragment_shader_source);
-
-    IndexedTriangleMesh3D mesh = meshlib.itri_bunny;
-    int num_vertices       = mesh.num_vertices;
-    vec3 *vertex_positions = mesh.vertex_positions;
-    vec3 *vertex_normals   = mesh.vertex_normals;
-    int num_triangles      = mesh.num_triangles;
-    int3 *triangle_indices = mesh.triangle_indices;
 
     Camera3D camera = { 5.0 };
     while (cow_begin_frame()) {
