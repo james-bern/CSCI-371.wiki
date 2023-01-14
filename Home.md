@@ -403,7 +403,7 @@ while (cow_begin_frame()) {
 ```
 
 ## 🎨 color
-`monokai` is the codebase's unofficial color palette
+`monokai` is the codebase's unofficial color palette; here are the colors as `vec3`'s
 ```c
 monokai.red
 monokai.orange
