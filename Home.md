@@ -526,11 +526,11 @@ eso_vertex(o + z);
 eso_end();
 ```
 
-## 💡 itri
+## 🐇 mesh
 **general-purpose function for very basic drawing of indexed triangle meshes** (Phong shading or a single texture; can also do matcap)
 
 ```c
-void itri_draw(
+void mesh_draw(
     mat4 P,
     mat4 V,
     mat4 M,
@@ -557,7 +557,7 @@ void itri_draw(
 * `vec3 *vertex_texture_coordinates` are the texture coordinates of those vertices; pass NULL to not use texture
 * `char *texture_filename` is the filename of the texture used if `vertex_texture_coordinates` is not NULL; if using a texture you created in code, pass the name of that texture
 
-## 🐇 mesh
+## 📚 meshlib
 **a couple convenient structs and some builtin meshes (with easy-to-use draw methods)**
 
 this is 3D soup
