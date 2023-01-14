@@ -443,7 +443,7 @@ void soup_draw(
     bool force_draw_on_top = false);
 ```
 * `mat4 PVM` is the transform matrix
-* `int primitive` can be `SOUP_POINTS`, `SOUP_LINES`, `SOUP_LINE_STRIP`, `SOUP_LINE_LOOP`, `SOUP_TRIANGLES`, `SOUP_TRIANGLE_FAN`, `SOUP_TRIANGLE_STRIP`, `SOUP_TRIANGLE_MESH` `SOUP_QUADS`, `SOUP_QUAD_MESH`
+* `int primitive` can be `SOUP_POINTS`, `SOUP_LINES`, `SOUP_LINE_STRIP`, `SOUP_LINE_LOOP`, `SOUP_TRIANGLES`, `SOUP_TRIANGLE_FAN`, `SOUP_TRIANGLE_STRIP`, `SOUP_OUTLINED_TRIANGLES` `SOUP_QUADS`, `SOUP_OUTLINED_QUADS`
 * `int num_vertices` is the number of vertices
 * `vecX *vertex_positions` are the positions of those vertices
 * `vecY *vertex_colors` are the colors of those vertices; pass NULL to draw all vertices the same color
