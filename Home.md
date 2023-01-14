@@ -552,7 +552,7 @@ void itri_draw(
     char *texture_filename = NULL);
 ```
 * `mat4 P` is a projection matrix $\mathbf{P}$
-* `mat4 V` is a view matrix $\mathbf{V}$; pass `globals.Identity` if doing matcap shading
+* `mat4 V` is a view matrix $\mathbf{V}$; pass $\mathbf{I}$ (i.e. `globals.Identity`) if doing matcap shading
 * `mat4 M` is a model matrix $\mathbf{M}$; pass $\mathbf{VM}$ if doing matcap shading
 * `int num_triangles` is the number of triangles in the indexed triangle mesh
 * `int3 *triangle_indices` are the indices of those triangles
@@ -565,8 +565,62 @@ void itri_draw(
 * `char *texture_filename` is the filename of the texture used if `vertex_texture_coordinates` is not NULL
 
 ## 🐇 mesh
-**just a couple convenient structs and some builtin meshes**
-* TODO
+**a couple convenient structs and some builtin meshes**
+```c
+struct Soup3D {
+    int primitive;
+    int num_vertices;
+    vec3 *vertex_positions;
+    vec3 *vertex_colors;
+};
+
+struct IndexedTriangleMesh3D {
+    int num_vertices;
+    int num_triangles;
+    vec3 *vertex_positions;
+    vec3 *vertex_normals;
+    vec3 *vertex_colors;
+    int3 *triangle_indices;
+    vec2 *vertex_texture_coordinates;
+    char *texture_filename;
+};
+```
+these structs (are the only structs in cow.cpp that) have methods 
+```c
+void Soup3D::draw(
+    mat4 PVM,
+    vec3 color_if_vertex_colors_is_NULL = { 1.0, 0.0, 1.0 },
+    real size_in_pixels = 0,
+    bool force_draw_on_top = false);
+
+void IndexedTriangleMesh3D::draw(
+    mat4 P,
+    mat4 V,
+    mat4 M,
+    vec3 color_if_vertex_colors_is_NULL = { 1.0, 0.0, 1.0 },
+    char *texture_filename_if_texture_filename_is_NULL = NULL);
+```
+here are the builtin meshes
+```c
+meshlib.soup_axes // x is red, y is green, z is blue
+meshlib.soup_tet
+meshlib.soup_box // [-1, 1]^3
+meshlib.soup_bunny
+TODO meshlib.soup_teapot
+
+meshlib.itri_triangle
+meshlib.itri_square // [-1, 1]^2
+meshlib.itri_box // [-1, 1]^3;
+meshlib.itri_cone // unit radius and height; base is centered at origin; y is up
+meshlib.itri_cylinder // unit radius and height; base is centered at origin; y is up
+meshlib.itri_sphere // unit radius; centered at origin
+meshlib.itri_bunny
+meshlib.itri_teapot
+```
+usage code
+```c
+meshlib.itri_bunny.draw(P, V, globals.Identity, monokai.blue);
+```
 
 ## 🔠 text
 **basic billboarded text**; thank Sean Barrett for stb_easy_font.h!
