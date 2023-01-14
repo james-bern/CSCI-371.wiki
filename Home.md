@@ -347,19 +347,19 @@ void gui_readout(char *name, real *variable);
 bool gui_button(char *name, int hotkey = '\0');
 void gui_checkbox(char *name, bool *variable, int hotkey = '\0');
 void gui_slider(
-        char *name,
-        int *variable,
-        int lower_bound,
-        int upper_bound,
-        int decrement_hotkey = '\0',
-        int increment_hotkey = '\0',
-        bool loop = false);
+    char *name,
+    int *variable,
+    int lower_bound,
+    int upper_bound,
+    int decrement_hotkey = '\0',
+    int increment_hotkey = '\0',
+    bool loop = false);
 void gui_slider(
-        char *name,
-        real *variable,
-        real lower_bound,
-        real upper_bound,
-        bool readout_in_degrees = false);
+    char *name,
+    real *variable,
+    real lower_bound,
+    real upper_bound,
+    bool readout_in_degrees = false);
 ```
 * `gui_printf(...);` follows the syntax of `printf(...)` but prints a line to the gui instead of to the terminal
 * `gui_readout(name, variable);` prints a variable to the gui so you can inspect it
@@ -687,13 +687,13 @@ void eg_texture() {
 **basic billboarded text**; thank Sean Barrett for stb_easy_font.h!
 ```c
 void text_draw(
-        mat4 PV,
-        char *text,
-        vecX position_World,
-        vecY color = { 1.0, 1.0, 1.0 },
-        real font_size_in_pixels = 0,
-        vec2 nudge_in_pixels = { 0.0, 0.0 },
-        bool force_draw_on_top = false);
+    mat4 PV,
+    char *text,
+    vecX position_World,
+    vecY color = { 1.0, 1.0, 1.0 },
+    real font_size_in_pixels = 0,
+    vec2 nudge_in_pixels = { 0.0, 0.0 },
+    bool force_draw_on_top = false);
 ```
 * `mat4 PV;` is the transform matrix
 * `char *text;` is a NULL-terminated string
