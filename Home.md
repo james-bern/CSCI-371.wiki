@@ -604,16 +604,16 @@ here are the builtin meshes
 ```c
 meshlib.soup_axes // x is red, y is green, z is blue
 meshlib.soup_tet
-meshlib.soup_box // [-1, 1]^3
+meshlib.soup_box  // [-1, 1]^3
 meshlib.soup_bunny
 TODO meshlib.soup_teapot
 
 meshlib.itri_triangle
-meshlib.itri_square // [-1, 1]^2
-meshlib.itri_box // [-1, 1]^3;
-meshlib.itri_cone // unit radius and height; base is centered at origin; y is up
+meshlib.itri_square   // [-1, 1]^2
+meshlib.itri_box      // [-1, 1]^3;
+meshlib.itri_cone     // unit radius and height; base is centered at origin; y is up
 meshlib.itri_cylinder // unit radius and height; base is centered at origin; y is up
-meshlib.itri_sphere // unit radius; centered at origin
+meshlib.itri_sphere   // unit radius; centered at origin
 meshlib.itri_bunny
 meshlib.itri_teapot
 ```
