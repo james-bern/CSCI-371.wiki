@@ -689,8 +689,6 @@ void eg_texture() {
 void text_draw(
         mat4 PV,
         char *text,
-* `vec3 *vertex_texCoords` are the texture coordinates of those vertices; pass NULL to draw all vertices the same color
-
         vecX position_World,
         vecY color = { 1.0, 1.0, 1.0 },
         real font_size_in_pixels = 0,
