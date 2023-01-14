@@ -716,7 +716,17 @@ void sound_stop_all();
 * `sound_play_sound(filename);` plays a sound once
 * `sound_loop_music(filename);` loops a music track forever
 * `sound_stop_all();` stops playing all sounds and music
-
+```c
+void eg_sound() {
+    sound_loop_music("codebase/music.wav");
+    while (cow_begin_frame()) {
+        if (gui_button("play sound.wav", ' ')) {
+            sound_play_sound("codebase/sound.wav");
+        }
+        sound_attach_to_gui();
+    }
+}
+```
 ## 🕶 shader
 **easy to use shader wrappers (relatively speaking)**; if you want to do something avant garde, please read [learnopengl.com](learnopengl.com)
 
