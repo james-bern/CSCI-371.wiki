@@ -269,7 +269,7 @@ vec2 s_mouse = mouse_get_position(PV);
 soup_draw(PV, SOUP_POINTS, 1, &s_mouse, NULL, monokai.red);
 ```
 ## 🎨 color
-`monokai` is the codebase's unofficial color palette:
+`monokai` is the codebase's unofficial color palette
 ```c
 monokai.red
 monokai.orange
@@ -282,7 +282,7 @@ monokai.white
 monokai.gray
 monokai.black
 ```
-we also have a few useful functions that return colors:
+we also have a few useful functions that return colors
 ```c
 vec3 color_kelly(int i);
 vec3 color_plasma(real t);
