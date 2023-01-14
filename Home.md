@@ -771,13 +771,6 @@ void shader_draw(Shader *shader, int num_triangles, int3 *triangle_indices) ;
 
 ```c
 void eg_shader() {
-    IndexedTriangleMesh3D mesh = meshlib.itri_bunny;
-    int num_vertices       = mesh.num_vertices;
-    vec3 *vertex_positions = mesh.vertex_positions;
-    vec3 *vertex_normals   = mesh.vertex_normals;
-    int num_triangles      = mesh.num_triangles;
-    int3 *triangle_indices = mesh.triangle_indices;
-
     char *vertex_shader_source = R""(
         #version 330 core
         uniform mat4 transform;
@@ -800,6 +793,13 @@ void eg_shader() {
     )"";
 
     Shader shader = shader_create(vertex_shader_source, 2, fragment_shader_source);
+
+    IndexedTriangleMesh3D mesh = meshlib.itri_bunny;
+    int num_vertices       = mesh.num_vertices;
+    vec3 *vertex_positions = mesh.vertex_positions;
+    vec3 *vertex_normals   = mesh.vertex_normals;
+    int num_triangles      = mesh.num_triangles;
+    int3 *triangle_indices = mesh.triangle_indices;
 
     Camera3D camera = { 5.0 };
     while (cow_begin_frame()) {
