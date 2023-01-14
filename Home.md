@@ -625,6 +625,9 @@ library.soups.axes.draw(PV);
 ```c
 library.meshes.bunny.draw(P, V, globals.Identity, monokai.blue);
 ```
+```c
+library.meshes.bunny.draw(P, globals.Identity, V * M, {}, "codebase/matcap.png");
+```
 
 ## 🖼 texture
 **API for creating textures in code** (as opposed to loading them from a file)
