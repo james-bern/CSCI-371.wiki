@@ -177,14 +177,6 @@ theta = CLAMP(theta, -RAD(90), RAD(90));
 ☠ `int _COUNT_OF(T fixed_size_array[]);`
 * `_COUNT_OF(foo)` returns the number of elements in fixed size array `foo`; use at your own risk
 
-## 🎲 random
-```c
-real random_real(real lower_bound, real upper_bound);
-real random_sign();
-```
-* `random_real(lower_bound, upper_bound)` returns a random real in the `lower_bound` to `upper_bound` range
-* `random_sign()` returns either `1.0` and `-1.0` with equal probability
-
 ## 💪 sbuff
 **simple `std::vector` alternative**
 
@@ -210,6 +202,15 @@ ASSERT(numbers.length == 2);
 printf("%d%d\n", numbers[0], numbers[1]);
 sbuff_free(&numbers);
 ```
+
+## 🎲 random
+```c
+real random_real(real lower_bound, real upper_bound);
+real random_sign();
+```
+* `random_real(lower_bound, upper_bound)` returns a random real in the `lower_bound` to `upper_bound` range
+* `random_sign()` returns either `1.0` and `-1.0` with equal probability
+
 
 ## 🌎 globals
 **all of cow.cpp's "state" that you might need to access directly is bundled up in this single struct**
@@ -268,29 +269,6 @@ vec2 mouse_get_change_in_position(mat4 PV);
 vec2 s_mouse = mouse_get_position(PV);
 soup_draw(PV, SOUP_POINTS, 1, &s_mouse, NULL, monokai.red);
 ```
-## 🎨 color
-`monokai` is the codebase's unofficial color palette
-```c
-monokai.red
-monokai.orange
-monokai.yellow
-monokai.green
-monokai.blue
-monokai.purple
-monokai.brown
-monokai.white
-monokai.gray
-monokai.black
-```
-we also have a few useful functions that return colors
-```c
-vec3 color_kelly(int i);
-vec3 color_plasma(real t);
-vec3 color_rainbow_swirl(real t);
-```
-* `color_kelly(i)` returns the `i`-th (not counting black or white) kelly color; there are 20 kelly colors: yellow, purple, ...; `i` is wrapped around if outside the range
-* `color_plasma(real t)` returns a color from the plasma colormap; `t` is clamped if outside the range $[0, 1]$
-* `color_rainbow_swirl(real t)` returns a color from a silly cyclic rainbow colormap
 
 ## 🎥 camera
 **a simple 2D camera and 3D perspective/orthographic orbit camera**
@@ -365,6 +343,96 @@ while (cow_begin_frame()) {
     // ...
 }
 ```
+
+## 🧐 gui
+**immediate mode gui**; thanks Casey Muratori!
+
+```c
+void gui_printf(const char *format, ...);
+void gui_readout(char *name, int *variable);
+void gui_readout(char *name, real *variable);
+bool gui_button(char *name, int hotkey = '\0');
+void gui_checkbox(char *name, bool *variable, int hotkey = '\0');
+void gui_slider(
+        char *name,
+        int *variable,
+        int lower_bound,
+        int upper_bound,
+        int decrement_hotkey = '\0',
+        int increment_hotkey = '\0',
+        bool loop = false);
+void gui_slider(
+        char *name,
+        real *variable,
+        real lower_bound,
+        real upper_bound,
+        bool readout_in_degrees = false);
+```
+* `gui_printf(...);` follows the syntax of `printf(...)` but prints a line to the gui instead of to the terminal
+* `gui_readout(name, variable);` prints a variable to the gui so you can inspect it
+* `gui_button(name, hotkey)` returns true iff you just pressed the corresponding button or hotkey
+* `gui_checkbox(name, variable, hotkey);` lets you toggle the boolean `variable` true / false
+* `gui_slider(name, variable, lower_bound, upper_bound, decrement_hotkey, increment_hotkey, loop);` lets you scrub the integer `variable` in the inclusive `lower_bound` to `upper_bound` range  either with the mouse or using `decrement_hotkey` and `increment_hotkey`; if `loop` is true, then `variable will wrap around (instead of being clamped) when hotkey'd outside of the range
+* `gui_slider(name, variable, lower_bound, upper_bound, readout_in_degrees);` lets you scrub the real `variable` in the `lower_bound` to `upper_bound` range using the mouse; if `variable` is an angle in radians, you can pass true for `readout_in_degrees` in order to read it out in degrees
+```c
+bool paused = false;
+real time = 0.0;
+while (cow_begin_frame()) {
+    gui_checkbox("paused", &paused, 'p');
+    gui_readout("time", &time);
+    if (gui_button("reset")) {
+        time = 0.0;
+    }
+
+    if (!paused) {
+        time += .0167;
+    }
+}
+```
+```c
+real t = 0.0;
+int map = 0;
+while (cow_begin_frame()) {
+    gui_slider("t", &t, 0.0, 1.0);
+    gui_slider("map", &map, 0, 1, 'j', 'k', true);
+
+    vec3 color = (map == 0) ? color_plasma(t) : color_rainbow_swirl(t);
+
+    eso_begin(globals.Identity, SOUP_QUADS);
+    eso_color(color);
+    eso_vertex(-1, -1);
+    eso_vertex(-1,  1);
+    eso_vertex( 1,  1);
+    eso_vertex( 1, -1);
+    eso_end();
+}
+
+```
+
+## 🎨 color
+`monokai` is the codebase's unofficial color palette
+```c
+monokai.red
+monokai.orange
+monokai.yellow
+monokai.green
+monokai.blue
+monokai.purple
+monokai.brown
+monokai.white
+monokai.gray
+monokai.black
+```
+we also have a few useful functions that return colors
+```c
+vec3 color_kelly(int i);
+vec3 color_plasma(real t);
+vec3 color_rainbow_swirl(real t);
+```
+* `color_kelly(i)` returns the `i`-th (not counting black or white) kelly color; there are 20 kelly colors: yellow, purple, ...; `i` is wrapped around if outside the range
+* `color_plasma(real t)` returns a color from the plasma colormap; `t` is clamped if outside the range $[0, 1]$
+* `color_rainbow_swirl(real t)` returns a color from a silly cyclic rainbow colormap
+
 
 ## 🍲 soup
 **triangle-soup, "point-soup" (point cloud), line...soup?** the possibilities are truly endless
@@ -484,71 +552,9 @@ void itri_draw(
     char *texture_filename);
 ```
 
-
-## 🧐 gui
-**immediate mode gui**; thanks Casey Muratori!
-
-```c
-void gui_printf(const char *format, ...);
-void gui_readout(char *name, int *variable);
-void gui_readout(char *name, real *variable);
-bool gui_button(char *name, int hotkey = '\0');
-void gui_checkbox(char *name, bool *variable, int hotkey = '\0');
-void gui_slider(
-        char *name,
-        int *variable,
-        int lower_bound,
-        int upper_bound,
-        int decrement_hotkey = '\0',
-        int increment_hotkey = '\0',
-        bool loop = false);
-void gui_slider(
-        char *name,
-        real *variable,
-        real lower_bound,
-        real upper_bound,
-        bool readout_in_degrees = false);
-```
-* `gui_printf(...);` follows the syntax of `printf(...)` but prints a line to the gui instead of to the terminal
-* `gui_readout(name, variable);` prints a variable to the gui so you can inspect it
-* `gui_button(name, hotkey)` returns true iff you just pressed the corresponding button or hotkey
-* `gui_checkbox(name, variable, hotkey);` lets you toggle the boolean `variable` true / false
-* `gui_slider(name, variable, lower_bound, upper_bound, decrement_hotkey, increment_hotkey, loop);` lets you scrub the integer `variable` in the inclusive `lower_bound` to `upper_bound` range  either with the mouse or using `decrement_hotkey` and `increment_hotkey`; if `loop` is true, then `variable will wrap around (instead of being clamped) when hotkey'd outside of the range
-* `gui_slider(name, variable, lower_bound, upper_bound, readout_in_degrees);` lets you scrub the real `variable` in the `lower_bound` to `upper_bound` range using the mouse; if `variable` is an angle in radians, you can pass true for `readout_in_degrees` in order to read it out in degrees
-```c
-bool paused = false;
-real time = 0.0;
-while (cow_begin_frame()) {
-    gui_checkbox("paused", &paused, 'p');
-    gui_readout("time", &time);
-    if (gui_button("reset")) {
-        time = 0.0;
-    }
-
-    if (!paused) {
-        time += .0167;
-    }
-}
-```
-```c
-real t = 0.0;
-int map = 0;
-while (cow_begin_frame()) {
-    gui_slider("t", &t, 0.0, 1.0);
-    gui_slider("map", &map, 0, 1, 'j', 'k', true);
-
-    vec3 color = (map == 0) ? color_plasma(t) : color_rainbow_swirl(t);
-
-    eso_begin(globals.Identity, SOUP_QUADS);
-    eso_color(color);
-    eso_vertex(-1, -1);
-    eso_vertex(-1,  1);
-    eso_vertex( 1,  1);
-    eso_vertex( 1, -1);
-    eso_end();
-}
-
-```
+## 🐇 mesh
+**just a couple convenient structs and some builtin meshes**
+* TODO
 
 ## 🔠 text
 **basic billboarded text**; thank Sean Barrett for stb_easy_font.h!
@@ -573,32 +579,20 @@ void text_draw(
 text_draw(globals.NDC_from_Screen, "<- mouse", globals.mouse_position_Screen); 
 ```
 
-## 🔴 recorder
-**screen capture**; thanks Jon Olick for jo_mpeg.h!--and Wladislav Artsimovich for the C port :3
-
-* press `?` for hotkey and tweaks
-* captures are automatically saved to the recordings directory inside the codebase
-
-## 🟧 window
-**some little wrappers around GLFW**
+## 🔊 sound
+**sound and music**; thank Randy Gaul for cute_sound.h!
+* does not work on Ubuntu 😔
+* only supports 16-bit wav files
 ```c
-vec2 window_get_size();
-void window_set_size(vec2 size);
-void window_set_position(vec2 position);
-void window_set_clear_color(real r, real g, real b, real a = 1.0);
-void window_set_clear_color(vec3 rgb, real a = 1.0);
-void window_set_floating(bool floating);
-void window_set_decorated(bool decorated);
+void sound_attach_to_gui();
+void sound_play_sound(char *filename);
+void sound_loop_music(char *filename);
+void sound_stop_all();
 ```
-* the `size` of the window is in pixels
-* the `position` of the window is in pixels
-* the window is cleared to the (internally stored) clear color as part of `cow_begin_frame()`
-* a "floating" window is always above any other windows
-* a "decorated" window has a menu bar, quit button, etc.
-
-## 🐇 mesh
-**just a couple convenient structs and some builtin meshes**
-* TODO
+* `sound_attach_to_gui();` adds sound controls to the GUI
+* `sound_play_sound(filename);` plays a sound once
+* `sound_loop_music(filename);` loops a music track forever
+* `sound_stop_all();` stops playing all sounds and music
 
 ## 🕶 shader
 **easy to use shader wrappers (relatively speaking)**; if you want to do something avant garde, please read [learnopengl.com](learnopengl.com)
@@ -679,22 +673,29 @@ void eg_shader() {
 }
 ```
 
- 
-## 🔊 sound
-**sound and music**; thank Randy Gaul for cute_sound.h!
-* does not work on Ubuntu 😔
-* only supports 16-bit wav files
-```c
-void sound_attach_to_gui();
-void sound_play_sound(char *filename);
-void sound_loop_music(char *filename);
-void sound_stop_all();
-```
-* `sound_attach_to_gui();` adds sound controls to the GUI
-* `sound_play_sound(filename);` plays a sound once
-* `sound_loop_music(filename);` loops a music track forever
-* `sound_stop_all();` stops playing all sounds and music
+## 🔴 recorder
+**screen capture**; thanks Jon Olick for jo_mpeg.h!--and Wladislav Artsimovich for the C port :3
 
+* press `?` for hotkey and tweaks
+* captures are automatically saved to the recordings directory inside the codebase
+
+## 🟧 window
+**some little wrappers around GLFW**
+```c
+vec2 window_get_size();
+void window_set_size(vec2 size);
+void window_set_position(vec2 position);
+void window_set_clear_color(real r, real g, real b, real a = 1.0);
+void window_set_clear_color(vec3 rgb, real a = 1.0);
+void window_set_floating(bool floating);
+void window_set_decorated(bool decorated);
+```
+* the `size` of the window is in pixels
+* the `position` of the window is in pixels
+* the window is cleared to the (internally stored) clear color as part of `cow_begin_frame()`
+* a "floating" window is always above any other windows
+* a "decorated" window has a menu bar, quit button, etc.
+ 
 # 🐌 snail.cpp
 **smol and slow linalg library**
 ## FAQ
