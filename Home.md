@@ -1,10 +1,3 @@
-# todo
-
-[💡](#-itri)
-[🐇](#-mesh)
-
-[🐌](#-snailcpp)
-
 # 🐄 cow.cpp
 
 ## 🙋‍♀️ FAQ's
