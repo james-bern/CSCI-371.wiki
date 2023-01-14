@@ -451,8 +451,6 @@ void soup_draw(
 * `real size_in_pixels` is the size of the primitive in pixels; ignored when drawing triangles and quads; pass 0 to use default size
 * `bool use_world_units_instead_of_pixels` changes the interpretation of `size_in_pixels` to be world units
 * `bool force_draw_on_top` is whether you want to force the primitives to be drawn on top of everything else
-
-
 ```c
 int num_vertices = 4;
 vec2 *foo = (vec2 *) calloc(num_vertices, sizeof(vec2));
@@ -464,12 +462,10 @@ foo[k++] = {  1.0, -1.0 };
 soup_draw(PV, SOUP_QUADS, num_vertices, foo, NULL, monokai.red);
 free(foo);
 ```
-
 ```c
 vec2 foo[] = { { -1.0, -1.0 }, { -1.0, 1.0 }, { 1.0, 1.0 }, { 1.0, -1.0 } };
 soup_draw(PV, SOUP_QUADS, _COUNT_OF(foo), foo, NULL, monokai.red);
 ```
-
 ```c
 StretchyBuffer<vec2> vertex_positions = {};
 sbuff_push_back(&vertex_positions, { -1.0, -1.0 });
@@ -478,6 +474,11 @@ sbuff_push_back(&vertex_positions, {  1.0,  1.0 });
 sbuff_push_back(&vertex_positions, {  1.0, -1.0 });
 soup_draw(PV, SOUP_POINTS, vertex_positions.length, vertex_positions.data, NULL, monokai.red);
 ```
+```c
+vec2 s = { 1.0, 1.0 };
+soup_draw(PV, SOUP_POINTS, 1, &s, NULL, monokai.red);
+```
+
 
 ## 🥫 eso
 **"easy soup"**; it's a wrapper around `soup_draw(...)` that handles memory for you
