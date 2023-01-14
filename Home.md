@@ -465,6 +465,26 @@ eso_vertex(o + z);
 eso_end();
 ```
 
+## 💡 itri
+**general-purpose function for very basic drawing of indexed triangle meshes** (Phong shading or a single texture; can also do matcap)
+
+```c
+void itri_draw(
+    mat4 P,
+    mat4 V,
+    mat4 M,
+    int num_triangles,
+    int3 *triangle_indices,
+    int num_vertices,
+    vec3 *vertex_positions,
+    vec3 *vertex_normals,
+    vec3 *vertex_colors,
+    vec3 color_if_vertex_colors_is_NULL = { 1.0, 1.0, 1.0 },
+    vec2 *vertex_texCoords,
+    char *texture_filename);
+```
+
+
 ## 🧐 gui
 **immediate mode gui**; thanks Casey Muratori!
 
@@ -575,10 +595,6 @@ void window_set_decorated(bool decorated);
 * the window is cleared to the (internally stored) clear color as part of `cow_begin_frame()`
 * a "floating" window is always above any other windows
 * a "decorated" window has a menu bar, quit button, etc.
-
-## 💡 itri
-**general-purpose shader for very basic drawing of indexed triangle meshes** (Phong shading or a single texture; can also do matcap)
-* TODO
 
 ## 🐇 mesh
 **just a couple convenient structs and some builtin meshes**
