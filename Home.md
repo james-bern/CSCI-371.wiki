@@ -155,7 +155,7 @@ real CLAMP(real p, real a, real b);
 * `LERP(t, a, b)` returns $\mathbf{p} = (1-t)\*\mathbf{a} + t\*\mathbf{b}$ i.e. "linearly interpolates" aka "lerps" between `a` and `b`
 * `INVERSE_LERP(p, a, b)` returns $t = \frac{p - a}{b - a}$
 * `LINEAR_REMAP(p, a, b, c, d)` returns `LERP(INVERSE_LERP(p, a, b), c, d)`
-* `CLAMP(p, a, b)` returns $\min\left(\max(p,a),b\right),$ i.e. "clamps" $p$ to the interval $[a, b]$
+* `CLAMP(p, a, b)` returns $\min\left(\max(p,a),b\right),$ i.e. "clamps" $p$ to the range $[a, b]$
 ```c
 // convert from Fahrenheit -> Celsius
 real celsius = LINEAR_REMAP(fahrenheit, 32.0, 212.0, 0.0, 100.0);
@@ -423,7 +423,7 @@ vec3 color_plasma(real t);
 vec3 color_rainbow_swirl(real t);
 ```
 * `color_kelly(i)` returns the `i`-th (not counting black or white) kelly color; there are 20 kelly colors: yellow, purple, ...; `i` is wrapped around if outside the range
-* `color_plasma(real t)` returns a color from the plasma colormap; `t` is clamped if outside the range $[0, 1]$
+* `color_plasma(real t)` returns a color from the plasma colormap; `t` is clamped to the range $[0, 1]$
 * `color_rainbow_swirl(real t)` returns a color from a silly cyclic rainbow colormap
 
 
