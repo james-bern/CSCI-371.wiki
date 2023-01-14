@@ -609,21 +609,21 @@ meshlib.soup_bunny
 meshlib.soup_teapot
 
 // IndexedTriangleMesh3D
-meshlib.itri_triangle
-meshlib.itri_square   // [-1, 1]^2; has texture coordinates!
-meshlib.itri_box      // [-1, 1]^3;
-meshlib.itri_cone     // unit radius and height; base is centered at origin (on xz-plane)
-meshlib.itri_cylinder // unit radius and height; base is centered at origin (on xz-plane)
-meshlib.itri_sphere   // unit radius; centered at origin
-meshlib.itri_bunny
-meshlib.itri_teapot
+meshlib.mesh_triangle
+meshlib.mesh_square   // [-1, 1]^2; has texture coordinates!
+meshlib.mesh_box      // [-1, 1]^3;
+meshlib.mesh_cone     // unit radius and height; base is centered at origin (on xz-plane)
+meshlib.mesh_cylinder // unit radius and height; base is centered at origin (on xz-plane)
+meshlib.mesh_sphere   // unit radius; centered at origin
+meshlib.mesh_bunny
+meshlib.mesh_teapot
 ```
 here is some simple usage code
 ```c
 meshlib.soup_axes.draw(PV);
 ```
 ```c
-meshlib.itri_bunny.draw(P, V, globals.Identity, monokai.blue);
+meshlib.mesh_bunny.draw(P, V, globals.Identity, monokai.blue);
 ```
 
 ## 🖼 texture
@@ -678,7 +678,7 @@ void eg_texture() {
 
             time += 0.0167;
         }
-        meshlib.itri_square.draw(P, V, globals.Identity, {}, texture.name);
+        meshlib.mesh_square.draw(P, V, globals.Identity, {}, texture.name);
     }
 }
 ```
@@ -792,7 +792,7 @@ void eg_shader() {
 
     Shader shader = shader_create(vertex_shader_source, 2, fragment_shader_source);
 
-    IndexedTriangleMesh3D mesh = meshlib.itri_bunny;
+    IndexedTriangleMesh3D mesh = meshlib.mesh_bunny;
     int num_vertices       = mesh.num_vertices;
     vec3 *vertex_positions = mesh.vertex_positions;
     vec3 *vertex_normals   = mesh.vertex_normals;
