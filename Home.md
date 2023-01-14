@@ -451,7 +451,7 @@ void soup_draw(
 ```
 * `mat4 PVM` is the transform matrix
 * `int primitive` can be `SOUP_POINTS`, `SOUP_LINES`, `SOUP_LINE_STRIP`, `SOUP_LINE_LOOP`, `SOUP_TRIANGLES`, `SOUP_TRIANGLE_FAN`, `SOUP_TRIANGLE_STRIP`, `SOUP_TRIANGLE_MESH` `SOUP_QUADS`, `SOUP_QUAD_MESH`
-* `int num_vertices` is the number of vertices supplied
+* `int num_vertices` is the number of vertices
 * `vecX *vertex_positions` are the positions of those vertices
 * `vecY *vertex_colors` are the colors of those vertices; pass NULL to draw all vertices the same color
 * `vecY color_if_vertex_colors_is_NULL` is the color used for drawing if `vertex_colors` is NULL
@@ -548,9 +548,21 @@ void itri_draw(
     vec3 *vertex_normals,
     vec3 *vertex_colors,
     vec3 color_if_vertex_colors_is_NULL = { 1.0, 1.0, 1.0 },
-    vec2 *vertex_texCoords,
-    char *texture_filename);
+    vec2 *vertex_texCoords = NULL,
+    char *texture_filename = NULL);
 ```
+* `mat4 P` is a projection matrix $\mathbf{P}$
+* `mat4 V` is a view matrix $\mathbf{V}$; pass `globals.Identity` if doing matcap shading
+* `mat4 M` is a model matrix $\mathbf{M}$; pass $\mathbf{VM}$ if doing matcap shading
+* `int num_triangles` is the number of triangles in the indexed triangle mesh
+* `int3 *triangle_indices` are the indices of those triangles
+* `int num_vertices` is the number of vertices
+* `vec3 *vertex_positions` are the positions of those vertices
+* `vec3 *vertex_normals` are the normals of those vertices; pass NULL to not use lighting
+* `vec3 *vertex_colors` are the colors of those vertices; pass NULL to draw all vertices the same color
+* `vec3 color_if_vertex_colors_is_NULL` is the color used for drawing if `vertex_colors` is NULL
+* `vec3 *vertex_texture_coordinates` are the texture coordinates of those vertices; pass NULL to not use texture
+* `char *texture_filename` is the filename of the texture used if `vertex_texture_coordinates` is not NULL
 
 ## 🐇 mesh
 **just a couple convenient structs and some builtin meshes**
@@ -562,6 +574,8 @@ void itri_draw(
 void text_draw(
         mat4 PV,
         char *text,
+* `vec3 *vertex_texCoords` are the texture coordinates of those vertices; pass NULL to draw all vertices the same color
+
         vecX position_World,
         vecY color = { 1.0, 1.0, 1.0 },
         real font_size_in_pixels = 0,
