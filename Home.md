@@ -462,6 +462,7 @@ foo[k++] = { -1.0,  1.0 };
 foo[k++] = {  1.0,  1.0 };
 foo[k++] = {  1.0, -1.0 };
 soup_draw(PV, SOUP_QUADS, num_vertices, foo, NULL, monokai.red);
+free(foo);
 ```
 
 ```c
