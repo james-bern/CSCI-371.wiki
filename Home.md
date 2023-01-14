@@ -790,7 +790,7 @@ vec3 cross(vec3 a, vec3 b); // actual cross product
 ```
 * `dot(a, b)` returns $\mathbf{a} \cdot \mathbf{b}=\mathbf{a}^T \mathbf{b}$
 * `outer(a, b)` returns $\mathbf{a} \mathbf{b}^T$
-* `cross(a, b)` returns $\mathbf{a} \times \mathbf{b}^T$; for `vec2`'s assumes a $0$ $z$-component and returns the $z$-component of the result
+* `cross(a, b)` returns $\mathbf{a} \times \mathbf{b}$; for `vec2`'s assumes a $0$ $z$-component and returns the $z$-component of the result
 ```c
 real squaredNorm(vecX a);
 real norm(vecX a);
