@@ -614,6 +614,9 @@ meshlib.itri_teapot
 ```
 usage code
 ```c
+meshlib.soup_axes.draw(PV);
+```
+```c
 meshlib.itri_bunny.draw(P, V, globals.Identity, monokai.blue);
 ```
 
