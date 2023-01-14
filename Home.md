@@ -557,7 +557,7 @@ void mesh_draw(
 * `vec3 *vertex_texture_coordinates` are the texture coordinates of those vertices; pass NULL to not use texture
 * `char *texture_filename` is the filename of the texture used if `vertex_texture_coordinates` is not NULL; if using a texture you created in code, pass the name of that texture
 
-## 📚 meshlib
+## 📚 library
 **a couple convenient structs and some builtin meshes (with easy-to-use draw methods)**
 
 this is 3D soup
@@ -602,28 +602,28 @@ void IndexedTriangleMesh3D::draw(
 here are the builtin meshes
 ```c
 // Soup3D
-meshlib.soup_axes // has vertex colors!--x-axis is red, y-axis is green, z-axis is blue
-meshlib.soup_tet
-meshlib.soup_box  // [-1, 1]^3
-meshlib.soup_bunny
-meshlib.soup_teapot
+library.soups.axes // has vertex colors!--x-axis is red, y-axis is green, z-axis is blue
+library.soups.tet
+library.soups.box  // [-1.0, 1.0]^3
+library.soups.bunny
+library.soups.teapot
 
 // IndexedTriangleMesh3D
-meshlib.mesh_triangle
-meshlib.mesh_square   // [-1, 1]^2; has texture coordinates!
-meshlib.mesh_box      // [-1, 1]^3;
-meshlib.mesh_cone     // unit radius and height; base is centered at origin (on xz-plane)
-meshlib.mesh_cylinder // unit radius and height; base is centered at origin (on xz-plane)
-meshlib.mesh_sphere   // unit radius; centered at origin
-meshlib.mesh_bunny
-meshlib.mesh_teapot
+library.meshes.triangle
+library.meshes.square   // [-1.0, 1.0]^2; has texture coordinates!
+library.meshes.box      // [-1.0, 1.0]^3;
+library.meshes.cone     // unit radius and height; base is centered at origin (on xz-plane)
+library.meshes.cylinder // unit radius and height; base is centered at origin (on xz-plane)
+library.meshes.sphere   // unit radius; centered at origin
+library.meshes.bunny
+library.meshes.teapot
 ```
 here is some simple usage code
 ```c
-meshlib.soup_axes.draw(PV);
+library.soups.axes.draw(PV);
 ```
 ```c
-meshlib.mesh_bunny.draw(P, V, globals.Identity, monokai.blue);
+library.meshes.bunny.draw(P, V, globals.Identity, monokai.blue);
 ```
 
 ## 🖼 texture
