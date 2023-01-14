@@ -556,6 +556,19 @@ void mesh_draw(
 * `vec3 color_if_vertex_colors_is_NULL` is the color used for drawing if `vertex_colors` is NULL
 * `vec3 *vertex_texture_coordinates` are the texture coordinates of those vertices; pass NULL to not use texture
 * `char *texture_filename` is the filename of the texture used if `vertex_texture_coordinates` is not NULL; if using a texture you created in code, pass the name of that texture
+```c
+mesh_draw(
+    P,
+    V,
+    M,
+    num_triangles,
+    triangle_indices,
+    num_vertices,
+    vertex_positions,
+    vertex_normals,
+    NULL,
+    monokai.blue);
+```
 
 ## 📚 library
 **a couple convenient structs and some builtin meshes (with easy-to-use draw methods)**
