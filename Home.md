@@ -256,7 +256,7 @@ Globals globals;
 vec2 mouse_get_position(mat4 PV);
 vec2 mouse_get_change_in_position(mat4 PV);
 ```
-* `mouse_get_position(PV)` returns the mouse's position in world coordinates, given matrix $\mathbf{PV}$ (e.g., from a Camera2D; note: the returned mouse position is not particularly meaningful if the function is supplied with `PV` from a `Camera3D`)
+* `mouse_get_position(PV)` returns the mouse's position in world coordinates, given matrix $\mathbf{PV}$ (typically from a Camera2D)
 * `mouse_get_position(PV)` returns the mouse's change in position since last frame in world coordinates, given matrix $\mathbf{PV}$
 ```c
 vec2 s_mouse = mouse_get_position(PV);
