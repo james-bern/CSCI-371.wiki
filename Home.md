@@ -1,6 +1,6 @@
 # 🐄 cow.cpp
 
-## 🙋‍♀️ FAQ's
+## ✋ FAQ's
 
 * to return to the top of the docs, press the `Home` key on your keyboard
 * ignore anything prefixed with an underscore (i.e., call `soup_draw(...)`, not `_soup_draw(...)`)
