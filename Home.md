@@ -8,7 +8,7 @@
 * for help while cow is running, especially if you forget the hotkeys, just press `?` on the keyboard (don't forget to hold shift)
 * `real` is a typedef for `double`
 * `vecX` usually means "this can be either a `vec2` or a `vec3`"
-* `void foo(real x, real y, real z = 0.0);` means "you can call this function without specifying `z` and the default argument of `0.0` will be filled in for you"; i.e., `foo(2.0, 1.0)` is equivalent to `foo(2.0, 1.0, 0.0);`
+* `void foo(real x, real y, real z = 0.0);` means "you can call this function without specifying `z` and the default argument (in this case `0.0`) will be filled in for you"; i.e., `foo(2.0, 1.0)` is equivalent to `foo(2.0, 1.0, 0.0);`
 * unless otherwise specified, angles are in radians
 * coordinate systems are always right-handed
 * the world y-axis points up
