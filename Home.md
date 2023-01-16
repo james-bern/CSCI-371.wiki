@@ -15,7 +15,7 @@
 * good luck; have fun; make moovies -jim
 
 ## 👋 hello
-* here is an empty cow app
+* here is an empty cow.cpp app
 ```c
 void app() {
     // ...
