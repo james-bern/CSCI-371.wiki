@@ -15,7 +15,7 @@
 * good luck; have fun; make moovies -jim
 
 ## 👋 hello
-* here is an empty cow.cpp app
+here is an empty cow.cpp app
 ```c
 void app() {
     // ...
@@ -24,7 +24,7 @@ void app() {
     }
 }
 ```
-* and here is the same app with some comments
+and here is the same app with some comments
 ```c
 void app() {
     // hi!--i'm an "app"
@@ -42,7 +42,8 @@ void app() {
     }
 }
 ```
-* a small app might look something like this (don't panic; experiment!)
+a small app might look something like this
+* don't panic, experiment!
 ```c
 void app() {
     Camera2D camera = { 5.0 };
@@ -57,7 +58,7 @@ void app() {
     }
 }
 ```
-* to run a couple apps sequentially, we can do this...
+to run a couple apps sequentially, we can do this...
 ```c
 // void app_A() {
 //     while (cow_begin_frame()) {
@@ -79,7 +80,7 @@ void app() {
 //     app_B();
 // }
 ```
-* ...but you will probably prefer the ✨APP api✨, which uses macro magic to give us menu controls (press ? while running to explore)
+...but you will probably prefer the ✨APP api✨, which uses macro magic to give us menu controls (press ? while running to explore)
   * `APPS { ... }` is a main menu block
   * `APP(name);` is an app, which should be a function `void name() { ... }` with a `while (cow_begin_frame()) { ... }` loop inside it
 ```c
