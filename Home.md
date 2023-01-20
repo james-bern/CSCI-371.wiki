@@ -918,6 +918,7 @@ vec4 V4(real s);
 ```
 homogeneous transform 
 ```c
+mat4 M4_Identity();
 mat4 M4_Translation(real x, real y, real z = 0.0);
 mat4 M4_Translation(vec2 xy);
 mat4 M4_Translation(vec3 xyz);
