@@ -850,7 +850,8 @@ void window_set_decorated(bool decorated);
 **screen capture**; thanks Jon Olick for jo_mpeg.h!--and Wladislav Artsimovich for the C port :3
 
 * press `?` for hotkey and tweaks
-* captures are automatically saved to the recordings directory inside the codebase 
+* captures are automatically saved to the recordings directory inside the codebase
+* e.g. [VLC](https://www.videolan.org/vlc/) can play the captures
 
 # 🐌 snail.cpp
 **smol and slow linalg library**
