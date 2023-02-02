@@ -4,7 +4,8 @@
 
 * to return to the top of the docs, press the `Home` key on your keyboard
 * ignore anything prefixed with an underscore (i.e., call `soup_draw(...)`, not `_soup_draw(...)`)
-* things marked with this emoji ☠ tend to be a bit error prone if you don't know exactly what you're doing
+* doing things marked with this emoji ⚔ can be a bit dangerous if you don't know exactly what you're doing
+* doing things marked with this emoji 🛡 can increase safety if you don't know exactly what you're doing
 * for help while cow is running, especially if you forget the hotkeys, just press `?` on the keyboard (don't forget to hold shift)
 * `real` is a typedef for `double`
 * `vecX` usually means "this can be either a `vec2` or a `vec3`"
@@ -168,7 +169,7 @@ theta = CLAMP(theta, -RAD(90), RAD(90));
 
 <hr>
 
-☠ `int _COUNT_OF(T fixed_size_array[]);`
+⚔ `int _COUNT_OF(T fixed_size_array[]);`
 * `_COUNT_OF(foo)` returns the number of elements in fixed size array `foo`; use at your own risk
 
 ## 💪 sbuff
@@ -876,6 +877,10 @@ vec2 a = { 1.0, 2.0 };
 vec2 b = a + V2(5.0, 3.0); // does compile :)
 ```
 
+---
+
+🛡 if this section didn't make 100% sense, i recommend using `V2(...)`, `V3(...)`, etc. _every single time you create a snail vector_
+
 ## accessors
 the entries of a `vecX v` can be accessed in multiple ways                       
 ```c
@@ -889,7 +894,7 @@ M(row, column)
 
 <hr>
 
-☠ if you `#define SNAIL_I_SOLEMNLY_SWEAR_I_AM_UP_TO_NO_GOOD` before including snail.cpp you can also access like this                                        
+⚔ if you `#define SNAIL_I_SOLEMNLY_SWEAR_I_AM_UP_TO_NO_GOOD` before including snail.cpp you can also access like this                                        
 ```c
 v.r,  v.g,  v.b,  v.a; v.xy; v.xyz; v.data[0], v.data[1], ...
 M.data[0], M.data[1], ...
