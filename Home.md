@@ -4,8 +4,8 @@
 
 * to return to the top of the docs, press the `Home` key on your keyboard
 * ignore anything prefixed with an underscore (i.e., call `soup_draw(...)`, not `_soup_draw(...)`)
-* doing things marked with this emoji ⚔ can be a bit dangerous if you don't know exactly what you're doing
-* doing things marked with this emoji 🛡 can be a bit safer if you don't know exactly what you're doing
+* doing things marked with this emoji ⚔ can be a bit dangerous if you don't understand exactly what you're doing
+* doing things marked with this emoji 🛡 can be a bit safer if you don't understand exactly what you're doing
 * for help while cow is running, especially if you forget the hotkeys, just press `?` on the keyboard (don't forget to hold shift)
 * `real` is a typedef for `double`
 * `vecX` usually means "this can be either a `vec2` or a `vec3`"
@@ -204,7 +204,7 @@ real random_real(real lower_bound, real upper_bound);
 real random_sign();
 ```
 * `random_real(lower_bound, upper_bound)` returns a random real in the `lower_bound` to `upper_bound` range
-* `random_sign()` returns either `1.0` and `-1.0` with equal probability
+* `random_sign()` returns either `1.0` or `-1.0` with equal probability
 
 
 ## 🌎 globals
@@ -259,7 +259,7 @@ vec2 mouse_get_position(mat4 PV);
 vec2 mouse_get_change_in_position(mat4 PV);
 ```
 * `mouse_get_position(PV)` returns the mouse's position in world coordinates, given matrix $\mathbf{PV}$ (typically from a Camera2D)
-* `mouse_get_change_in_position(PV)` returns the mouse's change in position since last frame in world coordinates, given matrix $\mathbf{PV}$
+* `mouse_get_change_in_position(PV)` returns the mouse's change in position since the last frame in world coordinates, given matrix $\mathbf{PV}$
 ```c
 vec2 s_mouse = mouse_get_position(PV);
 soup_draw(PV, SOUP_POINTS, 1, &s_mouse, NULL, monokai.red);
@@ -309,7 +309,7 @@ mat4 camera_get_P(CameraXD *camera);
 mat4 camera_get_PV(CameraXD *camera);
 ```
 _**note:** `CameraXD` means the function can be called on a `Camera2D` or a `Camera3D`_
-* `camera_move(camera);` lets you move the camera using mouse controls; rotate by holding left mouse button, pan by holding right mouse button, zoom with the mouse wheel
+* `camera_move(camera);` lets you move the camera using mouse controls; rotate by holding the left mouse button, pan by holding right mouse button, zoom with the mouse wheel
 * `camera_attach_to_gui(camera);` reads out the camera to the gui with sliders
 
 * `camera_get_C(camera)` returns the camera matrix
@@ -531,7 +531,7 @@ eso_end();
 ```
 
 ## 🐇 mesh
-**general-purpose function for very basic drawing of indexed triangle meshes** (Phong shading or a single texture; can also do matcap)
+**general-purpose function for the very basic drawing of indexed triangle meshes** (Phong shading or a single texture; can also do matcap)
 
 ```c
 void mesh_draw(
@@ -778,12 +778,12 @@ void shader_pass_vertex_attribute(Shader *shader, int num_vertices, vecX *vertex
 ```
 * pass a `vertex_attribute` for all `num_vertices` vertices to the shader
 * you need to pass attributes in the same order that they are laid out in your vertex shader (see sample code)
-* the total number of times you call this function per-draw must match the `num_attributes` you supplied when you created the shader
+* the total number of times you call this function per draw must match the `num_attributes` you supplied when you created the shader
 
 ```c
 void shader_draw(Shader *shader, int num_triangles, int3 *triangle_indices) ;
 ```
-* draw; hopefully something shows up 🙃
+* draw; hopefully, something shows up 🙃
 * `num_triangles` is the number of triangles in the indexed triangle mesh you are drawing
 * `triangle_indices` is their indices.
 
@@ -845,7 +845,7 @@ void window_set_decorated(bool decorated);
 * the `position` of the window is in pixels
 * the window is cleared to the (internally stored) clear color as part of `cow_begin_frame()`
 * a "floating" window is always above any other windows
-* a "decorated" window has a top ribbon with the window title, and minimize, maximize, and close buttons
+* a "decorated" window has a top ribbon with the window title and minimize, maximize, and close buttons
 
 ## 🔴 recorder
 **screen capture**; thanks Jon Olick for jo_mpeg.h!--and Wladislav Artsimovich for the C port :3
