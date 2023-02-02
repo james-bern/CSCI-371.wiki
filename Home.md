@@ -967,8 +967,8 @@ vec3 cross(vec3 a, vec3 b); // actual cross product
 * `outer(a, b)` returns $\mathbf{a} \mathbf{b}^T$
 * `cross(a, b)` returns $\mathbf{a} \times \mathbf{b}$; for `vec2`'s assumes a $0$ $z$-component and returns the $z$-component of the result
 ```c
-real squaredNorm(vecX a);
 real norm(vecX a);
+real squaredNorm(vecX a);
 vecX normalized(vecX a);
 ```
 * `norm(a)` returns $|\mathbf{a}|$, i.e. the length of $\mathbf{a}$
