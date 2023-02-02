@@ -881,6 +881,12 @@ vec2 b = a + V2(5.0, 3.0); // does compile :)
 
 🛡 if this section didn't make 100% sense, i recommend using `V2(...)`, `V3(...)`, and friends _every single time you create a snail vector_
 
+```
+// nothing wrong with this :)
+vec2 a = V2(1.0, 2.0 );
+vec2 b = a + V2(5.0, 3.0);
+```
+
 ## accessors
 the entries of a `vecX v` can be accessed in multiple ways                       
 ```c
