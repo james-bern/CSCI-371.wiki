@@ -845,7 +845,7 @@ void window_set_decorated(bool decorated);
 * the `position` of the window is in pixels
 * the window is cleared to the (internally stored) clear color as part of `cow_begin_frame()`
 * a "floating" window is always above any other windows
-* a "decorated" window has a menu bar, quit button, etc.
+* a "decorated" window has a top ribbon with the window title, and minimize, maximize, and close buttons
 
 ## 🔴 recorder
 **screen capture**; thanks Jon Olick for jo_mpeg.h!--and Wladislav Artsimovich for the C port :3
@@ -879,7 +879,7 @@ vec2 b = a + V2(5.0, 3.0); // does compile :)
 
 ---
 
-🛡 if this section didn't make 100% sense, i recommend using `V2(...)`, `V3(...)`, etc. _every single time you create a snail vector_
+🛡 if this section didn't make 100% sense, i recommend using `V2(...)`, `V3(...)`, and friends _every single time you create a snail vector_
 
 ## accessors
 the entries of a `vecX v` can be accessed in multiple ways                       
