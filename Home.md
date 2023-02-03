@@ -883,7 +883,7 @@ vec2 b = a + V2(5.0, 3.0); // does compile :)
 
 ```
 // nothing wrong with this :)
-vec2 a = V2(1.0, 2.0 );
+vec2 a = V2(1.0, 2.0);
 vec2 b = a + V2(5.0, 3.0);
 ```
 
