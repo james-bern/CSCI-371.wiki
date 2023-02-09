@@ -189,7 +189,7 @@ template <typename T> void sbuff_delete(StretchyBuffer<T> *buffer, int i);
 ```
 * `int length` is the number of elements currently stored in the stretchy buffer
 * `sbuff_push_back(&buffer, element);` appends (a copy of) `element` to `buffer`'s internal `data` array
-* `sbuff_free(&buffer);` frees `buffer`'s internal `data array` and zeroes out the struct
+* `sbuff_free(&buffer);` frees `buffer`'s internal `data` array and zeroes out the struct
 * `sbuff_insert(&buffer, i, element);` inserts `element` at index `i` and moves the rest of the elements over
 * `sbuff_delete(&buffer, i);` deletes the `element` at index `i` and moves the rest of the elements over
 ```c
