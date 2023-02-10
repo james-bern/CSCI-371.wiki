@@ -505,7 +505,7 @@ _**note:** `eso_color(...)` and `eso_vertex(...)` have a multiple (equivalent) s
 * call `eso_vertex(...);` to draw a vertex
 * call `eso_end(...);` to finish the drawing
 
-_**note:** to actually draw something, you must call `eso_begin(...);` first, followed by at least one call to `eso_color(...);`, followed by at least one call to `eso_vertex(...);` followed by a single call to `eso_end(...); 🙂👍`_
+_**note:** to actually draw something, you must call `eso_begin(...);` first, followed by at least one call to `eso_color(...);`, followed by at least one call to `eso_vertex(...);` followed by a single call to `eso_end(...);`_ 🙂👍
 
 ```c
 // draw a box (2D)
