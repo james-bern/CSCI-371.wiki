@@ -191,7 +191,7 @@ template <typename T> void sbuff_delete(StretchyBuffer<T> *buffer, int i);
 * `sbuff_push_back(&buffer, element);` appends (a copy of) `element` to `buffer`'s internal `data` array
 * `sbuff_free(&buffer);` frees `buffer`'s internal `data` array and zeroes out the struct
 * `sbuff_insert(&buffer, i, element);` inserts `element` at index `i` and moves the rest of the elements over
-* `sbuff_delete(&buffer, i);` deletes the `element` at index `i` and moves the rest of the elements over
+* `sbuff_delete(&buffer, i);` deletes the `element` at index `i` and moves the rest of the elements over 🛡 don't call this method while iterating over a StretchyBuffer!
 ```c
 // print "42" in an incredibly roundabout fashion
 StretchyBuffer<int> numbers = {};
