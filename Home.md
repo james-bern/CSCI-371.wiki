@@ -5,7 +5,7 @@
 * to return to the top of the docs, press the `Home` key on your keyboard
 * ignore anything prefixed with an underscore (i.e., call `soup_draw(...)`, not `_soup_draw(...)`)
 * doing things marked with this emoji ⚔ can be a bit dangerous if you don't understand exactly what you're doing
-* doing things marked with this emoji 🛡 can be a bit safer if you don't understand exactly what you're doing
+* doing things marked with this emoji 🛡 can be a bit safer :)
 * for help while cow is running, especially if you forget the hotkeys, just press `?` on the keyboard (don't forget to hold shift)
 * `real` is a typedef for `double`
 * `vecX` usually means "this can be either a `vec2` or a `vec3`"
