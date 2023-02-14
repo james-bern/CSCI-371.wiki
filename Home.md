@@ -919,7 +919,7 @@ typical
 vec2 V2(real x, real y);
 vec3 V3(real x, real y, real z);
 vec4 V4(real x, real y, real z, real w);
-mat2 M2(real xx, real xy, real yx, real yy);
+mat2 M2(real xx, real xy, real yx, real yy); // [row-major order](https://en.wikipedia.org/wiki/Row-_and_column-major_order)
 mat3 M3(...);
 mat4 M4(...);
 ```
