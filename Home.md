@@ -919,10 +919,11 @@ typical
 vec2 V2(real x, real y);
 vec3 V3(real x, real y, real z);
 vec4 V4(real x, real y, real z, real w);
-mat2 M2(real xx, real xy, real yx, real yy); // [row-major order](https://en.wikipedia.org/wiki/Row-_and_column-major_order)
+mat2 M2(real xx, real xy, real yx, real yy);
 mat3 M3(...);
 mat4 M4(...);
 ```
+**note:** matrix constructors expect entries in [row-major order](https://en.wikipedia.org/wiki/Row-_and_column-major_order)
 go up a dimension
 ```c
 vec3 V3(Vec<2> xy, real z);
