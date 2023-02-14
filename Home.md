@@ -923,7 +923,8 @@ mat2 M2(real xx, real xy, real yx, real yy);
 mat3 M3(...);
 mat4 M4(...);
 ```
-**note:** matrix constructors expect entries in [row-major order](https://en.wikipedia.org/wiki/Row-_and_column-major_order)
+_**note:** matrix constructors expect entries in [row-major order](https://en.wikipedia.org/wiki/Row-_and_column-major_order)_
+
 go up a dimension
 ```c
 vec3 V3(Vec<2> xy, real z);
