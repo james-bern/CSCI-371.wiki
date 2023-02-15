@@ -936,6 +936,12 @@ vec2 V2(real s);
 vec3 V3(real s);
 vec4 V4(real s);
 ```
+horizontal stack (i.e., specify columns)
+```c
+mat2 hstack(vec2 col0, vec2 col1);
+mat3 hstack(vec3 col0, vec3 col1, vec3 col2);
+mat4 hstack(vec4 col0, vec4 col1, vec4 col2, vec4 col3);
+```
 homogeneous transform 
 ```c
 mat4 M4_Identity();
