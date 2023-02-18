@@ -704,7 +704,7 @@ void eg_texture() {
 
             time += 0.0167;
         }
-        meshlib.mesh_square.draw(P, V, globals.Identity, {}, texture.name);
+        library.meshes.square.draw(P, V, globals.Identity, {}, texture.name);
     }
 }
 ```
