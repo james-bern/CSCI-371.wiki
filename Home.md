@@ -19,9 +19,9 @@
 here is an empty cow.cpp app
 ```c
 void app() {
-    // ...
+    // ... (setup)
     while (cow_begin_frame()) {
-        // ...
+        // ... (loop)
     }
 }
 ```
