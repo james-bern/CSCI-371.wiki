@@ -1005,7 +1005,7 @@ vecX transformPoint(mat4 M, vecX p);
 vecX transformVector(mat4 M, vecX v);
 vecX transformNormal(mat4 M, vecX n);
 ```
-* `p` can be a `vec3` or a `vec2`; in the `vec2` case we temporarily augment `{ p.x, p.y }` into `{ p.x, p.y, 0.0 }` the same is true of `v` and `n`
+* `p` can be a `vec3` or a `vec2`; in the `vec2` case we temporarily augment `{ p.x, p.y }` into `{ p.x, p.y, 0.0 }`; the same is true of `v` and `n`
 * `transformPoint(M, p)` performs
 ```math
 \mathbf{M} \begin{bmatrix}p_x\\p_y\\p_z\\1.0\end{bmatrix}
