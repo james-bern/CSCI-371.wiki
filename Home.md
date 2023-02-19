@@ -896,8 +896,8 @@ vec2 b = a + V2(5.0, 3.0);
 ## accessors
 the entries of a `vecX v` can be accessed in multiple ways                       
 ```c
-v.x,  v.y,  v.y,  v.w                                                    
-v[0], v[1], v[2], v[3]  
+v.x,  v.y,  v.y,  v.w  // dot accessors
+v[0], v[1], v[2], v[3] // square bracket accessors
 ```                                                  
 the entries of a `matX M` can be accessed like this
 ```c
@@ -1046,4 +1046,4 @@ foo[1] = 3;
 however,
 - they store int's instead of real's
 - they have no fun functions defined for them
-- the "dot accessors" are `foo.i`, `foo.j`, and `foo.k` instead of `foo.x`, `foo.y`, and `foo.z`
+- their "dot accessors" are `foo.i`, `foo.j`, and `foo.k` instead of `foo.x`, `foo.y`, and `foo.z`
