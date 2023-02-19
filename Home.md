@@ -1041,7 +1041,7 @@ pprint(matX M);
 `int2` and `int3` are similar to `vec2` and `vec3`, e.g., 
 ```c
 int3 foo = { 0, 1, 2 };
-tri[1] = 3;
+foo[1] = 3;
 ```
 however,
 - they store int's instead of real's
