@@ -1037,3 +1037,13 @@ real determinant(matX M);
 pprint(vecX a);
 pprint(matX M);
 ```
+## int2 and int3
+`int2` and `int3` are similar to `vec2` and `vec3`, e.g., 
+```c
+int3 foo = { 0, 1, 2 };
+tri[1] = 3;
+```
+however,
+- they store int's instead of real's
+- they have no fun functions defined for them
+- the "dot accessors" are `foo.i`, `foo.j`, and `foo.k` instead of `foo.x`, `foo.y`, and `foo.z`
