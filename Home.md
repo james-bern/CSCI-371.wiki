@@ -115,10 +115,12 @@ void ASSERT(bool condition);
 * `ASSERT(condition);` crashes the program is `condition` is false
 ```c
 PI
+TAU
 HUGE_VAL
 TINY_VAL
 ```
 * `PI` is $\pi$
+* `TAU` is $2\pi$
 * `HUGE_VAL` is big real number
 * `TINY_VAL` is a tiny real number
 ```c
