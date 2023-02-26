@@ -860,6 +860,7 @@ void window_pointer_unlock();
 bool window_pointer_is_locked();
 ```
 * `window_pointer_lock();` "eats" your mouse cursor (useful for FPS games) until `window_point_unlock();` is called
+## 🔴 recorder
 **screen capture**; thanks Jon Olick for jo_mpeg.h!--and Wladislav Artsimovich for the C port :3
 
 * press `?` for hotkey and tweaks
