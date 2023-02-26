@@ -964,6 +964,13 @@ mat4 M4_RotationAboutYAxis(real angle);
 mat4 M4_RotationAboutZAxis(real angle);
 mat4 M4_RotationAxisAngle(vec3 axis, real angle);
 ```
+special
+```c
+mat4 M4_xyzo(vec3 x, vec3 y, vec3 z, vec3 o);
+```
+```math
+\begin{bmatrix}\mathbf{x}&\mathbf{y}&\mathbf{z}&\mathbf{o}\\0&0&0&1\end{bmatrix}$
+```
 ## vector addition, subtraction, and scalar multiplication
 
 ```c
