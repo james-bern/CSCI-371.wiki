@@ -853,8 +853,15 @@ void window_set_decorated(bool decorated);
 * the `position` of the window is in pixels
 * the window is cleared to the (internally stored) clear color as part of `cow_begin_frame()`
 * a "floating" window is always above any other windows
-* a "decorated" window has a top ribbon with the window title and minimize, maximize, and close buttons
-
+* a "decorated" window has a top ribbon with the window title and buttons to minimize, maximize, and close
+```c
+void window_pointer_lock();
+void window_pointer_unlock();
+bool window_pointer_is_locked();
+```
+* `window_pointer_lock();` "eats" your mouse cursor (useful for FPS games) until `window_point_unlock();` is called
+* the `position` of the window is in pixels
+* the window is cleared to the (internally stored) clear color as part of `cow_begin_frame()`
 ## 🔴 recorder
 **screen capture**; thanks Jon Olick for jo_mpeg.h!--and Wladislav Artsimovich for the C port :3
 
