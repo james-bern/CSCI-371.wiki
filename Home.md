@@ -251,7 +251,7 @@ struct Globals {
 Globals globals;
 ```
 * `globals.mouse_left_pressed` is whether the left mouse button was just pressed
-* `globals.mouse_wheel_offset` is how far (in some random units) the mouse wheel was scrolled since last frame; this is a signed quantity
+* `globals.mouse_wheel_offset` is how far (i believe in "clicks") the mouse wheel was scrolled since last frame; this is a signed quantity
 * `globals.mouse_position_Screen` is the position of the mouse in screen coordinates
 * `globals.mouse_position_NDC` is the position of the mouse in normalized device coordinates
 * `globals.mouse_change_in_position_Screen` is the change in the mouse's position since last frame in screen coordinates
