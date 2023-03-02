@@ -1060,4 +1060,4 @@ foo[1] = 3;
 however,
 - they store int's instead of real's
 - they have no fun functions defined for them
-- their "dot accessors" are `foo.i`, `foo.j`, and `foo.k` instead of `foo.x`, `foo.y`, and `foo.z`
+- their "dot accessors" are `foo.i`, `foo.j`, `foo.k` instead of `foo.x`, `foo.y`, `foo.z`
