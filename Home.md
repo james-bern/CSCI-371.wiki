@@ -228,12 +228,12 @@ struct Globals {
     bool key_pressed[];
     bool key_held[];
     bool key_released[];
-    bool shift_held;
+    bool key_shift_held;
 ```
 * `globals.key_pressed[key]` is whether that key was just pressed; key can be `'a'`, `'b'`, ..., `'0'`, `'1'`, ..., `COW_KEY_SPACE`, `COW_KEY_TAB`, `COW_KEY_ARROW_LEFT`, `COW_KEY_ARROW_RIGHT`, `COW_KEY_ESCAPE`, `COW_KEY_BACKSPACE`, `COW_KEY_ENTER`
 * `globals.key_held[key]` is whether that key is currently being held
 * `globals.key_released[key]` is whether that key was just released
-* `globals.shift_held` is whether shift is currently held
+* `globals.key_shift_held` is whether shift is currently held
 ```c
     bool mouse_left_pressed;
     bool mouse_left_held;
