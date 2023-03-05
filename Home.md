@@ -675,12 +675,19 @@ Texture texture_create(char *texture_name, int width, int height, int number_of_
 ```c
 void texture_set_pixel(Texture *texture, int i, int j, real r, real g = 0.0, real b = 0.0, real a = 1.0);
 void texture_set_pixel(Texture *texture, int i, int j, vec3 rgb, real a = 1.0) {
+void texture_get_pixel(Texture *texture, int i, int j, real *r, real *g = NULL, real *b = NULL, real *a = NULL);
 ```
 * `texture_set_pixel(texture, i, j, ...);` sets the color of the $(i, j)$-th pixel; color values should be between 0.0 and 1.0
+* `texture_get_pixel(texture, i, j, ...);` gets the color of the $(i, j)$-th pixel; color values will be between 0.0 and 1.0
 ```c
 void texture_sync_to_GPU(Texture *texture);
 ```
 * `texture_sync_to_GPU(texture);` syncs your changes to the texture (typically made with `texture_set_pixel(...);`) so everything is up to date when you call `mesh_draw(..., texture.name);`
+```c
+// read out an entry of a (1 channel) depth buffer
+real current_depth;
+texture_get_pixel(depth_buffer, i, j, &current_depth);
+```
 ```c
 void eg_texture() {
     Camera2D camera = { 3.0 };
