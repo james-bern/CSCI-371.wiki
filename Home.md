@@ -674,7 +674,7 @@ Texture texture_create(char *texture_name, int width, int height, int number_of_
 * `number_of_channels` is the number of channels per pixel; 4 for RGBA, 3 for RGB, 1 for R (red)
 ```c
 void texture_set_pixel(Texture *texture, int i, int j, real r, real g = 0.0, real b = 0.0, real a = 1.0);
-void texture_set_pixel(Texture *texture, int i, int j, vec3 rgb, real a = 1.0) {
+void texture_set_pixel(Texture *texture, int i, int j, vec3 rgb, real a = 1.0);
 void texture_get_pixel(Texture *texture, int i, int j, real *r, real *g = NULL, real *b = NULL, real *a = NULL);
 ```
 * `texture_set_pixel(texture, i, j, ...);` sets the color of the $(i, j)$-th pixel; color values should be between 0.0 and 1.0
