@@ -767,7 +767,7 @@ void eg_sound() {
 }
 ```
 ## 🕶 shader
-**easy to use shader wrappers (relatively speaking)**; if you want to do something avant garde, please read [learnopengl.com](learnopengl.com)
+**shader wrappers that are easy to use** (relatively speaking); if you want to do something avant garde, please read [learnopengl.com](learnopengl.com)
 
 ```c
 Shader shader_create(
