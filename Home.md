@@ -1,5 +1,34 @@
 # 🐄 cow.cpp
 
+## 👩‍💻 linear algebra review
+
+### Notation and Conventions
+#### Indexing
+I will be "zero-indexing" my vectors and matrices, i.e. the topentry in a vector $\mathbf{b}$ is $b_0$ and the top-left entry in a matrix $\mathbf{A}$ is $A_{0, 0}$. This is not typical, but it makes the conversion to C easier. Typical would be $b_1$ and $A_{1, 1}$.
+
+#### Scalars, Vectors, and Matrices
+Let's use normal type for scalars, e.g., real number $k \in \mathbb{R}$ or integer $n \in \mathbb{Z}$.
+
+Let's use bold lowercase for vectors like $\mathbf{b}$.
+We could say $\mathbf{b}$ is an $n$-dimensional vector, or $n$-vector for short.
+
+```math
+b = \begin{bmatrix}b_0\\\vdots\\b_{n-1}\end{bmatrix}.
+```
+
+Let's use bold uppercase for matrices like $\mathbf{A}$.
+We could say $\mathbf{A}$ is has $R$ rows and $C$ colums, or is an $R \times C$-matrix for short, where the $\times$ is pronounced "by."
+```math
+\mathbf{A} = \begin{bmatrix}
+A_{0, 0} & \cdots & A_{0, C - 1}\\
+\vdots & \ddots & \vdots\\
+A_{R-1, 0} & \cdots & A_{R-1, C - 1}
+\end{bmatrix}
+```
+
+#### Building Matrix Intuition
+$A_{i, j}$ is the entry in $\mathbf{A}$'s $i$-th row and $j$-th column.
+
 ## ✋ FAQ's
 
 * to return to the top of the docs, press the `Home` key on your keyboard
