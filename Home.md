@@ -686,6 +686,7 @@ library.meshes.bunny.draw(P, globals.Identity, V * M, {}, "codebase/matcap.png")
 
 ## 🖼 texture
 **API for creating textures in code** (as opposed to loading them from a file)
+TODO (NEXT VERSION): i, j should be x, y NOT y, x like they are now
 ```c
 struct Texture {
     char *name;
