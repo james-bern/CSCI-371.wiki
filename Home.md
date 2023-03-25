@@ -1,6 +1,6 @@
 # 🐄 cow.cpp
 
-## 👩‍💻 linear algebra review
+## 👩‍💻 Linear Algebra and Matrix Calculus Crash Course
 
 ### Notation and Conventions
 #### Indexing
