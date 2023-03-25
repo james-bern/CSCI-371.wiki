@@ -4,7 +4,7 @@
 
 ### Notation and Conventions
 #### Indexing
-I will be "zero-indexing" my vectors and matrices, i.e. the top entry in a vector $\mathbf{b}$ is $b_0$ and the top-left entry in a matrix $\mathbf{A}$ is $A_{0, 0}$. This is not typical, but it makes the conversion to C easier. Typical would be $b_1$ and $A_{1, 1}$.
+I will be "zero-indexing" my vectors and matrices, i.e. the top entry in a vector $\mathbf{b}$ is $b_0$ and the top-left entry in a matrix $\mathbf{A}$ is $A_{0, 0}$. This is not as typical as one-indexing, but it makes the conversion to C/C++ easier.
 
 #### Scalars, Vectors, and Matrices
 Let's use normal type for scalars, e.g., real number $k \in \mathbb{R}$ or integer $n \in \mathbb{Z}$.
