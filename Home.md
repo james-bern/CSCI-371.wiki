@@ -74,7 +74,7 @@ R_{2, 0} & R_{2, 1} & R_{2, 2} & t_2 \\
 we could write
 ```math
 \mathbf{C} =
-\begin{bmatrix}\mathbf{R}&\mathbf{t}\\\mathbf{0}^T&\mathbf{1}\end{bmatrix}.
+\begin{bmatrix}\mathbf{R}&\mathbf{t}\\\mathbf{0}^T&1\end{bmatrix}.
 ```
 
 ### Matrix-Matrix Multiplication
