@@ -4,20 +4,28 @@
 
 ### Notation and Conventions
 #### Indexing
-I will be "zero-indexing" my vectors and matrices, i.e. the top entry in a vector $\mathbf{b}$ is $b_0$ and the top-left entry in a matrix $\mathbf{A}$ is $A_{0, 0}$. Zero-indexing is not as typical as one-indexing, but it makes the conversion to C/C++ seamless.
+I will be "zero-indexing" my vectors and matrices, i.e. the top entry in a vector $\mathbf{b}$ is $b_0$ and the top-left entry in a matrix $\mathbf{A}$ is $A_{0, 0}$. Zero-indexing is not as typical as one-indexing, but it simplifies the conversion to C/C++.
 
-#### Scalars, Vectors, and Matrices
+#### Scalars
 Let's use normal type for scalars, e.g., real number $k \in \mathbb{R}$ or integer $n \in \mathbb{Z}$.
 
+#### Vectors
 Let's use bold lowercase for vectors like $\mathbf{b}$.
-We could say $\mathbf{b}$ is an $n$-dimensional vector, or $n$-vector for short.
-
+We can say $\mathbf{b}$ is an $n$-dimensional vector, or $n$-vector for short.
 ```math
 b = \begin{bmatrix}b_0\\\vdots\\b_{n-1}\end{bmatrix}.
 ```
+By convention, we will assume "vector" refers to a _column vector,_ i.e., a vector with one column and any number of rows.
+If we ever want a _row vector_, we will denote it as the _transpose_ of a column vector.
+We read $\mathbf{b}^T$ as "b transpose."
+```math
+b^T = \begin{bmatrix}b_0 & \cdots & b_{n-1}\end{bmatrix}
+```
 
+#### Matrices
 Let's use bold uppercase for matrices like $\mathbf{A}$.
-We could say $\mathbf{A}$ is has $R$ rows and $C$ colums, or is an $R \times C$-matrix for short, noting that the $\times$ is pronounced "by."
+We can say $\mathbf{A}$ is has $R$ rows and $C$ colums, or is an $R \times C$-matrix for short.
+We read $R \times C$ as "R by C."
 ```math
 \mathbf{A} = \begin{bmatrix}
 A_{0, 0} & \cdots & A_{0, C - 1}\\
@@ -25,10 +33,19 @@ A_{0, 0} & \cdots & A_{0, C - 1}\\
 A_{R-1, 0} & \cdots & A_{R-1, C - 1}
 \end{bmatrix}
 ```
-
-#### Building Matrix Intuition
-* $A$ has $R*C$ entries
+* $\mathbf{A}$ has $R*C$ entries
 * $A_{r, c}$ is the entry in $\mathbf{A}$'s $r$-th row and $c$-th column.
+* If $C = 1$, then $\mathbf{A}$ is also a column vector.
+* If $R = 1$, then $\mathbf{A}$ is also a row vector.
+* If $R = C = 1$, then $\mathbf{A}$ is also a scalar.
+* If $R = C$, then $\mathbf{A}$ is a _square_ matrix.
+
+
+🙋‍♀️ Why is $A_{r, c}$ not written in bold?
+
+### Vector Operations
+
+### Matrix Multiplication
 
 ## ✋ FAQ's
 
