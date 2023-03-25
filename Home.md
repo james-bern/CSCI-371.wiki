@@ -41,6 +41,7 @@ A_{R-1, 0} & \cdots & A_{R-1, C - 1}
 * If $R = 1$, then $\mathbf{A}$ is also a row vector.
 * If $R = C = 1$, then $\mathbf{A}$ is also a scalar.
 * If $R = C$, then $\mathbf{A}$ is a _square_ matrix. We could also say "A is square."
+* $\mathbf{I}$ is the [identity matrix](https://en.wikipedia.org/wiki/Identity_matrix).
 
 #### Block Notation
 If
