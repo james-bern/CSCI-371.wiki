@@ -33,7 +33,7 @@ A_{0, 0} & \cdots & A_{0, C - 1}\\
 A_{R-1, 0} & \cdots & A_{R-1, C - 1}
 \end{bmatrix}
 ```
-* $\mathbf{A}$ has $R*C$ entries
+* $\mathbf{A}$ has $R*C$ entries.
 * $A_{r, c}$ is the entry in $\mathbf{A}$'s $r$-th row and $c$-th column.
 * If $C = 1$, then $\mathbf{A}$ is also a column vector.
 * If $R = 1$, then $\mathbf{A}$ is also a row vector.
