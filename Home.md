@@ -16,7 +16,7 @@ We can say $\mathbf{b}$ is an $n$-dimensional vector, or $n$-vector for short.
 b = \begin{bmatrix}b_0\\\vdots\\b_{n-1}\end{bmatrix}.
 ```
 By convention, we will assume "vector" refers to a _column vector,_ i.e., a vector with one column and any number of rows.
-If we ever want a _row vector_, we will denote it as the _transpose_ of a column vector.
+If we ever want a _row vector_, we will construct it as the _transpose_ of a column vector.
 We read $\mathbf{b}^T$ as "b transpose."
 ```math
 b^T = \begin{bmatrix}b_0 & \cdots & b_{n-1}\end{bmatrix}
@@ -40,12 +40,33 @@ A_{R-1, 0} & \cdots & A_{R-1, C - 1}
 * If $R = C = 1$, then $\mathbf{A}$ is also a scalar.
 * If $R = C$, then $\mathbf{A}$ is a _square_ matrix. We could also say "A is square."
 
-
 🙋‍♀️ Why is $A_{r, c}$ not written in bold?
 
-### Vector Operations
+#### Block Notation
 
-### Matrix Multiplication
+### Matrix-Matrix Multiplication
+
+matrix-matrix
+
+### Special Cases of Matrix-Matrix Multiplication
+
+outer product
+inner product
+matrix-vector
+scalar scalar
+
+### Component-wise Multiplication
+
+### The Euclidean Norm
+
+norm
+
+### Other Matrix Operations
+
+transpose
+
+inverse
+
 
 ## ✋ FAQ's
 
