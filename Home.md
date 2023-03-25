@@ -33,12 +33,12 @@ A_{0, 0} & \cdots & A_{0, C - 1}\\
 A_{R-1, 0} & \cdots & A_{R-1, C - 1}
 \end{bmatrix}
 ```
+* $A_{r, c}$ is the _entry_ in $\mathbf{A}$'s $r$-th row and $c$-th column.
 * $\mathbf{A}$ has $R*C$ entries.
-* $A_{r, c}$ is the entry in $\mathbf{A}$'s $r$-th row and $c$-th column.
 * If $C = 1$, then $\mathbf{A}$ is also a column vector.
 * If $R = 1$, then $\mathbf{A}$ is also a row vector.
 * If $R = C = 1$, then $\mathbf{A}$ is also a scalar.
-* If $R = C$, then $\mathbf{A}$ is a _square_ matrix.
+* If $R = C$, then $\mathbf{A}$ is a _square_ matrix. We could also say "A is square."
 
 
 🙋‍♀️ Why is $A_{r, c}$ not written in bold?
