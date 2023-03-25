@@ -16,11 +16,13 @@ We can say $\mathbf{b}$ is an $n$-dimensional vector, or $n$-vector for short.
 b = \begin{bmatrix}b_0\\\vdots\\b_{n-1}\end{bmatrix}.
 ```
 By convention, we will assume "vector" refers to a _column vector,_ i.e., a vector with one column and any number of rows.
-If we ever want a _row vector_, we will construct it as the _transpose_ of a column vector.
+A row vector is the _transpose_ of a column vector.
 We read $\mathbf{b}^T$ as "b transpose."
 ```math
 b^T = \begin{bmatrix}b_0 & \cdots & b_{n-1}\end{bmatrix}
 ```
+* $\mathbf{0}$ is a vector of all zeros
+* $\mathbf{1}$ is a vector of all ones
 
 #### Matrices
 Let's use bold uppercase for matrices like $\mathbf{A}$.
@@ -40,9 +42,40 @@ A_{R-1, 0} & \cdots & A_{R-1, C - 1}
 * If $R = C = 1$, then $\mathbf{A}$ is also a scalar.
 * If $R = C$, then $\mathbf{A}$ is a _square_ matrix. We could also say "A is square."
 
-🙋‍♀️ Why is $A_{r, c}$ not written in bold?
-
 #### Block Notation
+If
+```math
+\mathbf{R} =
+\begin{bmatrix}
+R_{0, 0} & R_{0, 1} & R_{0, 2} \\
+R_{1, 0} & R_{1, 1} & R_{1, 2} \\
+R_{2, 0} & R_{2, 1} & R_{2, 2}
+\end{bmatrix}
+```
+and
+```math
+\mathbf{t} =
+\begin{bmatrix}
+t_0 \\
+t_1 \\
+t_2
+\end{bmatrix},
+```
+then instead of writing
+```math
+\mathbf{C} =
+\begin{bmatrix}
+R_{0, 0} & R_{0, 1} & R_{0, 2} & t_0 \\
+R_{1, 0} & R_{1, 1} & R_{1, 2} & t_1 \\
+R_{2, 0} & R_{2, 1} & R_{2, 2} & t_2 \\
+0 & 0 & 0 & 1 
+\end{bmatrix},
+```
+we could write
+```math
+\mathbf{C} =
+\begin{bmatrix}\mathbf{R}&\mathbf{t}\\0^T&1\end{bmatrix}.
+```
 
 ### Matrix-Matrix Multiplication
 
