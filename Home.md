@@ -1,6 +1,6 @@
 # 🐄 cow.cpp
 
-## 👩‍💻 Linear Algebra and Matrix Calculus Crash Course
+## 👩‍💻 Linear Algebra, Matrix Calculus, and Continuous Optimization Crash Course
 
 ### Notation and Conventions
 #### Indexing
