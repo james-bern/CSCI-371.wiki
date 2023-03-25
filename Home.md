@@ -27,7 +27,8 @@ A_{R-1, 0} & \cdots & A_{R-1, C - 1}
 ```
 
 #### Building Matrix Intuition
-$A_{i, j}$ is the entry in $\mathbf{A}$'s $i$-th row and $j$-th column.
+* $A$ has $R*C$ entries
+* $A_{r, c}$ is the entry in $\mathbf{A}$'s $r$-th row and $c$-th column.
 
 ## ✋ FAQ's
 
