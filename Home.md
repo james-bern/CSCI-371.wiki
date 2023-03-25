@@ -17,7 +17,7 @@ b = \begin{bmatrix}b_0\\\vdots\\b_{n-1}\end{bmatrix}.
 ```
 
 Let's use bold uppercase for matrices like $\mathbf{A}$.
-We could say $\mathbf{A}$ is has $R$ rows and $C$ colums, or is an $R \times C$-matrix for short, where the $\times$ is pronounced "by."
+We could say $\mathbf{A}$ is has $R$ rows and $C$ colums, or is an $R \times C$-matrix for short, noting that the $\times$ is pronounced "by."
 ```math
 \mathbf{A} = \begin{bmatrix}
 A_{0, 0} & \cdots & A_{0, C - 1}\\
