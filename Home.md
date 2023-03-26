@@ -11,7 +11,7 @@ Let's use normal type for scalars, e.g., real number $k \in \mathbb{R}$ or integ
 
 #### Vectors
 Let's use bold lowercase for vectors like $\mathbf{b}$.
-We can say $\mathbf{b}$ is an $n$-dimensional vector, or $n$-vector for short.
+We can say $\mathbf{b}$ has $n$ entires, or is an $n$-vector.
 ```math
 b = \begin{bmatrix}b_0\\\vdots\\b_{n-1}\end{bmatrix}.
 ```
@@ -81,7 +81,7 @@ we could write
 ### Matrix-Matrix Multiplication
 
 Consider $R \times K$-matrix $\mathbf{A}$ and $K \times C$-matrix $\mathbf{B}$.
-We can multiply $\mathbf{A}\mathbf{B}$ because the number of columns in $\mathbf{A}$ is equal to the number of rows in $\mathbf{B}$. The result of this multiplication will have the same number of rows as $\mathbf{A}$ and the same number of columns as $\mathbf{B}$.
+We can multiply $\mathbf{A}\mathbf{B}$ if and only if the number of columns in $\mathbf{A}$ is equal to the number of rows in $\mathbf{B}$. The result of this multiplication will have the same number of rows as $\mathbf{A}$ and the same number of columns as $\mathbf{B}$.
 
 In summary, $[R \times K][K \times C]\rightarrow[R \times C].$
 
@@ -90,12 +90,11 @@ The $(i, j)$-th entry of matrix $\mathbf{C} = \mathbf{A}\mathbf{B}$ is
 C_{i, j} = \sum_{k = 0}^{K - 1}A_{i, k}B_{k, j}
 ```
 
-### Special Cases of Matrix-Matrix Multiplication
-
-outer product
-inner product
-matrix-vector
-scalar scalar
+##### Square Matrix-Vector
+If $\mathbf{A}$ is a square matrix, and $\mathbf{x}$ is a vector, then $\mathbf{A}\mathbf{x}=\mathbf{b}$ is a vector of the same number of entries as $\mathbf{x}.
+##### Inner Product (Dot Product)
+##### Outer Product
+##### Scalar
 
 ### Component-wise Multiplication
 
