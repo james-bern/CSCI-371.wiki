@@ -81,7 +81,7 @@ we could write
 ### Matrix-Matrix Multiplication
 
 Consider $R \times K$-matrix $\mathbf{A}$ and $K \times C$-matrix $\mathbf{B}$.
-We can multiply $\mathbf{A}\mathbf{B}$ because the number of columns in $\mathbf{A}$ is equal to the number of columns in $\mathbf{B}$. The result of this multiplication will have the same number of rows as $\mathbf{A}$ and the same number of columns as $\mathbf{B}$.
+We can multiply $\mathbf{A}\mathbf{B}$ because the number of columns in $\mathbf{A}$ is equal to the number of rows in $\mathbf{B}$. The result of this multiplication will have the same number of rows as $\mathbf{A}$ and the same number of columns as $\mathbf{B}$.
 
 In summary, $[R \times K][K \times C]\rightarrow[R \times C].$
 
