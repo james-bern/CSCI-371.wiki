@@ -96,6 +96,9 @@ If $\mathbf{A}$ is a square matrix and $\mathbf{b}$ is a vector, then $\mathbf{A
 If $\mathbf{a}$ and $\mathbf{b}$ are vectors with the same number of entries, then $\mathbf{a}^T \mathbf{b} = c$ is a scalar.
 ##### Outer Product
 If $\mathbf{a}$ and $\mathbf{b}$ are vectors with the same number of entries, then $\mathbf{a} \mathbf{b}^T = \mathbf{C}$ is a square matrix with as many rows as $\mathbf{a}$ has entries.
+##### Scalar-Scalar
+If $a$ and $b$ are scalars, then $ab=c$ is a scalar.
+
 
 ### Component-wise Multiplication
 
