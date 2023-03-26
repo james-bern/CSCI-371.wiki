@@ -84,7 +84,7 @@ Consider $R \times K$-matrix $\mathbf{A}$ and $K \times C$-matrix $\mathbf{B}$.
 
 The $(i, j)$-th entry of matrix $\mathbf{C} = \mathbf{A}\mathbf{B},$ is
 ```math
-C_{i, j} = \sum_{k = 0}^{K}A_{i, k}B_{k, j}
+C_{i, j} = \sum_{k = 0}^{K - 1}A_{i, k}B_{k, j}
 ```
 
 ### Special Cases of Matrix-Matrix Multiplication
