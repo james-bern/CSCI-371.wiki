@@ -90,6 +90,11 @@ The $(i, j)$-th entry of matrix $\mathbf{C} = \mathbf{A}\mathbf{B}$ is
 C_{i, j} = \sum_{k = 0}^{K - 1}A_{i, k}B_{k, j}
 ```
 
+Matrix multiplication is \emph{associative}, i.e. $(\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C}).$
+
+Matrix multiplication is NOT \emph{commutative}, i.e. $\mathbf{A}\mathbf{B}$ is NOT, in general, equal to $\mathbf{B}\mathbf{A}.$
+
+
 ##### Square Matrix-Vector
 If $\mathbf{A}$ is a square matrix and $\mathbf{b}$ is a vector, then $\mathbf{A}\mathbf{b}=\mathbf{c}$ is a vector with the same number of entries as $\mathbf{b}$.
 ##### Inner Product (Dot Product)
@@ -99,6 +104,7 @@ If $\mathbf{a}$ and $\mathbf{b}$ are vectors with the same number of entries, th
 ##### Scalar-Scalar
 If $a$ and $b$ are scalars, then $ab=c$ is a scalar.
 
+### Scalar Multiplication
 
 ### Component-wise Multiplication
 
