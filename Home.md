@@ -81,8 +81,11 @@ we could write
 ### Matrix-Matrix Multiplication
 
 Consider $R \times K$-matrix $\mathbf{A}$ and $K \times C$-matrix $\mathbf{B}$.
+We can multiply $\mathbf{A}\mathbf{B}$ because the number of columns in $\mathbf{A}$ is equal to the number of columns in $\mathbf{B}$. The result of this multiplication will have the same number of rows as $\mathbf{A}$ and the same number of columns as $\mathbf{B}$.
 
-The $(i, j)$-th entry of matrix $\mathbf{C} = \mathbf{A}\mathbf{B},$ is
+In summary, $[R \times K][K \times C]\rightarrow[R \times C].$
+
+The $(i, j)$-th entry of matrix $\mathbf{C} = \mathbf{A}\mathbf{B}$ is
 ```math
 C_{i, j} = \sum_{k = 0}^{K - 1}A_{i, k}B_{k, j}
 ```
