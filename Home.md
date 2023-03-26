@@ -91,7 +91,7 @@ C_{i, j} = \sum_{k = 0}^{K - 1}A_{i, k}B_{k, j}
 ```
 
 ##### Square Matrix-Vector
-If $\mathbf{A}$ is a square matrix and $\mathbf{b}$ is a vector, then $\mathbf{A}\mathbf{b}=\mathbf{c}$ is a vector of the same number of entries as $\mathbf{b}$.
+If $\mathbf{A}$ is a square matrix and $\mathbf{b}$ is a vector, then $\mathbf{A}\mathbf{b}=\mathbf{c}$ is a vector with the same number of entries as $\mathbf{b}$.
 ##### Inner Product (Dot Product)
 If $\mathbf{a}$ and $\mathbf{b}$ are vectors with the same number of entries, then $\mathbf{a}^T \mathbf{b} = c$ is a scalar.
 ##### Outer Product
