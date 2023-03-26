@@ -90,9 +90,9 @@ The $(i, j)$-th entry of matrix $\mathbf{C} = \mathbf{A}\mathbf{B}$ is
 C_{i, j} = \sum_{k = 0}^{K - 1}A_{i, k}B_{k, j}
 ```
 
-Matrix multiplication is \emph{associative}, i.e. $(\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C}).$
+Matrix multiplication is _associative_, i.e. $(\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C}).$
 
-Matrix multiplication is NOT \emph{commutative}, i.e. $\mathbf{A}\mathbf{B}$ is NOT, in general, equal to $\mathbf{B}\mathbf{A}.$
+Matrix multiplication is NOT _commutative_, i.e. $\mathbf{A}\mathbf{B}$ does NOT, in general, equal $\mathbf{B}\mathbf{A}.$
 
 
 ##### Square Matrix-Vector
