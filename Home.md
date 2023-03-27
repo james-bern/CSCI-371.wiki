@@ -44,7 +44,7 @@ A_{R-1, 0} & \cdots & A_{R-1, C - 1}
 * $\mathbf{I}$ is the [identity matrix](https://en.wikipedia.org/wiki/Identity_matrix).
 
 #### Block Notation
-It's sometimes convenient to think about a matrix as being broken up into sections called "blocks."
+It's sometimes convenient to think about matrices and vectors as being broken up into sections called "blocks."
 
 E.g., if
 ```math
