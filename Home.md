@@ -2,6 +2,8 @@
 
 ## 👩‍💻 Linear Algebra, Matrix Calculus, and Continuous Optimization Crash Course
 
+_Please cross-reference Wikipedia as you read; good for getting used to other notation! 🙂👍_
+
 ### Notation and Conventions
 #### Indexing
 I will be "zero-indexing" my vectors and matrices, i.e. the top entry in vector $\mathbf{b}$ is $b_0$ and the top-left entry in matrix $\mathbf{A}$ is $A_{0, 0}$. Zero-indexing is not as typical as one-indexing, but it simplifies translating between LaTeX and C/C++.
@@ -80,7 +82,7 @@ we could write
 \begin{bmatrix}\mathbf{R}&\mathbf{t}\\\mathbf{0}^T&1\end{bmatrix}.
 ```
 
-### Matrix-Matrix Multiplication
+### [Matrix-Matrix Multiplication](https://en.wikipedia.org/wiki/Matrix_multiplication)
 
 Consider $R \times K$-matrix $\mathbf{A}$ and $K \times C$-matrix $\mathbf{B}$.
 We can multiply $\mathbf{A}\mathbf{B}$ if and only if the number of columns in $\mathbf{A}$ is equal to the number of rows in $\mathbf{B}$. The result of this multiplication will have the same number of rows as $\mathbf{A}$ and the same number of columns as $\mathbf{B}$.
