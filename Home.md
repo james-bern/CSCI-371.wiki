@@ -15,13 +15,13 @@ Let's use normal type for scalars, e.g., real number $k \in \mathbb{R}$ or integ
 Let's use bold lowercase for vectors like $\mathbf{b}$.
 We can say $\mathbf{b}$ has $n$ entires, or is an $n$-vector.
 ```math
-b = \begin{bmatrix}b_0\\\vdots\\b_{n-1}\end{bmatrix}.
+\mathbf{b} = \begin{bmatrix}b_0\\\vdots\\b_{n-1}\end{bmatrix}.
 ```
 By convention, we will assume "vector" refers to a _column vector,_ i.e., a vector with one column and any number of rows.
 A row vector is the _transpose_ of a column vector.
 We read $\mathbf{b}^T$ as "b transpose."
 ```math
-b^T = \begin{bmatrix}b_0 & \cdots & b_{n-1}\end{bmatrix}
+\mathbf{b}^T = \begin{bmatrix}b_0 & \cdots & b_{n-1}\end{bmatrix}
 ```
 * $\mathbf{0}$ is a vector of all zeros; we haven't specified the number of entries but it's typically clear from context.
 * $\mathbf{1}$ is a vector of all ones; we haven't specified the number of entries but it's typically clear from context.
@@ -107,8 +107,16 @@ If $\mathbf{a}$ and $\mathbf{b}$ are vectors with the same number of entries, th
 If $\mathbf{a}$ and $\mathbf{b}$ are vectors with the same number of entries, then $\mathbf{a} \mathbf{b}^T = \mathbf{C}$ is a square matrix with as many rows as $\mathbf{a}$ has entries.
 
 ### Scalar Multiplication
+Scalar multiplication _scales_ a vector, e.g.
+```math
+a\mathbf{b} = \begin{bmatrix}ab_0\\\vdots\\ab_{n-1}\end{bmatrix}.
+```
 
-### Component-wise Multiplication
+### Component-wise Multiplication of Two Vectors
+This is a fairly uncommon operation.
+```math
+\mathbf{a} \circ \mathbf{b} = \begin{bmatrix}a_0b_0\\\vdots\\a_{n-1}b_{n-1}\end{bmatrix}
+```
 
 ### The Euclidean Norm
 
