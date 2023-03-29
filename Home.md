@@ -109,7 +109,7 @@ If $\mathbf{a}$ and $\mathbf{b}$ are vectors with the same number of entries, th
 ### Other Vector Operations
 
 #### Scalar Multiplication
-Scalar multiplication _scales_ a vector, e.g.
+Scalar multiplication _scales_ a vector, i.e. preserves its _direction_ and changes its _length_. E.g.,
 ```math
 a\mathbf{b} = \begin{bmatrix}ab_0\\\vdots\\ab_{n-1}\end{bmatrix}.
 ```
@@ -122,7 +122,7 @@ This is a fairly uncommon operation.
 
 #### Length (The Euclidean Norm)
 
-#### Normalization
+#### Direction (Normalizing a Vector)
 
 ### Other Matrix Operations
 
