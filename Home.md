@@ -2,7 +2,7 @@
 
 ## 👩‍💻 Linear Algebra, Matrix Calculus, and Continuous Optimization Crash Course
 
-_Please cross-reference Wikipedia as you read; good for getting used to other notation! 🙂👍_
+_Please cross-reference the linked Wikipedia articles as you read; it is good to get accustomed to other notation! 🙂👍_
 
 ### Notation and Conventions
 #### Indexing
