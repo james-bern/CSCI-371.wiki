@@ -106,28 +106,29 @@ If $\mathbf{a}$ and $\mathbf{b}$ are vectors with the same number of entries, th
 ##### Outer Product
 If $\mathbf{a}$ and $\mathbf{b}$ are vectors with the same number of entries, then $\mathbf{a} \mathbf{b}^T = \mathbf{C}$ is a square matrix with as many rows as $\mathbf{a}$ has entries.
 
-### Scalar Multiplication
+### Other Vector Operations
+
+#### Scalar Multiplication
 Scalar multiplication _scales_ a vector, e.g.
 ```math
 a\mathbf{b} = \begin{bmatrix}ab_0\\\vdots\\ab_{n-1}\end{bmatrix}.
 ```
 
-### Component-wise Multiplication of Two Vectors
+#### Component-wise Multiplication of Two Vectors
 This is a fairly uncommon operation.
 ```math
 \mathbf{a} \circ \mathbf{b} = \begin{bmatrix}a_0b_0\\\vdots\\a_{n-1}b_{n-1}\end{bmatrix}
 ```
 
-### The Euclidean Norm
+#### Length (The Euclidean Norm)
 
-norm
+#### Normalization
 
 ### Other Matrix Operations
 
-transpose
+#### Transpose
 
-inverse
-
+#### Inverse
 
 ## ✋ FAQ's
 
