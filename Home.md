@@ -128,13 +128,19 @@ This is a fairly uncommon operation.
 
 #### Transpose
 
+The transpose of a matrix \mathbf{A} is denoted by \mathbf{A}^T and is defined as a matrix where the rows of \mathbf{A} become the columns of \mathbf{A}^T and the columns of \mathbf{A} become the rows of \mathbf{A}^T.
+
+If $\mathbf{A}$ is $R\times C$, then $\mathbf{A}^T$ is $C\times R$.
+
+We read $\mathbf{A}^{T}$ as "A transpose."
+
 #### Inverse
 
-A square matrix $\mathbf{A}$ is _invertible_ if and only if there exists an matrix $\mathbf{A}^{-1}$ such that
+The inverse of a square matrix $\mathbf{A}$ is denoted by $\mathbf{A}^{-1}$ and satisfies the equation
 ```math
 \mathbf{A} \mathbf{A}^{-1} = \mathbf{A}^{-1} \mathbf{A} = \mathbf{I}.
 ```
-We read $\mathbf{A}^{-1}$ as "A inverse" or "the inverse of A."
+We read $\mathbf{A}^{-1}$ as "A inverse."
 
 ### Handy Tricks
 
