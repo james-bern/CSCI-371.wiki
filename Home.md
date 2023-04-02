@@ -23,8 +23,8 @@ We read $\mathbf{b}^T$ as "b transpose."
 ```math
 \mathbf{b}^T = \begin{bmatrix}b_0 & \cdots & b_{n-1}\end{bmatrix}
 ```
-* $\mathbf{0}$ is a vector of all zeros; we haven't specified the number of entries but it's typically clear from context.
-* $\mathbf{1}$ is a vector of all ones; we haven't specified the number of entries but it's typically clear from context.
+* $\mathbf{0}$ is a vector of all zeros; our notation here doesn't specify the number of entries but it's typically clear from context.
+* $\mathbf{1}$ is a vector of all ones; our notation here doesn't specify the number of entries but it's typically clear from context.
 
 #### Matrices
 Let's use bold uppercase for matrices like $\mathbf{A}$.
@@ -43,7 +43,7 @@ A_{R-1, 0} & \cdots & A_{R-1, C - 1}
 * If $R = 1$, then $\mathbf{A}$ is also a row vector.
 * If $R = C = 1$, then $\mathbf{A}$ is also a scalar.
 * If $R = C$, then $\mathbf{A}$ is a _square_ matrix. We could also say "A is square."
-* $\mathbf{I}$ is the [identity matrix](https://en.wikipedia.org/wiki/Identity_matrix); we haven't specified the number of entries but it's typically clear from context.
+* $\mathbf{I}$ is the [identity matrix](https://en.wikipedia.org/wiki/Identity_matrix); it is square, but our notation here doesn't specified the number of rows/cols; it's typically clear from context.
 
 #### Block Notation
 It's sometimes convenient to think about matrices and vectors as being broken up into sections called "blocks."
