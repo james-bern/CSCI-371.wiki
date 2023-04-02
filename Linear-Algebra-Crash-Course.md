@@ -41,8 +41,8 @@ A_{R-1, 0} & \cdots & A_{R-1, C - 1}
 * If $C = 1$, then $\mathbf{A}$ is also a column vector.
 * If $R = 1$, then $\mathbf{A}$ is also a row vector.
 * If $R = C = 1$, then $\mathbf{A}$ is also a scalar.
-* If $R = C$, then $\mathbf{A}$ is a _square_ matrix. We could also say "A is square."
-* the [_identity matrix_](https://en.wikipedia.org/wiki/Identity_matrix) $\mathbf{I}$ is a square matrix with the property $\mathbf{AI}=\mathbf{IA}=\mathbf{A}$; my choice of notation doesn't specify the number of rows/cols; it's typically clear from the context.
+* If $R = C$, then $\mathbf{A}$ is a _square_ matrix. We could also say, "A is square."
+* the [_identity matrix_](https://en.wikipedia.org/wiki/Identity_matrix) $\mathbf{I}$ is a square matrix with the property $\mathbf{AI}=\mathbf{IA}=\mathbf{A}$; my choice of notation doesn't specify the number of rows/cols, but it's typically clear from the context.
 
 ### Block Notation
 It's sometimes convenient to think about matrices and vectors as being broken up into sections called "blocks."
