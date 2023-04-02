@@ -97,7 +97,7 @@ Matrix multiplication is NOT _commutative_, i.e. $\mathbf{A}\mathbf{B}$ does NOT
 
 
 #### Square Matrix-Vector
-If $\mathbf{A}$ is a square matrix and $\mathbf{b}$ is a vector, then $\mathbf{A}\mathbf{b}=\mathbf{c}$ is a vector with the same number of entries as $\mathbf{b}$.
+If $\mathbf{A}$ is a square matrix and $\mathbf{b}$ is a vector with as many entries as $\mathbf{A}$ has rows/columns, then $\mathbf{A}\mathbf{b}=\mathbf{c}$ is a vector with the same number of entries as $\mathbf{b}$.
 #### Inner Product (Dot Product)
 If $\mathbf{a}$ and $\mathbf{b}$ are vectors with the same number of entries, then $\mathbf{a}^T \mathbf{b} = c$ is a scalar. Note that $\mathbf{a}^T\mathbf{b} = \mathbf{a} \cdot \mathbf{b}.$
 #### Outer Product
