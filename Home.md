@@ -23,8 +23,7 @@ We read $\mathbf{b}^T$ as "b transpose."
 ```math
 \mathbf{b}^T = \begin{bmatrix}b_0 & \cdots & b_{n-1}\end{bmatrix}
 ```
-* $\mathbf{0}$ is a vector of all zeros; our notation here doesn't specify the number of entries but it's typically clear from context.
-* $\mathbf{1}$ is a vector of all ones; our notation here doesn't specify the number of entries but it's typically clear from context.
+* the _zero vector_ $\mathbf{0}$ is a vector of all zeros; our notation here doesn't specify the number of entries but it's typically clear from context.
 
 #### Matrices
 Let's use bold uppercase for matrices like $\mathbf{A}$.
@@ -122,7 +121,22 @@ This is a fairly uncommon operation.
 
 #### Length (The Euclidean Norm)
 
+The _length_ of a vector $\mathbf{a}$, also known as its _magnitude or norm_, is denoted by $|\mathbf{a}|$ (or $||\mathbf{a}||$) and is defined as the square root of the sum of the squares of its components.
+```math
+|\mathbf{a}| = \sqrt{\sum_i {a_i}^2}
+```
+
 #### Direction (Normalizing a Vector)
+
+To _normalize_ a vector $\mathbf{a}$, you need to divide each of its components by its length $| \mathbf{a} |$, so that the resulting vector has length $1$, i.e., is a _unit vector_ or _direction vector_. This is equivalent to multiplying $\mathbf{a} by the scalar $\frac{1}{|\mathbf{a}|}$. You cannot normalize the zero vector $\mathbf{0}$.
+
+We denote a unit vector with a "hat," e.g. $\hat{\mathbf{a}}$ is a unit vector.
+
+```math
+\hat{\mathbf{a}} = \frac{\mathbf{a}}{|\mathbf{a}|}
+```
+
+We read $\hat{\mathbf{a}}$ as "a hat."
 
 ### Other Matrix Operations
 
