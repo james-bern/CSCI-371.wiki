@@ -9,11 +9,11 @@ _Please cross-reference the linked Wikipedia articles as you read; it is good to
 I will be "zero-indexing" my vectors and matrices, i.e. the top entry in vector $\mathbf{b}$ is $b_0$ and the top-left entry in matrix $\mathbf{A}$ is $A_{0, 0}$. Zero-indexing is not as typical as one-indexing, but it simplifies translating between LaTeX and C/C++.
 
 #### Scalars
-Let's use normal type for scalars, e.g., real number $k \in \mathbb{R}$ or integer $n \in \mathbb{Z}$.
+Let's use normal type for _scalars_, e.g., real number $k \in \mathbb{R}$ or integer $n \in \mathbb{Z}$.
 
 #### Vectors
-Let's use bold lowercase for vectors like $\mathbf{b}$.
-We can say $\mathbf{b}$ has $n$ entires, or is an $n$-vector.
+Let's use bold lowercase for _vectors_ like $\mathbf{b}$.
+We can say $\mathbf{b}$ has $n$ entries, or is an $n$-vector.
 ```math
 \mathbf{b} = \begin{bmatrix}b_0\\\vdots\\b_{n-1}\end{bmatrix}.
 ```
@@ -27,7 +27,7 @@ We read $\mathbf{b}^T$ as "b transpose."
 
 #### Matrices
 Let's use bold uppercase for matrices like $\mathbf{A}$.
-We can say $\mathbf{A}$ is has $R$ rows and $C$ colums, or is an $R \times C$-matrix for short.
+We can say $\mathbf{A}$ has $R$ rows and $C$ columns, or is an $R \times C$-matrix for short.
 We read $R \times C$ as "R by C."
 ```math
 \mathbf{A} = \begin{bmatrix}
