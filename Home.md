@@ -130,6 +130,17 @@ This is a fairly uncommon operation.
 
 #### Inverse
 
+A square matrix $\mathbf{A}$ is _invertible_, if and only if there exists an matrix $\mathbf{A}$ such that
+```math
+\mathbf{A} \mathbf{A}^{-1} = \mathbf{A}^{-1} \mathbf{A} = \mathbf{I},
+```
+
+### Handy Tricks
+
+#### Linear Combination of Vectors -> Matrix-Vector Product
+```math
+a_0\mathbf{b_0}+a_1\mathbf{b_1}+a_2\mathbf{b_2}+\cdots = \begin{bmatrix}\mathbf{b_0}&\mathbf{b_1}&\mathbf{b_2}&\cdots\end{bmatrix}\begin{bmatrix}a_0\\a_1\\a_2\\\vdots\end{bmatrix}
+```
 ## ✋ FAQ's
 
 * to return to the top of the docs, press the `Home` key on your keyboard
