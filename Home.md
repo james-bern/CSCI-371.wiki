@@ -142,7 +142,7 @@ We read $\hat{\mathbf{a}}$ as "a hat."
 
 #### Transpose
 
-The transpose of a matrix $\mathbf{A}$ is denoted by $\mathbf{A}^T$ and is defined as a matrix where the rows of $\mathbf{A}$ become the columns of $\mathbf{A}^T$ and the columns of $\mathbf{A}$ become the rows of $\mathbf{A}^T$.
+The _transpose_ of a matrix $\mathbf{A}$ is denoted by $\mathbf{A}^T$ and is defined as a matrix where the rows of $\mathbf{A}$ become the columns of $\mathbf{A}^T$ and the columns of $\mathbf{A}$ become the rows of $\mathbf{A}^T$.
 
 If $\mathbf{A}$ is $R\times C$, then $\mathbf{A}^T$ is $C\times R$.
 
@@ -150,7 +150,7 @@ We read $\mathbf{A}^{T}$ as "A transpose."
 
 #### Inverse
 
-The inverse of a square matrix $\mathbf{A}$ is denoted by $\mathbf{A}^{-1}$ and satisfies the equation
+The _inverse_ of a square matrix $\mathbf{A}$ is denoted by $\mathbf{A}^{-1}$ and satisfies the equation
 ```math
 \mathbf{A} \mathbf{A}^{-1} = \mathbf{A}^{-1} \mathbf{A} = \mathbf{I}.
 ```
