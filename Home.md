@@ -128,7 +128,7 @@ This is a fairly uncommon operation.
 
 #### Transpose
 
-The transpose of a matrix \mathbf{A} is denoted by \mathbf{A}^T and is defined as a matrix where the rows of \mathbf{A} become the columns of \mathbf{A}^T and the columns of \mathbf{A} become the rows of \mathbf{A}^T.
+The transpose of a matrix $\mathbf{A}$ is denoted by $\mathbf{A}^T$ and is defined as a matrix where the rows of $\mathbf{A}$ become the columns of $\mathbf{A}^T$ and the columns of $\mathbf{A}$ become the rows of $\mathbf{A}^T$.
 
 If $\mathbf{A}$ is $R\times C$, then $\mathbf{A}^T$ is $C\times R$.
 
