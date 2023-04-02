@@ -128,7 +128,7 @@ The _length_ of a vector $\mathbf{a}$, also known as its _magnitude or norm_, is
 
 #### Direction (Normalizing a Vector)
 
-To _normalize_ a vector $\mathbf{a}$, you need to divide each of its components by its length $| \mathbf{a} |$, so that the resulting vector has length $1$, i.e., is a _unit vector_ or _direction vector_. This is equivalent to multiplying $\mathbf{a} by the scalar $\frac{1}{|\mathbf{a}|}$. You cannot normalize the zero vector $\mathbf{0}$.
+To _normalize_ a vector $\mathbf{a}$, you need to divide each of its components by its length $| \mathbf{a} |$, so that the resulting vector has length $1$, i.e., is a _unit vector_ or _direction vector_. This is equivalent to multiplying $\mathbf{a}$ by the scalar $\frac{1}{|\mathbf{a}|}$. You cannot normalize the zero vector $\mathbf{0}$.
 
 We denote a unit vector with a "hat," e.g. $\hat{\mathbf{a}}$ is a unit vector.
 
