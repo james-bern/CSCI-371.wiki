@@ -130,10 +130,11 @@ This is a fairly uncommon operation.
 
 #### Inverse
 
-A square matrix $\mathbf{A}$ is _invertible_, if and only if there exists an matrix $\mathbf{A}$ such that
+A square matrix $\mathbf{A}$ is _invertible_ if and only if there exists an matrix $\mathbf{A}^{-1}$ such that
 ```math
-\mathbf{A} \mathbf{A}^{-1} = \mathbf{A}^{-1} \mathbf{A} = \mathbf{I},
+\mathbf{A} \mathbf{A}^{-1} = \mathbf{A}^{-1} \mathbf{A} = \mathbf{I}.
 ```
+We read $\mathbf{A}^{-1}$ as "A inverse" or "the inverse of A."
 
 ### Handy Tricks
 
