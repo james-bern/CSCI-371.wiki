@@ -1,6 +1,6 @@
 # 🐄 cow.cpp
 
-## 👩‍💻 Linear Algebra, Matrix Calculus, and Continuous Optimization Crash Course
+## 👨‍🔬 Linear Algebra, Matrix Calculus, and Continuous Optimization Crash Course
 
 _Please cross-reference the linked Wikipedia articles as you read; it is good to get comfortable with other notation! 🙂👍_
 
