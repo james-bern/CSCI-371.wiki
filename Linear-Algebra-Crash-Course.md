@@ -1,8 +1,8 @@
 # 👨‍🔬 Linear Algebra Crash Course
 
-_Please cross-reference the linked Wikipedia articles as you read; it is good to get comfortable with other notations! 🙂👍_
+_Please cross-reference the linked Wikipedia articles as you read; it is good to get comfortable with other notations!_
 
-_Also try coming up with small examples and working them out on paper as you go._
+_Also try coming up with small examples and working them out on paper as you go. 🙂👍_
 
 ## Notation and Conventions
 ### Indexing
